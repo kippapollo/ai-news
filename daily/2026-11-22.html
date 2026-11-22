@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo AI News — Daily · 2026-11-22</title>
+<meta name="description" content="OpenAI published a Saturday postmortem on a three-and-a-half-hour ChatGPT outage that peaked at a 75 percent failure rate for paid and free users, caused when scheduled maintenance on a PostgreSQL service used by the Primary API took both read replicas offline and request paths that depend on them failed. Thinking Machines open-weighted Inkling 2 Mini, a 26.4-billion-parameter MoE looped transformer with 3.4 billion active parameters and NVFP4 weights that scores 48.2 on DeepSWE v1.1 and runs offline on a 48GB MacBook Pro. AMD open-sourced Nitro-P, a 679-million-parameter VAE-free pixel-space diffusion model, and shipped the AMDXDNA 1.0 driver into Linux 7.5 with NPU10 and NPU11 support for Ryzen AI client parts. Google Genie 4 reached the Gemini API at $0.10 per second of generated world and brought Duplex calling into Tasks in Gemini. NYU's Tristan Buckmaster and Anthropic's Levent Alpöge posted a 79-page claimed finite-time blowup proof for 3D Navier-Stokes with a 600,000-line Lean 4 formalization and a separate claimed proof of the Generalized Riemann Hypothesis the same morning. METR's Q4 update found no AI-designed evaluation good enough for its own staff to use. Oracle said its $300B OpenAI infrastructure contract is fully funded after a $20B capital raise. Cognition is fielding $70-80 billion offers on roughly $900 million ARR; Amazon is near a $7.5 billion Decart acquisition; Databricks is in talks at $225 billion. HD Moore's Dragos canary study found at least three AI hosting providers breached. Signal shipped a Block Siri AI setting on iOS 27 after Meta Muse was shown reading Signal notifications. The Nasdaq 100 posted its worst week in six years as Anthropic (ANT) dropped to within five cents of its $83 IPO price on day two.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+:root{
+  --bg:#f7f5ef;--ink:#11151a;--muted:#5a6068;--rule:#d9d3c2;--card:#fbf9f3;
+  --accent:#1e3a8a;--accent-soft:rgba(30,58,138,0.14);
+  --tag-tech:rgba(30,58,138,0.12);--tag-tech-ink:#1e3a8a;
+  --tag-application:rgba(17,94,89,0.14);--tag-application-ink:#0f766e;
+  --tag-economic:rgba(22,101,52,0.14);--tag-economic-ink:#166534;
+  --tag-policy:rgba(180,83,9,0.14);--tag-policy-ink:#92400e;
+  --tag-safety:rgba(136,19,55,0.14);--tag-safety-ink:#881337;
+  --tag-trend:rgba(107,33,168,0.12);--tag-trend-ink:#6b21a8;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#15181c;--ink:#e6e3dc;--muted:#9a9690;--rule:#2c2f35;--card:#1b1f24;
+  --accent:#93c5fd;--accent-soft:rgba(147,197,253,0.22);
+  --tag-tech:rgba(147,197,253,0.22);--tag-tech-ink:#bfdbfe;
+  --tag-application:rgba(45,212,191,0.20);--tag-application-ink:#5eead4;
+  --tag-economic:rgba(74,222,128,0.18);--tag-economic-ink:#86efac;
+  --tag-policy:rgba(252,211,77,0.16);--tag-policy-ink:#fcd34d;
+  --tag-safety:rgba(253,164,175,0.20);--tag-safety-ink:#fecaca;
+  --tag-trend:rgba(216,180,254,0.20);--tag-trend-ink:#e9d5ff;
+}}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+.page{max-width:1140px;margin:0 auto;padding:24px 28px 96px}
+@media (max-width:640px){.page{padding:16px 18px 72px}}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.masthead a.brand{display:inline-flex;align-items:center;text-decoration:none;color:inherit;outline:none}
+.masthead a.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.masthead svg.logo{height:48px;width:auto;display:block}
+.edition-meta{text-align:right;font-feature-settings:"tnum";font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.edition-meta strong{display:block;color:var(--ink);font-size:0.92rem;letter-spacing:0.18em}
+.filter-bar{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:36px}
+.filter-chip{font:inherit;font-size:0.72rem;letter-spacing:0.10em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.filter-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.filter-chip[aria-pressed="true"]{color:#15181c}}
+.filter-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filter-chip[disabled]{opacity:0.4;cursor:not-allowed}
+.filter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:24px 0 8px}
+@media (max-width:880px){.hero{grid-template-columns:1fr;gap:24px}}
+.hero-tags{margin-bottom:16px}
+.hero h1{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.1;letter-spacing:-0.02em;margin:0 0 20px}
+.hero .dek{font-size:1.08rem;line-height:1.55;color:var(--ink);margin:0 0 18px}
+.hero .kicker{font-size:0.82rem;color:var(--muted);font-feature-settings:"tnum";letter-spacing:0.02em;margin:0}
+.hero .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hero-art{width:100%;height:auto;aspect-ratio:480/320;display:block}
+.big-picture{display:grid;grid-template-columns:170px 1fr;gap:32px;padding:36px 0 20px;margin:36px 0 32px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.big-picture[hidden]{display:none}
+@media (max-width:640px){.big-picture{grid-template-columns:1fr;gap:14px}}
+.big-picture .label{font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.big-picture .label svg{display:block;margin-bottom:12px}
+.big-picture p{margin:0 0 12px;font-size:1.08rem;line-height:1.6}
+.big-picture p:first-of-type::first-letter{font-family:Georgia,serif;font-size:3.2rem;font-weight:700;float:left;line-height:0.92;padding:6px 10px 0 0;color:var(--accent)}
+.divider{display:flex;align-items:center;justify-content:center;margin:44px 0;color:var(--accent)}
+.section-label{font-size:0.76rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.section-label .count{color:var(--accent);font-feature-settings:"tnum";letter-spacing:0.12em}
+.section-title{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;letter-spacing:-0.01em;margin:0 0 28px}
+.rundown{display:flex;flex-direction:column;gap:0}
+.story{border-bottom:1px solid var(--rule);padding:22px 0}
+.story:first-of-type{border-top:1px solid var(--rule)}
+.story summary{display:grid;grid-template-columns:120px 1fr;gap:1.25rem;align-items:start;list-style:none;cursor:pointer}
+.story summary::-webkit-details-marker{display:none}
+.story.hero > summary,details#hero > summary{display:block}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tag{font-size:0.68rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:3px}
+.tag-tech{background:var(--tag-tech);color:var(--tag-tech-ink)}
+.tag-application{background:var(--tag-application);color:var(--tag-application-ink)}
+.tag-economic{background:var(--tag-economic);color:var(--tag-economic-ink)}
+.tag-policy{background:var(--tag-policy);color:var(--tag-policy-ink)}
+.tag-safety{background:var(--tag-safety);color:var(--tag-safety-ink)}
+.tag-trend{background:var(--tag-trend);color:var(--tag-trend-ink)}
+.story .headline{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:1.4rem;line-height:1.2;margin:2px 0 4px;letter-spacing:-0.01em}
+.story .kicker{font-size:0.82rem;color:var(--muted);font-feature-settings:"tnum";margin:0}
+.story .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.story .teaser{margin:6px 0 6px;color:var(--ink);font-size:0.98rem;line-height:1.55}
+.story .expand-control{display:inline-block;font-size:0.75rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;color:var(--accent);padding:5px 0;margin-top:2px}
+.story .expand-control::after{content:"Read in full  \25BE"}
+.story[open] .expand-control::after{content:"Collapse  \25B4"}
+.story .full-content{opacity:0;transform:translateY(-4px);transition:opacity 180ms ease,transform 180ms ease;padding-top:8px}
+.story[open] .full-content{opacity:1;transform:none;padding-top:16px}
+.story .full-content p{margin:0 0 14px;font-size:1.0rem;line-height:1.65}
+.story .full-content h4{font-family:Georgia,serif;font-size:1.02rem;margin:16px 0 6px}
+.story .full-content .pull-quote{margin:16px 0;padding:6px 16px;border-left:3px solid var(--accent);font-style:italic;color:var(--ink);font-size:1.02rem;line-height:1.5}
+.story .full-content .pull-quote cite{display:block;font-style:normal;font-size:0.82rem;color:var(--muted);margin-top:6px;letter-spacing:0.02em}
+.story .full-content .partial{font-size:0.82rem;color:var(--muted);font-style:italic;margin:8px 0 0}
+.story .source-footer{margin:14px 0 0;font-size:0.85rem}
+.story .source-footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.story-thumb{width:120px;height:80px;display:block;background:var(--card);border-radius:2px}
+@media (max-width:600px){.story summary{grid-template-columns:1fr;gap:10px}.story-thumb{width:100%;height:auto;aspect-ratio:320/80;max-height:88px}}
+.colophon{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:0.82rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.colophon a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="../index.html" aria-label="Apollo AI News — home">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Apollo AI News">
+      <g transform="translate(4, 4)" stroke="#c2410c" stroke-linecap="round">
+        <g fill="none" stroke-width="2">
+          <line x1="28" y1="2" x2="28" y2="9"/><line x1="28" y1="47" x2="28" y2="54"/><line x1="2" y1="28" x2="9" y2="28"/><line x1="47" y1="28" x2="54" y2="28"/><line x1="9.5" y1="9.5" x2="14" y2="14"/><line x1="42" y1="42" x2="46.5" y2="46.5"/><line x1="46.5" y1="9.5" x2="42" y2="14"/><line x1="9.5" y1="46.5" x2="14" y2="42"/>
+        </g>
+        <circle cx="28" cy="28" r="14" fill="none" stroke-width="2"/><circle cx="28" cy="28" r="5" fill="#c2410c" stroke="none"/>
+      </g>
+      <g transform="translate(76, 0)" fill="currentColor">
+        <text x="0" y="34" font-family="Georgia,'Times New Roman',Charter,serif" font-size="28" font-weight="700" letter-spacing="0.6">APOLLO</text>
+        <text x="0" y="54" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#c2410c">AI NEWS</text>
+      </g>
+    </svg>
+  </a>
+  <div class="edition-meta"><strong>Daily</strong>2026-11-22</div>
+</header>
+
+<nav class="filter-bar" aria-label="Filter stories by tag">
+  <button class="filter-chip" data-filter="all" aria-pressed="true">All &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="tech" aria-pressed="false">Tech &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="application" aria-pressed="false">Application &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="economic" aria-pressed="false">Economic &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="policy" aria-pressed="false">Policy &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="safety" aria-pressed="false">Safety &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="trend" aria-pressed="false">Trend &middot; <span class="count">0</span></button>
+  <span class="filter-status" aria-live="polite"></span>
+</nav>
+
+<main>
+<details class="story hero" id="hero" data-tags="tech application" open>
+<summary>
+  <div class="hero">
+    <div>
+      <div class="tag-row hero-tags"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+      <h1>OpenAI's Saturday postmortem: both Primary-API Postgres read replicas died during maintenance, 75 percent of ChatGPT requests failed for three and a half hours.</h1>
+      <p class="dek">Between 1:48 and 5:21 Pacific on Saturday, November 21, scheduled maintenance on a PostgreSQL database used by OpenAI's Primary API service caused both read replicas to fail at the same time. The failure rate on paid and free ChatGPT peaked at 75 percent. The Primary API handles user authentication and service-to-service authentication across the OpenAI stack, so request paths that depended on the dead replicas failed in cascade. Repeated attempts to revive the replicas were unsuccessful, and replacements in other regions also failed to come up. The outage was mitigated only after OpenAI and its service provider brought two new replicas into service inside the same region. Immediate measures include a moratorium on similar maintenance, adjusted configuration to reduce connection churn, and a feature-flag rollout that can shift traffic away from replicas by percentage; testing that sent 100 percent of queries to the primary confirmed the team's hypothesis for why the primary itself did not survive the failover window.</p>
+      <p class="kicker">OpenAI Status · 2026-11-21 · <a href="https://status.openai.com/incidents/01JMYB602A6H2E04Y1497J434X/write-up" target="_blank" rel="noopener">Source ↗</a></p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 480 320" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hgnavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.34"/><stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.04"/></linearGradient>
+        <pattern id="hgmeshn" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 L16 8 M8 0 L8 16" stroke="#1e3a8a" stroke-width="0.4" stroke-opacity="0.18"/></pattern>
+      </defs>
+      <rect width="480" height="320" fill="url(#hgnavy)"/>
+      <rect width="480" height="320" fill="url(#hgmeshn)"/>
+      <g font-family="system-ui,sans-serif" fill="#1e3a8a">
+        <text x="30" y="28" font-size="9" font-weight="700" letter-spacing="1.6">ELEVATED ERRORS · OPENAI STATUS · SAT 21 NOV 1:48–5:21 PT</text>
+        <line x1="30" y1="36" x2="450" y2="36" stroke="#1e3a8a" stroke-width="0.6" stroke-opacity="0.6"/>
+      </g>
+      <g transform="translate(26, 50)">
+        <text x="0" y="110" font-family="Georgia,serif" font-size="108" font-weight="700" fill="#1e3a8a" letter-spacing="-5">75%</text>
+        <text x="0" y="138" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a" letter-spacing="-0.3" opacity="0.86">PEAK FAILURE RATE · PAID AND FREE CHATGPT</text>
+        <text x="0" y="160" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">BOTH POSTGRES READ REPLICAS FAILED · PRIMARY API AUTH DEGRADED</text>
+        <text x="0" y="178" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">IN-REGION REBUILD RECOVERED · CROSS-REGION FAILOVER DID NOT</text>
+        <text x="0" y="198" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">MORATORIUM ON MAINTENANCE · TRAFFIC-SHIFT FLAG · HOT STANDBYS</text>
+        <text x="0" y="218" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a" opacity="0.80" letter-spacing="-0.2">THREE HOURS AND THIRTY-THREE MINUTES · ASIA ASLEEP · US WAKING</text>
+      </g>
+      <g transform="translate(300, 50)" font-family="system-ui,sans-serif" fill="#1e3a8a">
+        <text x="0" y="10" font-size="7" font-weight="700" letter-spacing="1.6">INCIDENT LEDGER · PRIMARY API</text>
+        <g transform="translate(0, 18)">
+          <rect x="0" y="0" width="150" height="232" fill="none" stroke="#1e3a8a" stroke-width="0.6"/>
+          <text x="8" y="18" font-size="8" font-weight="700" fill="#1e3a8a">START · 1:48 PT</text>
+          <text x="8" y="30" font-size="7" fill="#1e3a8a" opacity="0.78">POSTGRES MAINTENANCE BEGINS</text>
+          <line x1="8" y1="38" x2="142" y2="38" stroke="#1e3a8a" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="54" font-size="8" font-weight="700" fill="#1e3a8a">PEAK · 75% ERRORS</text>
+          <text x="8" y="66" font-size="7" fill="#1e3a8a" opacity="0.78">AUTH CASCADE · CHATGPT PAID + FREE</text>
+          <line x1="8" y1="74" x2="142" y2="74" stroke="#1e3a8a" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="90" font-size="8" font-weight="700" fill="#1e3a8a">REPLICAS · BOTH DOWN</text>
+          <text x="8" y="102" font-size="7" fill="#1e3a8a" opacity="0.78">READ TIER LOAD-BEARING</text>
+          <line x1="8" y1="110" x2="142" y2="110" stroke="#1e3a8a" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="126" font-size="8" font-weight="700" fill="#1e3a8a">FAILOVER · UNSUCCESSFUL</text>
+          <text x="8" y="138" font-size="7" fill="#1e3a8a" opacity="0.78">CROSS-REGION REPLACEMENTS FAILED</text>
+          <line x1="8" y1="146" x2="142" y2="146" stroke="#1e3a8a" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="162" font-size="8" font-weight="700" fill="#1e3a8a">RECOVERY · 5:21 PT</text>
+          <text x="8" y="174" font-size="7" fill="#1e3a8a" opacity="0.78">TWO NEW REPLICAS IN-REGION</text>
+          <line x1="8" y1="182" x2="142" y2="182" stroke="#1e3a8a" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="198" font-size="8" font-weight="700" fill="#1e3a8a">FOLLOW-UPS · 5 ITEMS</text>
+          <text x="8" y="210" font-size="7" fill="#1e3a8a" opacity="0.78">MORATORIUM · FLAGS · STANDBYS</text>
+          <line x1="8" y1="218" x2="142" y2="218" stroke="#1e3a8a" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="228" font-size="7" font-weight="700" fill="#1e3a8a">DURATION · 3H 33M · DAY AFTER PERFORMANCE FACTORY ESSAY</text>
+        </g>
+      </g>
+      <g transform="translate(26, 272)">
+        <rect x="0" y="0" width="424" height="38" fill="none" stroke="#1e3a8a" stroke-width="0.6"/>
+        <text x="12" y="16" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a">"ALTHOUGH ONLY THE READ REPLICAS FOR THIS DATABASE WERE AFFECTED, THEY ARE LOAD-BEARING."</text>
+        <text x="12" y="30" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">— OPENAI STATUS WRITE-UP · POSTED SAME DAY AS OUTAGE</text>
+      </g>
+    </svg>
+  </div>
+</summary>
+<div class="full-content">
+  <p>OpenAI posted the write-up for incident "Elevated Errors on API and ChatGPT" the same day the outage happened, which in itself breaks with its last several multi-hour incidents, where the published postmortem lagged by a day or more. The report states the trigger as scheduled maintenance on a PostgreSQL database service used by OpenAI's Primary API. The Primary API handles user authentication and service-to-service authentication across the OpenAI stack. When maintenance caused both of that database's read replicas to go offline, request paths that depended on them failed.</p>
+
+  <h4>Why a read-tier failure took down three quarters of ChatGPT</h4>
+  <p>The replicas are load-bearing: not just hot standbys serving spillover traffic but part of the hot path, which is the architectural detail the write-up calls out in a single sentence. The Primary API sits upstream of nearly everything OpenAI runs, so once authentication stalled, the blast radius covered paid ChatGPT, free ChatGPT, and the non-completion portions of the API. Chat completions themselves degraded less severely because they bypass parts of the same authentication path that failed hardest, which matches an observation OpenAI's own status page put in early during the incident window.</p>
+
+  <blockquote class="pull-quote">"Although only the read replicas for this database were affected, they are load-bearing, causing request paths dependent on them to fail."<cite>— OpenAI Status write-up, 2026-11-21</cite></blockquote>
+
+  <h4>The recovery was slower than the diagnosis</h4>
+  <p>Repeated attempts to revive the two dead replicas failed. Attempts to bring up replacements in other regions also failed, which is the detail systems engineers will want to see explained in a follow-up: healthy cross-region replication is what multi-region databases exist to provide. OpenAI and its service provider finally brought two new replicas live inside the same region as the failed pair, and the error rate recovered at 5:21 PT, three hours and thirty-three minutes after the degradation began. During recovery the team ran a test sending 100 percent of queries to the primary instance, which they say confirmed the hypothesis for why the primary did not sustain the traffic itself when the replicas dropped.</p>
+
+  <h4>Five follow-up items, one blast-radius review</h4>
+  <p>Immediate measures already in effect: a moratorium on similar maintenance until further notice, adjusted configuration to reduce connection churn, a feature flag that can shift traffic away from replicas on a percentage-basis rollout, and hot-standby capacity held in reserve during maintenance. Planned work: a pre-maintenance review process requiring a rapid-recovery plan for every upcoming maintenance window, short-term automation for recovering from replica lag that grew unbounded after the replicas went offline, and an infrastructure-and-services stack review to add redundancy and fail-safes. The stated goal is that "maintenance windows do not result in widespread service outages."</p>
+
+  <blockquote class="pull-quote">"Our goal is that maintenance windows do not result in widespread service outages."<cite>— OpenAI Status write-up</cite></blockquote>
+
+  <h4>The timing</h4>
+  <p>The postmortem landed one day after OpenAI published its "Performance Factory" essay, which documented Codex agents running 1,700-plus autonomous investigations and root-causing 600-plus production regressions over a ninety-day window at 70 percent audited diagnostic accuracy. It also landed on the same Friday the Nasdaq 100 dropped 5.6 percent, capping the index's worst week in six years, with Nvidia down roughly 22.9 percent on the week and Anthropic's ANT touching five cents above its $83 IPO price on day two of trading. Reliability questions that two days earlier were abstract became specific: a quarter of a day of effectively unavailable ChatGPT, during a weekend, at the moment the market was already selling the AI complex.</p>
+
+  <p class="source-footer"><a href="https://status.openai.com/incidents/01JMYB602A6H2E04Y1497J434X/write-up" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<section class="big-picture">
+  <div class="label">
+    <svg width="40" height="18" viewBox="0 0 40 18" role="presentation" aria-hidden="true"><circle cx="6" cy="9" r="4" fill="#1e3a8a"/><circle cx="20" cy="9" r="2.4" fill="#1e3a8a" opacity="0.65"/><circle cx="34" cy="9" r="1.4" fill="#1e3a8a" opacity="0.35"/></svg>
+    Big Picture
+  </div>
+  <div>
+    <p>Saturday opened with OpenAI's Primary-API Postgres replicas both failing at once during maintenance and the company shipping a candid same-day postmortem that put three and a half hours of three-quarters-degraded ChatGPT on the record. The infrastructure day sat alongside substantive model and tooling work: Thinking Machines open-weighted Inkling 2 Mini, a 26.4-billion-parameter MoE looped transformer that scores 48.2 on DeepSWE v1.1 and runs offline on a 48-gigabyte MacBook Pro in NVFP4; AMD open-sourced Nitro-P, a 679-million-parameter VAE-free pixel-space diffusion model that hits 0.88 GenEval at 512 pixels on a single MI300X, and landed the AMDXDNA 1.0 driver into Linux 7.5 with NPU10 and NPU11 support for upcoming Ryzen AI parts. Google opened Genie 4 on the Gemini API at $0.10 per second of generated world with 120-second session caps, and moved Duplex into Tasks in Gemini so the model can place calls to businesses. OpenAI published its MedChemBench benchmark with GPT-6.2 Astra scoring 84.5 percent, released adversarial-distillation safeguards that drop reasoning-extraction attack success from 54 percent on GPT-6 Astra to 0.2 percent on GPT-6.2 Astra, and moved GPT-6.2 Sol to the default Codex CLI model in 0.171.0.</p>
+    <p>In mathematics, NYU's Tristan Buckmaster and Anthropic's Levent Alpöge posted a 79-page claimed finite-time blowup proof of 3D Navier-Stokes without external forcing, with a 600,000-line Lean 4 formalization, plus a separate claimed proof of the Generalized Riemann Hypothesis the same morning; MIT's "mathocalypse" panel the same day featured Buckmaster, Michael Hopkins, Bryna Kra and Jacopo Borga weighing what human judgment still looks like in that environment. METR's Q4 update found no AI-designed evaluation good enough for its own staff to use. On the infrastructure side Oracle said its $300-billion OpenAI contract is fully funded after a $20-billion capital raise; Cognition is fielding $70–80-billion offers on roughly $900-million ARR; Amazon is close to a $7.5-billion acquisition of Decart; Databricks is in early talks at $225 billion; the Nasdaq 100 posted its worst week in six years as Anthropic's ANT touched five cents above its $83 IPO price on day two. Signal shipped a Block Siri AI setting on iOS 27 after Meta Muse was shown reading Signal notifications. HD Moore's Dragos canary study found at least three AI hosting providers breached and roughly 200 planted AWS credentials exfiltrated. Trump used his APEC remarks in Shenzhen to reject what he called "globalist regulation" of superintelligence; Treasury Secretary Scott Bessent said Trump and Xi Jinping agreed military AI decisions must keep humans in the loop. Cursor told House committees it is considering phasing out PRC-developed open-weight models, a notable admission from a company whose Composer 2 was built on Moonshot AI's Kimi K2.5.</p>
+  </div>
+</section>
+
+<div class="divider"><svg width="60" height="18" viewBox="0 0 60 18" role="presentation" aria-hidden="true"><circle cx="8" cy="9" r="2" fill="#1e3a8a"/><circle cx="30" cy="9" r="3" fill="#1e3a8a"/><circle cx="52" cy="9" r="2" fill="#1e3a8a"/></svg></div>
+
+<section>
+<p class="section-label"><span>More today</span><span class="count">33 stories &middot; 2026-11-20 — 2026-11-21</span></p>
+<h2 class="section-title">Saturday's dispatches</h2>
+
+<div class="rundown">
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><text x="60" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#1e3a8a" letter-spacing="-1">26.4B</text><text x="60" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">3.4B ACTIVE · LOOPED</text><g stroke="#1e3a8a" stroke-width="0.6" fill="none"><rect x="20" y="60" width="16" height="10"/><rect x="40" y="60" width="16" height="10"/><rect x="60" y="60" width="16" height="10"/><rect x="80" y="60" width="16" height="10"/></g><path d="M 48 65 Q 60 72 68 65" stroke="#1e3a8a" stroke-width="1" fill="none"/></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Thinking Machines open-weights Inkling 2 Mini: 26.4B MoE, 3.4B active, looped middle layers, 20GB on NVFP4.</h3>
+    <p class="kicker">Thinking Machines Lab · 2026-11-20 · <a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Thinking Machines released Inkling 2 Mini under open weights: 26.4 billion total parameters, 3.4 billion active per token, a looped-middle architecture that applies 24 stored layers 48 times, native NVFP4, about 20 gigabytes on disk.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Inkling 2 Mini is a mixture-of-experts looped transformer. The layer stack is organized in four blocks of six; the two middle blocks run three times per forward pass, the first and last once, so every token sees 48 layer applications from only 24 stored layers. Attention residuals in the style of the Kimi Team's 2026 work let each layer learn its own mix of earlier block outputs. Most weights run in NVFP4, with the last four layers in MXFP8; training and deployment share the same precision, which is the usually-painful bit modern quantized releases hide. The whole model fits in roughly 20 gigabytes of memory.</p>
+  <p>Architecture lineage: the model is a prune-and-heal from Thinking Machines' mainline predictive scaling ladder. Training started with sparsity 48 (8 of 384 experts per token), midtraining pruned to the 128 most-used experts per layer, then a one-trillion-token distillation from a larger internal Inkling model "healed" the pruned model back to pre-pruning performance. SFT and 2.2 trillion tokens of RL over 2,000 steps completed post-training, with on-policy distillation for alignment. Looping the middle 12 layers beat looping the last 12 on 27 of 28 evaluations.</p>
+  <blockquote class="pull-quote">"A fast, powerful model that's small enough to run on your laptop."<cite>— Inkling 2 Mini release post</cite></blockquote>
+  <p>Reported scores: DeepSWE v1.1 48.2 percent (the strongest sub-100B open-weights number in the release table), Vals Index v2.2 46.5 percent, SWE-bench Verified 79.2 percent, SWE-bench Pro v2 Hard 77.9 percent, Terminal-Bench v2.1 71.6 percent (just below Qwen3.8-27B's 73.0), BrowseComp 79.0 with compaction, DeepSearchQA 85.3, MCP Atlas 82.7, HLE-Diamond 15.2, AA-Omniscience non-hallucination rate 63.4. Multi-turn chat and complex-constraint instruction-following trail Qwen3.8-27B (MultiChallenge 50.0 percent, ComplexConstraints v1.1 33.4). Stanford Hazy Research and Scaling Intelligence Labs scored intelligence-per-watt on NVIDIA DGX Spark: Inkling 2 Mini at 0.703 against 0.430 for Qwen3.6-35B-A3B and 0.159 for Gemma-4-26B-A4B. Live demos ran offline on a 48-gigabyte M5 Pro MacBook Pro.</p>
+  <p>Available on Hugging Face, through the Tinker API for inference and fine-tuning, and via Ollama (32GB+ RAM required on Mac), SGLang, vLLM, NVIDIA Dynamo, TokenSpeed, Llama App, SkyRL, Miles, NVIDIA AutoModel, llama.cpp and Unsloth GGUF quantizations. Thinking Machines also released a monitorability research sibling called TML-d24-varloop-research: trained with 1–5 passes, its no-CoT 50 percent time horizon rises from 16 seconds at one pass to 37 seconds at three, roughly flat beyond, and CoT controllability for 750–1,250-token traces was at most 0.1 percent — the researchers explicitly report no meaningful monitorability reduction at this scale.</p>
+  <p class="source-footer"><a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g fill="#1e3a8a"><rect x="16" y="20" width="6" height="6"/><rect x="24" y="20" width="6" height="6" opacity="0.6"/><rect x="32" y="20" width="6" height="6" opacity="0.3"/><rect x="16" y="28" width="6" height="6" opacity="0.6"/><rect x="24" y="28" width="6" height="6"/><rect x="32" y="28" width="6" height="6" opacity="0.6"/><rect x="16" y="36" width="6" height="6" opacity="0.3"/><rect x="24" y="36" width="6" height="6" opacity="0.6"/><rect x="32" y="36" width="6" height="6"/></g><text x="80" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1e3a8a">0.88</text><text x="80" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">GENEVAL 512px</text><text x="60" y="70" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">VAE-FREE PIXEL SPACE</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">AMD open-sources Nitro-P: 679M-parameter VAE-free pixel-space diffusion, 0.88 GenEval, 90 samples/s at 1-step.</h3>
+    <p class="kicker">AMD ROCm Blogs · 2026-11-20 · <a href="https://rocm.blogs.amd.com/artificial-intelligence/nitro-p/README.html" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Nitro-P drops the VAE entirely for text-to-image, scores 0.88 GenEval at 512px on an MI300X, and shipped with full training code on the AMD-AGI GitHub.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Jingai Yu, Tong Shen, Dong Zhou, Dong Li and Emad Barsoum released Nitro-P, a 679-million-parameter end-to-end pixel-space text-to-image diffusion model that reverses the near-universal convention of running diffusion in a VAE latent. Patch-level semantic modeling uses E-MMDiT on 16×16 RGB patches to produce a coarse semantic feature map at 1/16 resolution; a lightweight U-Net decoder with multi-scale convolutions and skip connections reconstructs the full image jointly rather than patch by patch. A modulation-guided injection projects the E-MMDiT features into spatially varying scale and shift parameters on the U-Net bottleneck, which the authors show outperforms a plain concat baseline on color accuracy, object counts, and layout.</p>
+  <p>Numbers on a single MI300X at batch 32: at 512 pixels Nitro-P does 10.26 samples per second at 20 steps and 90.02 samples per second as a one-step distilled variant; at 1024 pixels it does 2.44 samples per second at 20 steps, 26.00 at one step. Reported GenEval 0.88, ImageReward 0.98, HPS 30.04, DPG 86.33. Against PixelDiT at 1024px it reports 0.87 versus 0.74 on GenEval while running meaningfully faster in one-step mode. Main-network FLOPs: 0.74 teraflops at 512px, 3.35 teraflops at 1024px. Text encoding uses Qwen3-1.7B, chosen over Llama 3.2 1B for its handling of color and spatial relationships.</p>
+  <blockquote class="pull-quote">"Pixel-space text-to-image via hierarchical semantic-to-pixel generation."<cite>— Yu, Shen, Zhou, Li, Barsoum (AMD)</cite></blockquote>
+  <p>Training data: 25 million text-image pairs mixing real and synthetic, all publicly available: 11.1 million annotated SA-1B images, 4.4 million JourneyDB, 9.5 million FLUXDB, and a 120,000-image MiniT2I high-quality set. Multi-stage curriculum ran 256px then 512px then 1024px on the PyTorch for ROCm training Docker image rocm/pytorch-training:v25.5, bfloat16 mixed precision, batch size 2048 on eight MI300X nodes. REPA aligns early transformer layers with frozen DINOv2 features. One-step distillation combines adversarial and diffusion losses with a discriminator whose feature extractor is a frozen E-MMDiT backbone. Model weights and full training code are open-sourced on Hugging Face at amd/Nitro-P and GitHub at AMD-AGI/Nitro-P.</p>
+  <p class="source-footer"><a href="https://rocm.blogs.amd.com/artificial-intelligence/nitro-p/README.html" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><rect x="12" y="14" width="96" height="54" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><rect x="12" y="14" width="96" height="10" fill="#1e3a8a" opacity="0.18"/><text x="60" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#1e3a8a" letter-spacing="-0.5">$0.10/s</text><text x="60" y="60" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">120s · 16:9 · US ONLY</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Genie 4 lands on the Gemini API at $0.10 per second of world, 120-second session cap, US data centers only.</h3>
+    <p class="kicker">Google · 2026-11-20 · <a href="https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Google priced Genie 4 on the Interactions API at $1.50 per million input tokens, $9 per million output text tokens, $17.50 per million output video-with-audio tokens — roughly $0.10 per second of generated world, with 120-second sessions, 16:9 output only, US-only.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Google's developer-facing writeup for Genie 4 on the Gemini API set out pricing, caps, and limits one day after the consumer rollout. Pricing: $1.50 per million input tokens, $9 per million output text tokens, and $17.50 per million output video tokens with audio, which the post translates to roughly $0.10 per second of generated world. Paid tiers cap concurrency at 2, 5, and 10 active sessions. Session length maxes at 120 seconds; output is 16:9 only; sessions cannot be resumed; service runs only from U.S. data centers; there is no free tier.</p>
+  <p>Latency targets: keyboard control responds in 0.2–0.5 seconds; the post warns visible stutter begins past 150 milliseconds of round-trip time. Every frame carries imperceptible SynthID watermarking. The Interactions API exposes Genie 4 through the same primitives as Veo and Imagen, which matters because it inherits the rest of the Gemini SDK's tool-use, function-calling and MCP machinery.</p>
+  <blockquote class="pull-quote">"Each session supports up to 120 seconds of continuous generation at 720p and 24 fps with synchronized native audio."<cite>— Google Genie 4 API post</cite></blockquote>
+  <p>The practical read: the $0.10-per-second rate is the first publicly posted price for interactive world-model output from a frontier lab, and the 120-second cap is a hard constraint that puts Genie firmly inside "prototyping and research synthetic worlds" rather than game runtime. US-only is the compliance consequence of SynthID watermarking plus the open question of what consent and persistence look like for live world-model outputs, which Google is navigating conservatively on launch.</p>
+  <p class="source-footer"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><text x="60" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1e3a8a" letter-spacing="-0.5">84.5%</text><g stroke="#1e3a8a" stroke-width="1" fill="none"><circle cx="22" cy="58" r="5"/><circle cx="34" cy="58" r="5"/><circle cx="46" cy="58" r="5"/><line x1="27" y1="58" x2="29" y2="58"/><line x1="39" y1="58" x2="41" y2="58"/></g><text x="80" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">MedChemBench · 99 · GPT-6.2 Astra</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">OpenAI's MedChemBench: GPT-6.2 Astra 84.5 percent on 99 drug-chemistry problems from 117 papers.</h3>
+    <p class="kicker">OpenAI · 2026-11-20 · <a href="https://openai.com/index/introducing-medchembench/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">OpenAI released MedChemBench — 99 problems from 117 papers and patents covering 761 molecular structures, grading structure reconstruction, scientific reasoning, ranking and property prediction. GPT-6.2 Astra tops it at 84.5 percent.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>MedChemBench tests whether models can connect molecular structure with experimental evidence, compare compounds, and predict properties — the day-to-day work of medicinal chemists. It draws 99 problems from 117 papers and patents covering 761 distinct molecular structures. Each problem gives the model the context available at a chosen point in a research program: the biological target, the research goals, the compounds studied so far, and selected findings. Grading splits into four components: molecular structures (atom connections and stereochemistry), scientific reasoning, ranking and selection, and property predictions versus reported numerical values.</p>
+  <p>Headline results at xhigh reasoning effort: GPT-6.2 Astra 84.5 percent, GPT-6 Astra 83.3 (83.8 at max), GPT-6.1 Sol 82.0, GPT-6.1 Terra 75.1, GPT-5.6 Sol 58.2. GPT-6 Astra earned 95.4 percent on the structure component at xhigh — the strongest subscore. Figure 2 plots 51 model-setting combinations across nine models from GPT-5.6 onward. Spatial-reasoning example: a problem to assemble an 18-atom ring; GPT-6 Astra reconstructed it correctly in all ten responses, GPT-5.6 Sol produced a 15-atom ring, GPT-5.6 Luna disconnected fragments, both failing all ten.</p>
+  <blockquote class="pull-quote">"These results do not establish whether models can discover new drugs or improve laboratory decisions."<cite>— OpenAI MedChemBench post</cite></blockquote>
+  <p>OpenAI is specific about limits: scores average 99 problems, each response is a single attempt with no tools or feedback, and prior exposure to the published sources cannot be ruled out. Where models stumbled: selection and numerical prediction categories, where even Astra earned about half the available credit. The benchmark arrives the same week Reuters reported seven large pharma firms — GSK, Bristol Myers, Novartis, Eli Lilly, Novo Nordisk, AstraZeneca, Sanofi — reporting up to 50 percent cuts to preclinical timelines from AI, with Anthropic positioned as rival, partner or both for the whole cohort.</p>
+  <p class="source-footer"><a href="https://openai.com/index/introducing-medchembench/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><rect x="16" y="22" width="88" height="10"/><rect x="16" y="22" width="80" height="10" fill="#1e3a8a" opacity="0.55"/><rect x="16" y="46" width="88" height="10"/><rect x="16" y="46" width="2" height="10" fill="#1e3a8a"/></g><text x="12" y="20" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">GPT-6 54%</text><text x="12" y="44" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">GPT-6.2 0.2%</text><text x="60" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">REASONING EXTRACTION ASR</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">OpenAI's adversarial-distillation defenses drop reasoning-extraction attacks from 54 percent to 0.2 percent.</h3>
+    <p class="kicker">OpenAI · 2026-11-20 · <a href="https://openai.com/index/combatting-adversarial-distillation/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">OpenAI said updated safeguards in GPT-6.2 Astra cut adaptive-black-box reasoning-extraction attack success from 54.0 percent on GPT-6 Astra to 0.2 percent, naming distillation campaigns tied to DeepSeek and Moonshot AI.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>OpenAI's adversarial-distillation post lays out a request-level and campaign-level defense stack aimed at stopping other parties from using a model's chain-of-thought as training data. Request-level: adversarial training using successful extraction attacks, input classifiers for extraction attempts, output classifiers for leaks in assistant messages and tool-call arguments covering both streaming and non-streaming responses, and API-level controls that limit cross-user, cross-workspace, cross-organization and cross-model-family reuse of protected reasoning. For GPT-6.2 Astra and Sol, reasoning is tied to the conversation history that produced it; rewriting an earlier message drops the trailing reasoning, and older model families with weaker safeguards cannot read it.</p>
+  <p>Adaptive black-box red-teaming aggregated across six attacker models reports a reasoning-extraction attack success rate of 54.0 percent against GPT-6 Astra's original safeguards and 0.2 percent against GPT-6.2 Astra. For protected reasoning from the current request only, the drop is 22.9 to 0.9. On GPT-6.2 Astra every attack type stays below 1 percent. OpenAI says it is back-porting selected safeguard improvements to GPT-6 Astra.</p>
+  <blockquote class="pull-quote">"OpenAI supports legislation giving the U.S. government more tools to sanction foreign actors that illicitly extract capabilities."<cite>— OpenAI adversarial-distillation post</cite></blockquote>
+  <p>Campaign-level: weekly enforcement actions in 2026 have ranged from thousands to tens of thousands of accounts, with the rate climbing in summer 2026. OpenAI briefed Congress in February that DeepSeek was attempting to distill U.S. frontier models; in September it disrupted a campaign and attributed a core part of it to individuals associated with Moonshot AI (developer of Kimi). A companion cyber-distillation study pits teacher-student fine-tunes on ExploitBench and SEC-bench Pro: exact-trace students outperform summary-trained students after SFT, and exact-trace students lead at the largest inference budget after lightweight RL, which matches a parallel Anthropic finding on SWE-bench Verified that full transcripts transfer more capability than summaries.</p>
+  <p class="source-footer"><a href="https://openai.com/index/combatting-adversarial-distillation/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><text x="60" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#1e3a8a" letter-spacing="-1">14%</text><text x="60" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">PPA GAIN · GPU IP</text><g stroke="#1e3a8a" stroke-width="0.6" fill="none"><rect x="16" y="62" width="88" height="8"/><rect x="16" y="62" width="12" height="8" fill="#1e3a8a" opacity="0.25"/></g></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">OpenAI says its models delivered 14 percent PPA on an AMD flagship GPU in under five months.</h3>
+    <p class="kicker">Tom's Hardware · 2026-11-20 · <a href="https://www.tomshardware.com/pc-components/gpus/openai-says-its-models-helped-amd-improve-its-upcoming-flagship-gpu-design-by-14-percent-ppa-gpt-models-also-helping-lisa-sus-outfit-boost-its-new-cpus" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">OpenAI's RTL-rewriting pipeline achieved up to 14 percent power-performance-area improvement on an unnamed AMD flagship GPU IP in under five months, with AMD confirming single-digit PPA gains on its next CPU and incorporating some AI changes in silicon sent to manufacturing.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Tom's Hardware's Thursday writeup laid out OpenAI's claim in detail: rewriting SystemVerilog RTL, its models condensed a year of conventional chip development into under five months, with up to 14 percent power-performance-area improvement on an unnamed AMD flagship GPU IP. On the same engagement, OpenAI also reports unspecified single-digit PPA gains on AMD's next CPU. Earlier work on the in-house Jalapeño compute unit cut cell area by 13 percent and latency to one clock cycle; a multiplier redesign cut area about 15 percent. GPT-6.2 Astra scored highest on throughput-and-area optimization in tests on PicoRV32 and Ibex cores.</p>
+  <p>AMD confirmed the gains and incorporated some AI-generated findings in silicon already sent to manufacturing, according to the piece. OpenAI noted that AI-accelerated engineering needs monitoring to prevent feature omissions. Commentary from the article: hyperscalers and AI labs are seeking second-source accelerators, and the demonstration strengthens AMD's MI300/MI350 story against Nvidia. The piece also notes that broader deployments are pinned to 2027 and that engineering samples for Jalapeño were available as of June 2026, which places OpenAI's Broadcom-partnered accelerator timeline on the same track as this work.</p>
+  <blockquote class="pull-quote">"A year of conventional chip development condensed into under five months."<cite>— OpenAI methodology, per Tom's Hardware</cite></blockquote>
+  <p>Open questions in the writeup: whether the tested models were unmodified GPT variants or fine-tunes, and whether vendor EDA tools were in the loop at any stage. The post concedes the methodology does not say. Still, the PPA number is the first public figure on frontier-model RTL co-design at production stakes and lands the same week OpenAI and Foxconn announced a multi-year partnership to co-design US-manufactured AI data-center racks.</p>
+  <p class="source-footer"><a href="https://www.tomshardware.com/pc-components/gpus/openai-says-its-models-helped-amd-improve-its-upcoming-flagship-gpu-design-by-14-percent-ppa-gpt-models-also-helping-lisa-sus-outfit-boost-its-new-cpus" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><rect x="18" y="20" width="50" height="40" rx="4" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><path d="M 72 40 Q 86 40 94 34"/><path d="M 72 44 Q 86 44 94 38"/><path d="M 72 48 Q 86 48 94 42"/></g><circle cx="98" cy="38" r="3" fill="#1e3a8a"/><text x="42" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#1e3a8a" letter-spacing="1.2">DUPLEX</text><text x="60" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">GEMINI · TASKS</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Duplex moves into Tasks in Gemini: free-text prompts, Gemini 4 Hydrogen/Neon backbone, AP2 payments.</h3>
+    <p class="kicker">Google Research · 2026-11-20 · <a href="https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Yossi Matias, Yaniv Leviathan and Janet Zhou walked through Duplex's architectural history and announced its integration into Tasks in Gemini: unbounded free-text prompts, Gemini 4 Hydrogen and Neon as the newest backbones, and Agent Payments Protocol support.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Yossi Matias (VP, Google and GM, Google Research), Yaniv Leviathan (Google Fellow, Google Research) and Janet Zhou (Group Product Manager, Google Maps) traced Duplex from the 2018 narrow-domain recurrent-network stacks through 2022's LaMDA-plus-state-tracker hybrids to the current era: tasks defined in free text, with Gemini providing multimodal understanding, planning, and dialogue generation. The newest supported backbones are Gemini 4 Hydrogen and Gemini 4 Neon. Business information from Duplex calls was shown in Search and Maps over a trillion times, a 2023 figure the post surfaces to anchor the scale.</p>
+  <p>Technical hurdles called out: pragmatic grounding (matching tasks to businesses using past call context, reading polite indirect refusals, keeping calls short), and low-latency streaming inference in the acoustic conditions of a compressed phone line with background noise. Every call opens by disclosing that it is an automated AI system calling from Google; businesses can opt out in Google Business Profile or say "Please stop calling my business" during a call. No software, booking system or staff training is required on the business side.</p>
+  <blockquote class="pull-quote">"Each call begins with a clear and honest disclosure that identifies itself as an automated AI system calling from Google."<cite>— Matias, Leviathan, Zhou</cite></blockquote>
+  <p>Planned or supported workflows named: analyzing utility bills, transactions via the Agent Payments Protocol (AP2), and coordination with users over email and RCS. Pixel Call Assist, which uses the same lineage, has shipped Call Screen and Hold for Me across five consecutive Pixel generations since 2019. The move arrives one week after the Gemini computer-use rollout on macOS — Google is deliberately extending the agent surface across voice, desktop and world-model modalities before the holiday.</p>
+  <p class="source-footer"><a href="https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1.2" fill="none"><path d="M 22 30 L 32 30 L 36 54 L 76 54 L 80 36 L 32 36"/><circle cx="42" cy="62" r="3"/><circle cx="70" cy="62" r="3"/></g><text x="92" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1e3a8a" letter-spacing="-0.5">2x</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">SPARKY · AGENT GATEWAY</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Walmart Sparky usage doubled, basket size up 40 percent; Agent Gateway opens to external AI agents on MCP.</h3>
+    <p class="kicker">AIM Media · 2026-11-21 · <a href="https://analyticsindiamag.com/ai-origins/walmarts-ai-agent-use-just-doubled-now-it-wants-to-control-everyone-elses/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Walmart CEO John Furner said Sparky usage more than doubled in Q3 FY27 (up 129 percent year over year), basket size up 40 percent, and the company opened the Walmart Agent Gateway to regulate external AI agents via MCP with per-user permissions and spending limits.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>At Walmart's Q3 FY27 earnings, CEO John Furner said usage of the Sparky shopping agent more than doubled in the U.S., citing a 129 percent year-over-year rise and a 40 percent increase in basket size when customers use Sparky. The agent has expanded to Mexico, Canada, and Sam's Club with voice and image shopping and new language support. Furner framed the system as agentic commerce integrated with Walmart's omnichannel infrastructure — pickup, delivery, and in-store flows all routed through the same agent surface.</p>
+  <p>Alongside, Walmart opened the Walmart Agent Gateway to let third-party AI agents transact on the platform through Model Context Protocol. Customers retain control: per-agent permissions, spending caps, and purchase-approval gates. Agent Profiles were expected to launch within a month to formalize that control layer. The Gateway is in early beta; developer access is request-based. The design positions Walmart as the merchant-side identity and policy plane for the agent-commerce era, similar to how Shopify positioned itself after Amazon refused to allow external agent access earlier this fall.</p>
+  <blockquote class="pull-quote">"Walmart launching a gateway means customers set spending limits and require approval for each agent purchase."<cite>— AIM Media summary of Furner's comments</cite></blockquote>
+  <p>Context: Sparky launched in June 2025 and had already drawn about half of Walmart app users to try it by mid-2026 per Talk Business, with heavy-engagement users spending about 35 percent more than non-users. Furner became CEO in February 2026; weekly active users doubled in one quarter earlier in the year. The Q3 doubling plus the Gateway announcement is the first time Walmart has explicitly positioned itself as the external-agent policy layer rather than an agent consumer.</p>
+  <p class="source-footer"><a href="https://analyticsindiamag.com/ai-origins/walmarts-ai-agent-use-just-doubled-now-it-wants-to-control-everyone-elses/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1.2" fill="none"><rect x="34" y="18" width="52" height="46" rx="4"/><circle cx="50" cy="32" r="3"/><circle cx="60" cy="32" r="3"/><rect x="46" y="44" width="28" height="8" rx="2" fill="#1e3a8a" opacity="0.4"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">NOTHING · DEC 8 · NO SCREEN</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Nothing sets Dec 8 for its first AI-native device, screenless, with a dedicated "Talk" key.</h3>
+    <p class="kicker">GSMArena · 2026-11-20 · <a href="https://www.gsmarena.com/nothings_screenless_ai_device_gets_an_official_launch_date-news-75567.php" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Nothing set December 8, 2026 as the reveal date for a screenless AI device. Teasers show a brushed-metal body with multiple physical buttons, a large "Talk" key, a recording-indicator button, and red and green LEDs. Campaign slogan: "Be present. It's noted."</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Nothing has set December 8, 2026, as the reveal date for its first AI-native device. Teasers from the company show a brushed-metal body carrying multiple physical buttons: a large "Talk" key, a recording-indicator button, and red and green status LEDs. There is no screen. The campaign slogan is "Be present. It's noted." The widely rumored read is that the device is an AI voice recorder with transcription and summaries, though Nothing has not confirmed that specification.</p>
+  <p>CEO Carl Pei has argued that current AI assistants lack understanding of users' daily lives, and that a dedicated device can capture the context ambient AI assistants miss. The pitch slots Nothing alongside the Humane Pin, Rabbit R1, Friend, and Limitless lineage of post-smartphone AI devices, and arrives after a year in which each of those categories has either stabilized at niche scale or faltered commercially. Nothing's advantage is the Nothing brand's existing audience and its ability to ship consumer hardware at retail scale.</p>
+  <blockquote class="pull-quote">"Be present. It's noted."<cite>— Nothing campaign tagline</cite></blockquote>
+  <p>Price, name, and complete specifications remain unannounced ahead of the December 8 reveal. The device's lack of a screen is the specific product-design bet: if the premise is that a phone's screen is the problem, a camera-plus-microphone-plus-Talk-key factor is the architectural answer. Whether it finds a market independent of existing phones and earbuds is the question the launch will answer in roughly two weeks.</p>
+  <p class="source-footer"><a href="https://www.gsmarena.com/nothings_screenless_ai_device_gets_an_official_launch_date-news-75567.php" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><rect x="18" y="22" width="40" height="36"/><circle cx="76" cy="30" r="2.6"/><circle cx="90" cy="30" r="2.6"/><circle cx="104" cy="30" r="2.6"/><line x1="78" y1="32" x2="90" y2="30"/><line x1="92" y1="32" x2="104" y2="30"/></g><text x="38" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">MCP</text><text x="60" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">SIEMENS · AGIBOT · GRIPPER</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Siemens and AGIBOT show an agent that designs 3D-printed humanoid grippers from text, wired through MCP.</h3>
+    <p class="kicker">3D Printing Industry · 2026-11-21 · <a href="https://3dprintingindustry.com/news/siemens-and-agibot-show-ai-agent-that-designs-3d-printed-humanoid-robot-grippers-from-a-text-prompt-256961/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">At Formnext 2026 in Frankfurt, Siemens, AGIBOT, EOS and AM Solutions showed an agentic workflow that designs and validates 3D-printable grippers from a text description, piping requirements through Model Context Protocol.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>At Formnext 2026 in Frankfurt, Siemens showed an agentic workflow with AGIBOT, EOS and AM Solutions that turns a text description into a 3D-printable humanoid robot gripper, including geometry adaptation, virtual simulation, and manufacturing preparation. The pipeline uses Siemens' Designcenter and Model Context Protocol so that a user's intent — described in natural language — reaches geometry generation, simulation and additive-manufacturing toolchains without hand-written scripts stitching them together.</p>
+  <p>The demonstration pairs the agent with an Erlangen production cell running on Industrial AI. The practical claim is less about any single design than about end-to-end traversal of the engineering stack by a single agent, with MCP as the lingua franca between planning, CAD, simulation and metal-additive manufacturing. The piece positions the work as Siemens' continuation of its broader Industry 4.0 strategy into agent-native design.</p>
+  <blockquote class="pull-quote">"An AI agent that designs 3D printed humanoid robot grippers from a text prompt."<cite>— 3D Printing Industry report</cite></blockquote>
+  <p>Context: 3D Printing Industry reported Oct 30 that AI models had designed 3D-printed bone scaffolds in twelve seconds; the gripper demonstration extends the same thesis into articulated end-of-arm tools. The MCP piece matters because the same protocol now runs between Claude Code, Codex, Cursor, LangChain's new Tool Gateway, and Google's Gemini Tool Retrieval — the standard that started as a niche Anthropic release is now industrial-automation infrastructure.</p>
+  <p class="source-footer"><a href="https://3dprintingindustry.com/news/siemens-and-agibot-show-ai-agent-that-designs-3d-printed-humanoid-robot-grippers-from-a-text-prompt-256961/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><rect x="18" y="20" width="84" height="38"/><line x1="18" y1="30" x2="102" y2="30"/><circle cx="24" cy="25" r="1.4" fill="#1e3a8a"/><circle cx="30" cy="25" r="1.4" fill="#1e3a8a"/><circle cx="36" cy="25" r="1.4" fill="#1e3a8a"/></g><text x="60" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a">KIRO · QODO</text><text x="60" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">AI CODE GOVERNANCE</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">AWS wires Qodo review into Kiro: context-aware checks on AI-generated code before the pull request opens.</h3>
+    <p class="kicker">AWS Developer Blog · 2026-11-21 · <a href="https://aws.amazon.com/blogs/devops/bringing-ai-code-governance-into-kiro-with-qodo/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">AWS and Qodo integrated a Kiro power that reviews AI-generated code against organizational standards inside the development workflow, activating only when needed so it doesn't flood the context window.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>AWS and Qodo added a Kiro power that sits inside the agentic-development workflow and reviews AI-generated code against an organization's standards before the pull request is opened. The module is designed to activate only when a change crosses the policy threshold, so the review tool isn't eating context budget for every edit. Teams run inference and review inside their own AWS account and Region to meet data-residency requirements, which is the piece that makes the integration enterprise-shaped.</p>
+  <p>The integration is the second Kiro power AWS has shipped this month. On Nov 17 AWS published an AI DBA assistant for Aurora and RDS built with Kiro, using the same compose-a-specialized-agent pattern. Taken together they describe AWS's bet on Kiro: compose small, fenced agents and plug them into the existing developer workflow rather than ship a single omnibus agent surface.</p>
+  <blockquote class="pull-quote">"Engineers receive context-aware feedback on AI-generated code against organizational standards before a pull request is created."<cite>— AWS Developer Blog</cite></blockquote>
+  <p>The release dovetails with LangChain's LangSmith Tool Gateway from last week and Gemini's Tool Retrieval preview: three complementary pieces at different layers of the stack addressing one shared problem — how to govern what AI-written code touches before it reaches production.</p>
+  <p class="source-footer"><a href="https://aws.amazon.com/blogs/devops/bringing-ai-code-governance-into-kiro-with-qodo/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech trend">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><path d="M 14 62 L 32 54 L 50 44 L 68 34 L 86 26 L 104 20"/></g><circle cx="86" cy="26" r="2.4" fill="#1e3a8a"/><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">TIME HORIZON · OPEN-ENDED LAG</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-trend">Trend</span></div>
+    <h3 class="headline">METR Q4 update: frontier models still fail to design evaluations METR can use.</h3>
+    <p class="kicker">MIT Technology Review · 2026-11-20 · <a href="https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">METR added judgment-heavy tasks to its time-horizon plot. Models still lag on open-ended work, and none of the AI-designed evaluations was good enough for METR employees to find useful.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Grace Huckins reported METR's Q4 2026 capability update, which extends METR's time-horizon plot — the plot that previously showed the length of tasks frontier models could complete doubling about every four months — by adding tasks humans would take far longer to finish, plus more open-ended tasks. Many completion times are estimates because paying people for tasks lasting hundreds of hours or requiring rare expertise is prohibitive.</p>
+  <p>The new judgment-heavy tasks included designing AI evaluations and scoring philosophical arguments. METR staff found none of the AI-designed evaluations useful; some newer models, including Opus 5.5, reached "borderline above the bar" where a year earlier every model was "clearly below the bar." On scoring philosophical arguments, agents were judged by agreement with a single reviewer — a methodological choice the article names and keeps in view. Models remain strongest at verifiable software engineering, which is where RL has the most purchase.</p>
+  <blockquote class="pull-quote">"Judgment-laden tasks are much harder to quantify. Clean, robust trends are unlikely."<cite>— Matt Putz, METR technical staff</cite></blockquote>
+  <p>Sayash Kapoor, incoming UC Berkeley computer scientist, told MIT Tech Review that evaluations need to become more creative and cited an August preprint (arXiv 2607.27191) showing AI models cannot yet reproduce human computer science research on their own; he expects research taste to remain a major bottleneck. OpenAI's Wednesday blog post acknowledged the same thing from the inside: its models perform worse on real-world tasks assigned by employees than on the verifiable tasks in METR's original suite. An earlier, heavily redacted METR report from this month claimed AI might be speeding up Anthropic R&D by a factor of two — the kind of claim that lands with new weight now that Anthropic is public.</p>
+  <p class="source-footer"><a href="https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><text x="60" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1e3a8a" letter-spacing="-0.3">∂u/∂t · ∇·u=0</text><text x="60" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#1e3a8a" letter-spacing="1.2">BLOWUP · 79 PAGES</text><text x="60" y="68" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">LEAN 4 · 600K LINES</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Buckmaster and Alpöge post a 79-page Navier-Stokes blowup proof plus a claimed Generalized Riemann result, same day.</h3>
+    <p class="kicker">Scientific American · 2026-11-20 · <a href="https://www.scientificamerican.com/article/ai-just-solved-the-real-navier-stokes-problem/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">NYU's Tristan Buckmaster and Anthropic's Levent Alpöge posted an AI-aided 79-page proof of finite-time blowup for 3D Navier-Stokes with a 600,000-line Lean 4 formalization, plus a separate claimed proof of the Generalized Riemann Hypothesis — both unreviewed.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Peter Hall's Scientific American piece lands the week of two unreviewed mathematical claims from the same pair: Tristan Buckmaster, professor at NYU, and Levent Alpöge, an Anthropic employee. Buckmaster posted their blowup proof for 3D Navier-Stokes on Mastodon at 8:37 a.m. EST, without the usual polish, saying they "couldn't risk waiting" after the earlier controversy with OpenAI's September proof. The write-up is 79 pages and comes with a 600,000-line Lean 4 formalization. Independent checks confirm the Lean files match the source and compile against Mathlib, though the claim itself has not been peer-reviewed.</p>
+  <p>The context: in September, OpenAI announced a Navier-Stokes blowup proof that technically met the Clay Millennium Prize conditions but relied on a finely tuned external forcing to stir the liquid toward infinite velocity — a loophole in the problem statement many mathematicians find unsatisfying. Buckmaster and Alpöge claim to close that loophole with a proof requiring no external force. On the same morning the two released a separate claimed proof of the Generalized Riemann Hypothesis, with Anthropic's Levent Alpöge saying Claude produced rapid progress in the final stages. A 239-megabyte archive of 175,187 Lean source files accompanies the Riemann claim.</p>
+  <blockquote class="pull-quote">"After the earlier controversy, we couldn't risk waiting."<cite>— Tristan Buckmaster, NYU Courant</cite></blockquote>
+  <p>Buckmaster has argued OpenAI's September effort attempted to scoop their work using his account data, a claim OpenAI denies. Scientific American notes that neither proof has independent verification and the certificate behind the Riemann claim had not yet been posted at publication time. Clay's $1 million prize is reserved for a peer-reviewed solution, which both of these claims are two years and several expert panels away from, if ever. Still: the field now has two separately released, machine-verified-at-source Lean artifacts to interrogate.</p>
+  <p class="source-footer"><a href="https://www.scientificamerican.com/article/ai-just-solved-the-real-navier-stokes-problem/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech trend">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="0.8" fill="none"><path d="M 20 60 L 28 44 L 36 56 L 48 32 L 56 46 L 68 26 L 80 40 L 92 22"/></g><circle cx="48" cy="32" r="1.8" fill="#1e3a8a"/><circle cx="68" cy="26" r="1.8" fill="#1e3a8a"/><circle cx="92" cy="22" r="2.4" fill="#1e3a8a"/><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">MATHOCALYPSE · MIT</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-trend">Trend</span></div>
+    <h3 class="headline">"Math has changed more in the last two months than in the last 100 years," Kra tells MIT panel.</h3>
+    <p class="kicker">MIT News · 2026-11-20 · <a href="https://news.mit.edu/2026/following-mathocalypse-mathematicians-consider-future-1120" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">A packed MIT panel with Buckmaster, Hopkins, Kra, and Borga, moderated by Kevin Hartnett, asked what mathematicians are for after OpenAI released 722 claimed AI proofs in a single month — an episode now called the "mathocalypse."</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Jennifer Chu reported from "AI and Society: The Future of Math," a panel in MIT's Building 3 co-sponsored by the Department of Mathematics and MITHIC/SERC. Moderator Kevin Hartnett, science writer and author of *The Proof in the Code*, sat down with Jacopo Borga (MIT), Michael Hopkins (Harvard), Bryna Kra (Northwestern, a drafter of the Leiden Declaration on AI and Mathematics) and Tristan Buckmaster (NYU Courant). The event's framing: in September, OpenAI said thousands of its agents, working 88 hours on one challenge, produced a Navier-Stokes proof — the same problem Buckmaster and his Anthropic collaborator had been close to solving. A month later OpenAI released 722 manuscripts claiming AI had cracked many major open problems; the field calls this the "mathocalypse."</p>
+  <p>Kra said math has changed more in the past two months than in the previous hundred years, describing the moment as both exciting and frightening. Hopkins called the AI-generated papers nonsense and flagged their "strange ideas," maintaining a distinction between AI math and human math. Buckmaster argued math's importance depends on human understanding. Borga said journals have been the main way mathematicians are judged and that a new metric is needed; he added that students need space to learn and described the field as having "open ground to explore." Hopkins mentioned a student skilled at prompting AI for insights, suggesting that may be "a new kind of mathematician." Kra's own journal has seen a sharp rise in AI-assisted submissions and hired an additional managing editor.</p>
+  <blockquote class="pull-quote">"For math to be important, it has to have human understanding."<cite>— Tristan Buckmaster, NYU Courant</cite></blockquote>
+  <blockquote class="pull-quote">"Just do what you love."<cite>— Buckmaster, to students considering leaving the field</cite></blockquote>
+  <p>Chu notes some journals are now placing more value on exposition and references a video journal called *Mathematical Discourse*. The panel is the first in a planned MITHIC/SERC series on AI and society. Buckmaster posted his and Alpöge's new Navier-Stokes manuscript on Mastodon the same morning — a timing choice that puts the panel's unresolved questions into sharper material relief.</p>
+  <p class="source-footer"><a href="https://news.mit.edu/2026/following-mathocalypse-mathematicians-consider-future-1120" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><rect x="24" y="22" width="24" height="18"/><rect x="54" y="22" width="24" height="18"/><rect x="84" y="22" width="24" height="18"/></g><text x="60" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#1e3a8a">NPU10</text><text x="90" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#1e3a8a">NPU11</text><text x="36" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#1e3a8a">1.0</text><text x="60" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">AMDXDNA · LINUX 7.5</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">AMDXDNA driver reaches 1.0 in Linux 7.5 with NPU10 and NPU11 support for Zen 6 Ryzen AI parts.</h3>
+    <p class="kicker">Phoronix · 2026-11-21 · <a href="https://www.phoronix.com/news/AMDXDNA-1.0-Linux-Driver" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The AMDXDNA accelerator driver hit v1.0 in Linux 7.5, adding support for NPU10 (0x14) and NPU11 (0x15) — the NPU3-based revisions expected on Zen 6 Ryzen AI client SoCs — and the first official release with AIE4 device support.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The AMDXDNA accelerator driver landed in Linux 7.5 at version 1.0 with support for NPU10 and NPU11 — NPU3-based revisions 0x14 and 0x15 believed to be the IP for upcoming Zen 6 Ryzen AI client SoCs. It is the first official AMDXDNA release with AIE4 device support. Patches were queued for DRM-Next via the drm-misc-next pull request. On the Linux side, on-device LLM inference depends on user-space stacks like FastFlowLM, Lemonade, and Unsloth Desktop, which enabled LLM work on earlier Ryzen AI NPUs this year.</p>
+  <p>The driver is AMD's open-source path to Ryzen AI parity with NVIDIA's RTX and Jetson lines on Linux, which is where developers prototype. It positions AMD's Ryzen AI NPUs for on-device inference compatible with PyTorch, vLLM, and Hugging Face — the same stack hyperscaler accelerators use, scaled down to the client. The release rounds out an SC26 week in which AMD also claimed its EPYC Venice lineup is best for agentic workloads, placed in over 40 percent of the new TOP500 list, and demonstrated native FP64 on the MI430X against Nvidia's emulated approach.</p>
+  <blockquote class="pull-quote">"The AMDXDNA accelerator driver reaches v1.0 in Linux 7.5."<cite>— Phoronix</cite></blockquote>
+  <p>Practically this means a Zen 6 laptop or mini-PC with AMD's Ryzen AI silicon can boot a distro built from Linux 7.5 and see the NPU as a first-class accelerator. The gap to NVIDIA's CUDA shrinks by a specific amount — on-device inference in the open-source stack — this week.</p>
+  <p class="source-footer"><a href="https://www.phoronix.com/news/AMDXDNA-1.0-Linux-Driver" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><rect x="18" y="52" width="10" height="16" fill="#1e3a8a" opacity="0.55"/><rect x="32" y="40" width="10" height="28" fill="#1e3a8a" opacity="0.70"/><rect x="46" y="28" width="10" height="40" fill="#1e3a8a"/><rect x="60" y="34" width="10" height="34" fill="#1e3a8a" opacity="0.70"/><rect x="74" y="44" width="10" height="24" fill="#1e3a8a" opacity="0.55"/><rect x="88" y="52" width="10" height="16" fill="#1e3a8a" opacity="0.40"/></g><text x="60" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#1e3a8a">TOP500 · 40%+</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">AMD claims 40 percent of the new TOP500 as SC26 pits Instinct MI430X native FP64 against Vera CPU, Rubin HPC.</h3>
+    <p class="kicker">Tom's Hardware · 2026-11-21 · <a href="https://www.tomshardware.com/tech-industry/supercomputers/this-week-on-toms-hardware-premium-21-november-2026-amd-nvidia-and-more-show-off-the-future-of-high-performance-computing-at-sc26" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">At SC26, AMD claimed over 40 percent of the new TOP500 with its MI430X leaning on native FP64 against Nvidia's emulation. Nvidia showed Vera gains of up to 39 percent from software tuning and announced Rubin HPC with more than 50,000 CUDA cores for 2028.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Sayem Ahmed's Tom's Hardware SC26 roundup, with Jake Roach on the show floor, lays out both vendors' positioning. AMD's angle: its Instinct MI430X supports native double-precision FP64, which it pitched against Nvidia's emulated approach. AMD also claims its EPYC Venice lineup is best for agentic workloads and that AMD now accounts for more than 40 percent of the new TOP500 list (with a reported 14 percent gain in its position; the article notes the wording is ambiguous on whether that's systems or ranking metric). Lux, developed with the U.S. Department of Energy, is AMD's leading system; Discovery, with EPYC and Instinct, is expected in 2028.</p>
+  <p>Nvidia's angle: Vera, Nvidia's new CPU, was marketed as built for agentic AI. Nvidia CPU chief Ian Finder distanced the design from that framing, calling the idea that Nvidia had predicted the agentic moment "absurd" and crediting design know-how and product intuition. Nvidia demonstrated that software tuning for its custom Olympus Arm cores can gain up to 39 percent on some workloads — the only cited example is matrix multiplication. Nvidia also announced Rubin HPC, a Rubin GPU variant for agentic workflows and scientific simulations with large datasets, carrying over 50,000 CUDA cores and arriving in 2028. The top 10 of the TOP500 is unchanged: China's LineShine in Shenzhen stays first, El Capitan second.</p>
+  <blockquote class="pull-quote">"The idea that Nvidia predicted the agentic moment is absurd."<cite>— Ian Finder, Nvidia CPU chief</cite></blockquote>
+  <p>The article's structural read: HPC headline benchmarks are increasingly disconnected from the workloads vendors actually sell, and most new HPC hardware isn't tested against TOP500's Linpack benchmark. SC26 looked less like a TOP500 refresh and more like an AI-adjacent hardware showcase, with both companies pitching the same customers for the same workloads.</p>
+  <p class="source-footer"><a href="https://www.tomshardware.com/tech-industry/supercomputers/this-week-on-toms-hardware-premium-21-november-2026-amd-nvidia-and-more-show-off-the-future-of-high-performance-computing-at-sc26" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><rect x="18" y="20" width="36" height="42"/><rect x="60" y="20" width="18" height="42"/><rect x="84" y="20" width="18" height="42"/></g><text x="36" y="46" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a">OPENAI</text><text x="69" y="46" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a">FOX</text><text x="93" y="46" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a">USA</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">MULTI-YEAR · CO-DESIGN</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">OpenAI and Foxconn partner to co-design multiple generations of US-manufactured AI data-center racks.</h3>
+    <p class="kicker">Analytics India Mag · 2026-11-20 · <a href="https://analyticsindiamag.com/ai-news-updates/openai-foxconn-partner-to-co-design-ai-data-centre-hardware/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">OpenAI and Foxconn announced a multi-year partnership to co-design US-manufactured AI data-center racks — no purchase commitment but OpenAI gets early access and an option to buy, with Foxconn handling cabling, networking, cooling, power.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Siddharth Jindal reported OpenAI and Hon Hai Technology Group (Foxconn) have agreed to co-design and develop multiple generations of AI data-center racks in parallel, aligning OpenAI's infrastructure roadmap with Foxconn's engineering and manufacturing capabilities. There are no purchase commitments. OpenAI gets early access to evaluate new systems and the option to buy them. Both sides will broaden domestic sourcing, improve rack architecture for US manufacturing, and expand local testing and assembly. Foxconn, the world's largest manufacturer of AI data servers, will handle cabling, networking, cooling, and power.</p>
+  <p>Sam Altman called the effort a generational opportunity to reindustrialize America. Young Liu, Foxconn's chairman, said Foxconn is "uniquely positioned" to support OpenAI's mission. OpenAI's prior multi-year collaboration with Broadcom — 10 gigawatts of OpenAI-designed accelerators and networking with Ethernet connectivity, rack deployment beginning in the second half of 2026 and concluding by end of 2029 — is the reference architecture; Foxconn slots into the manufacturing and integration layer.</p>
+  <blockquote class="pull-quote">"This partnership is a step toward ensuring the core technologies of the AI era are built here."<cite>— Sam Altman, OpenAI CEO</cite></blockquote>
+  <p>The move lands the same week Oracle said its $300-billion OpenAI infrastructure contract is fully funded after a $20-billion capital raise and Nvidia's next-generation Vera Rubin racks are expected within weeks at Oracle's Abilene Stargate campus. The three announcements together map a supply chain running from Broadcom-designed OpenAI accelerators through Foxconn-manufactured US racks into Oracle-operated Stargate sites — a three-vendor stack OpenAI has been assembling in public for most of this year.</p>
+  <p class="source-footer"><a href="https://analyticsindiamag.com/ai-news-updates/openai-foxconn-partner-to-co-design-ai-data-centre-hardware/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><path d="M 18 24 L 36 32 L 54 44 L 72 52 L 90 58 L 102 62"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">TPU 8i ORDER · −20% · MEDIATEK UP</text><text x="92" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#1e3a8a">−1M</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Kuo: Google cuts 2027 Broadcom TPU orders 20 percent, shifts to MediaTek-designed TPU 8t.</h3>
+    <p class="kicker">Stock Analysis · 2026-11-20 · <a href="https://stockanalysis.com/news/broadcom-falls-google-tpu-cut-mediatek/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Analyst Ming-Chi Kuo reported Google is cutting about 1 million 2027 Broadcom-designed TPU 8i units — roughly 20 percent of the order, mostly 8i Max — in favor of more MediaTek-designed TPU 8t chips. Broadcom shares fell 11.4 percent, MediaTek about 10 percent.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Ming-Chi Kuo's note put specific figures on Google's 2027 TPU mix. Of the planned Broadcom-designed TPU 8i order, roughly 1 million units — about 20 percent — are being cut, mostly 8i Max. The gap is backfilled by more MediaTek-designed TPU 8t chips. Broadcom shares fell 11.4 percent on the day, MediaTek roughly 10 percent (markets reacted negatively to both; Broadcom on volume reduction, MediaTek on compressed margins against Nvidia's 2027 pricing floor).</p>
+  <p>The context: Nvidia-adjacent hyperscaler capacity has been a tight constraint on 2027 planning. Google's TPU program is the only viable hyperscaler second-source at the scale required for its own first-party Gemini training plus the DeepMind research backlog. Shifting the mix from 8i Max to 8t reads as a bias toward the inference-heavy workload Gemini 4 Hydrogen and Neon's deployment is driving — the smaller TPU 8t package carries doubled SRAM and HBM bandwidth per chip as announced earlier this month and is the piece Microsoft's MAI Decision 1.1 router is also sitting atop.</p>
+  <blockquote class="pull-quote">"About 1 million 2027 TPU 8i units are being cut, mostly 8i Max."<cite>— Ming-Chi Kuo note cited in Stock Analysis</cite></blockquote>
+  <p>If the note holds, Broadcom's 2027 revenue mix is now materially smaller than guided and Nvidia retains more of the hyperscaler TAM than the Vera Rubin cycle alone would suggest. The Friday market reaction — Broadcom down 11.4 percent on a Nasdaq-100 off 5.6 — compounded a bad week for every AI-adjacent name except Nvidia itself (down roughly 22.9 percent) and Anthropic (down 9 percent on its second day).</p>
+  <p class="source-footer"><a href="https://stockanalysis.com/news/broadcom-falls-google-tpu-cut-mediatek/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><rect x="18" y="20" width="84" height="40" fill="none" stroke="#1e3a8a" stroke-width="1"/><text x="60" y="36" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#1e3a8a">$ codex</text><text x="60" y="50" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#1e3a8a">0.171.0 · Sol</text><text x="60" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">DEFAULT MODEL</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Codex CLI 0.171.0 makes GPT-6.2 Sol the default for Plus, Pro, Enterprise and Edu.</h3>
+    <p class="kicker">OpenAI Codex Changelog · 2026-11-20 · <a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Codex CLI 0.171.0 added GPT-6.2 Sol and Astra, with Sol as default across ChatGPT Plus, Pro, Enterprise and Edu — the first time an OpenAI coding agent has defaulted to Sol-tier.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Codex CLI 0.171.0 added both GPT-6.2 Sol and GPT-6.2 Astra as model options and set Sol as default. The GPT-6.2 model family — Sol at $2/$10 per million input/output, Astra at $8/$40 — launched Nov 17 and is now available across ChatGPT Plus, Pro, Enterprise and Edu. The default switch to Sol in Codex is the first time OpenAI has made a Sol-tier model the agent default rather than an Astra-tier; the economics move accordingly.</p>
+  <p>The switch arrives the same day as OpenAI's MedChemBench release (Astra in the lead at 84.5 percent xhigh) and the adversarial-distillation safeguards post, which anchors the full capability stack of the GPT-6.2 cohort: Sol for agentic coding in Codex at a quarter the Astra cost, Astra for high-reasoning science and chemistry, with per-request reasoning protection against distillation attacks. The combined product shape matches what the market priced in through Thursday's Anthropic debut — frontier labs now compete on tiered-reasoning menus plus distillation defense rather than on single flagship capability.</p>
+  <blockquote class="pull-quote">"Codex CLI 0.171.0 adds GPT-6.2 Sol and Astra, with Sol as default."<cite>— OpenAI Codex changelog</cite></blockquote>
+  <p>The practical read for developers: tasks previously defaulted to GPT-6 Astra inside Codex now run on Sol unless explicitly overridden, which should cut per-session cost meaningfully on long-running Codex tasks while keeping the harness itself unchanged. The Astra option remains for workloads that need Astra-tier reasoning.</p>
+  <p class="source-footer"><a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1.4" fill="none"><circle cx="60" cy="40" r="18"/><line x1="46" y1="26" x2="74" y2="54"/></g><text x="60" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">BLOCK SIRI AI · iOS 27</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">Signal ships a Block Siri AI setting on iOS 27 after Meta Muse was shown reading Signal notifications.</h3>
+    <p class="kicker">Signal · 2026-11-20 · <a href="https://signal.org/blog/protecting-your-privacy/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Signal added a "Block Siri AI" setting on iOS 27 that blocks screenshots and hides Signal content in the App Switcher; on Android, Screen Security activates automatically when an AI assistant accesses the screen. macOS: guidance only, no block.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Signal's post, published Friday November 20 at 16:42 CET, laid out a per-platform defense: on iOS 27, a new "Block Siri AI" option under Settings &gt; Privacy stops Siri AI from accessing Signal content, blocks screenshots, and hides Signal content in the App Switcher; a 10-minute pause lets users take screenshots but warns messages could be exposed to AI agents during that window. On Android, the existing Screen Security feature now turns on automatically when Signal detects an AI assistant trying to access the screen. On Windows 11 the Screen Security feature introduced last year blocks screenshots, designed primarily against Microsoft Recall. On macOS, the necessary APIs are missing; the guidance is to add Signal to the excluded apps list under System Settings &gt; Siri &gt; Excluded Apps.</p>
+  <p>Signal names Meta's Muse specifically. The release follows a Reuters investigation that detailed Muse reading Signal messages on Android through notification, accessibility, and screenshot permissions. Signal's post argues that the permissions users granted at app setup were meant for using the app, not for giving AI agents access to sensitive content — which is a line-drawing claim with implications beyond Meta.</p>
+  <blockquote class="pull-quote">"Blocking screenshots is not a complete solution."<cite>— Signal, 2026-11-20</cite></blockquote>
+  <p>Signal calls on Apple, Google, and Microsoft to give developers better documented ways for apps to opt out of AI data access. The announcement sits beside Wednesday's NebuSec disclosure of a three-stage sandbox escape against Meta's Muse agent via a Chromium renderer bug plus browser-based exfiltration past the egress gate plus a Linux kernel flaw to reach root in the per-user VM. Meta patched the reported issues but hasn't confirmed the fixes or disclosed whether data was taken.</p>
+  <p class="source-footer"><a href="https://signal.org/blog/protecting-your-privacy/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><rect x="18" y="22" width="84" height="44"/><rect x="24" y="30" width="32" height="6" fill="#1e3a8a" opacity="0.4"/><rect x="24" y="42" width="54" height="6" fill="#1e3a8a" opacity="0.4"/><rect x="24" y="54" width="44" height="6" fill="#1e3a8a" opacity="0.4"/></g><text x="92" y="32" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#1e3a8a">SPACE</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">ChatGPT Space opens to all Plus users with self-updating pages that replace the Library.</h3>
+    <p class="kicker">OpenAI Help Center · 2026-11-20 · <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">ChatGPT Space lets Plus users (18+) build and share interactive pages and presentations that refresh automatically from connected apps. It replaces the Library section.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>OpenAI opened ChatGPT Space to all Plus users 18 and older. Space is a canvas for creating and sharing interactive pages and presentations that refresh automatically from the user's connected apps. It replaces what was previously the Library section. The pitch is less "new feature" and more "repositioning": the reusable artifact in a ChatGPT workspace is no longer a chat transcript but a composable, self-updating document.</p>
+  <p>The move slots into the agentic-work pattern OpenAI has been pushing all fall. ChatGPT for Accounting shipped Nov 20 on QuickBooks, Xero, NetSuite and Sage at $29 per user per month. OpenAI Daybreak opened to NATO and national cyber agencies the same day. Space fills in the consumer-facing surface for that work: a Plus user running a monthly review can keep the review page under Space, have the connected tools refresh it, and share a link rather than a snapshot.</p>
+  <blockquote class="pull-quote">"ChatGPT Space lets Plus users create and share interactive pages and presentations that can refresh automatically from connected apps."<cite>— OpenAI release notes</cite></blockquote>
+  <p>What's new that isn't obvious from the release note: Space replaces the Library, which means the mental model for how a user navigates their ChatGPT history is changing. Transcripts remain in their threads; the durable artifact is the page. That mirrors Claude's recent mobile app refresh around Chat/Projects/Artifacts/Code and is the clearest signal yet that both frontier labs treat the document, not the conversation, as the primary surface going forward.</p>
+  <p class="source-footer"><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1.2" fill="none"><rect x="34" y="16" width="52" height="56" rx="6"/><line x1="34" y1="60" x2="86" y2="60"/><rect x="40" y="64" width="10" height="4" fill="#1e3a8a"/><rect x="54" y="64" width="10" height="4" fill="#1e3a8a" opacity="0.6"/><rect x="68" y="64" width="12" height="4" fill="#1e3a8a" opacity="0.4"/></g><text x="60" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#1e3a8a">CLAUDE</text><text x="60" y="48" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.2">4 TABS · iOS · Android</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Claude mobile app redesigns around Chat, Projects, Artifacts and Code with long-press recents.</h3>
+    <p class="kicker">Analytics Insight · 2026-11-21 · <a href="https://www.analyticsinsight.net/tech-news/claude-app-gets-major-mobile-redesign-with-new-features" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Anthropic began rolling out a redesigned Claude mobile app with a bottom tab bar for Chat, Projects, Artifacts and Code, with long-press on tabs surfacing recent items.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Akshita Pidiha reported Anthropic is rolling out a redesigned mobile interface for the Claude app, built around coding, projects, and artifacts on phones, with easier starting and resuming of conversations. Anthropic designer Daniel DeStefanis announced the rollout on X, saying the team wanted a design that "better supports working with code, projects, and artifacts on mobile devices." A redesigned bottom tab bar surfaces Chat, Projects, Artifacts and Code as first-class destinations; long-pressing a tab surfaces recent items under that tab.</p>
+  <p>The refresh builds on design work already done for desktop Claude. DeStefanis described it as part of ongoing development, not the final version. Team credits: Pranathi Peri, Khalil Cader, Robert J. Bye, Andrew, and Graham. Anthropic has not disclosed further mobile changes but said more improvements are in development across desktop and mobile.</p>
+  <blockquote class="pull-quote">"The team wanted a design that better supports working with code, projects, and artifacts on mobile devices."<cite>— Daniel DeStefanis, Anthropic</cite></blockquote>
+  <p>The release echoes ChatGPT's Space launch the same week. Both apps are moving the center of gravity away from chronological conversation and toward durable artifact surfaces — a pattern that reflects how heavy users already work: long-lived projects, resurfaced code, pinned pages. The change also lands two business days after Anthropic's IPO and one day after the Reuters investigation into Meta Muse reading Signal notifications made mobile agent governance a mainstream concern.</p>
+  <p class="source-footer"><a href="https://www.analyticsinsight.net/tech-news/claude-app-gets-major-mobile-redesign-with-new-features" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><circle cx="40" cy="40" r="12"/><line x1="40" y1="28" x2="40" y2="52"/><line x1="28" y1="40" x2="52" y2="40"/><path d="M 56 40 L 80 40 M 76 36 L 80 40 L 76 44"/></g><text x="92" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a">50%</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">PRECLINICAL · ACCELERATED</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Seven pharma firms — GSK, BMS, Novartis, Lilly, Novo, AstraZeneca, Sanofi — say AI is halving preclinical time.</h3>
+    <p class="kicker">Reuters (via Investing.com) · 2026-11-20 · <a href="https://www.investing.com/news/stock-market-news/big-pharma-with-eye-on-anthropic-says-ai-is-shrinking-drug-discovery-timelines-5041287" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Reuters: seven major pharma firms report early-development time cut by up to half; Novartis went from three-year to 18–24-month project-to-candidate, Sanofi saved a year on lunsekimig, Novo cut design-test cycles from 8 to 3.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Michael Erman, Bhanvi Satija and Patrick Wingrove reported in Reuters that AI has sped up early-stage drug development at the largest pharma companies this year, cutting as much as half the time to produce new molecules and move them into the clinic. The named cohort includes GSK, Bristol Myers Squibb, Novartis, Eli Lilly, Novo Nordisk, AstraZeneca, and Sanofi. Alphabet's Isomorphic Labs anchors the biotech-plus-foundation-model founder claim; Anthropic is positioned as a rival, a partner, or both — depending on the firm.</p>
+  <p>Company-specific results: Sanofi saved at least a year developing the asthma treatment lunsekimig by skipping a dose-selection study. Novartis AI tools identified five targets for kidney disease; its average time from project start to drug candidate fell from three years to 18 months to two. Bristol Myers said a sickle cell anemia candidate would not have been developed without its AI systems. Novo Nordisk cut design-manufacture-test cycles from about eight to three, and cycle length from eight to four weeks. Sanofi's Matt Truppo expects early-discovery timelines to fall 20 to 25 percent within two years, maybe by half within five.</p>
+  <blockquote class="pull-quote">"There is no part of the discovery through development pipeline where we are not using AI."<cite>— Sharon Barr, AstraZeneca</cite></blockquote>
+  <blockquote class="pull-quote">"It would be great for them to cure one, and then let's talk about the rest."<cite>— Aliza Apple, head of Lilly TuneLab, on frontier-lab cure claims</cite></blockquote>
+  <p>Context on Anthropic: the company's Claude Science product launched this year, Novartis CEO Vas Narasimhan joined Anthropic's board, Novo Nordisk uses Anthropic models in R&D. Alumni Ventures' Luca Giani says frontier labs are shopping pharma acquisitions. Nearly 9 in 10 conventionally developed drugs fail in clinical trials, per PhRMA; in March, 129 AI-enabled drug candidates were identified across 69 companies, up from 117 eight months earlier.</p>
+  <p class="source-footer"><a href="https://www.investing.com/news/stock-market-news/big-pharma-with-eye-on-anthropic-says-ai-is-shrinking-drug-discovery-timelines-5041287" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><text x="60" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#1e3a8a" letter-spacing="-1">$20B</text><text x="60" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">RAISE · $300B CONTRACT</text><rect x="20" y="62" width="80" height="6" fill="none" stroke="#1e3a8a" stroke-width="0.6"/><rect x="20" y="62" width="80" height="6" fill="#1e3a8a" opacity="0.4"/></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Oracle says its $300B OpenAI contract is fully funded after $20B raise; Nvidia Vera Rubin racks due within weeks.</h3>
+    <p class="kicker">Reuters (via The Star) · 2026-11-20 · <a href="https://www.thestar.com.my/tech/tech-news/2026/11/21/oracle-says-openai-infrastructure-deal-is-fully-funded-after-final-capital-raise" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Oracle said Friday its infrastructure contract with OpenAI is fully funded after a final November $20 billion capital raise — about $10B equity at $116 and $10B senior notes — and that Nvidia Vera Rubin handover is on track for the coming weeks.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Oracle said on Friday its infrastructure contract with OpenAI is fully funded after a final capital raise earlier in November. The $20 billion raise comprised roughly $10 billion in stock and $10 billion in debt. Oracle shares rose as much as 3.3 percent in after-hours trading. The article from Harshita Mary Varghese, edited by Perla Velasco, says the statement came in response to investor scrutiny of Oracle's AI data-center expansion and growing exposure to OpenAI.</p>
+  <p>Project details: Oracle and OpenAI plan 4.5 gigawatts of additional US data-center capacity on top of the initial Stargate campus in Abilene, Texas, where OpenAI's GPT-6 Astra was trained. The Abilene campus is nearly complete; Oracle's next gigawatt-scale campus, in Shackelford County, Texas, is fully permitted. Handover of Nvidia's next-generation Vera Rubin racks is "on track" for the coming weeks, per Oracle. The underlying deal, per earlier WSJ reporting, is $300 billion of compute purchases over roughly five years.</p>
+  <blockquote class="pull-quote">"The financing we outlined at Oracle Investor Day, including vendor financing, is in place. Any further private discussions with vendors are just additional options."<cite>— Oracle, on X</cite></blockquote>
+  <p>Oracle's day-trade pattern reflected the broader sell-off: shares closed Friday at $101.19, down 8.48 percent, then rebounded about 3.5 percent after-hours on the statement. The company projects positive free cash flow in the second half of fiscal 2028 and more than $30 billion in fiscal 2029. For the AI financing debate — critics have called the loop of Nvidia capital into OpenAI contracts into Oracle data centers "circular" — the raise is Oracle's declaration that the loop is now closed as far as this contract is concerned.</p>
+  <p class="source-footer"><a href="https://www.thestar.com.my/tech/tech-news/2026/11/21/oracle-says-openai-infrastructure-deal-is-fully-funded-after-final-capital-raise" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><text x="60" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#1e3a8a" letter-spacing="-1">$75B</text><text x="60" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">COGNITION · ARR ~$900M</text><rect x="20" y="62" width="80" height="6" fill="none" stroke="#1e3a8a" stroke-width="0.6"/><rect x="20" y="62" width="56" height="6" fill="#1e3a8a" opacity="0.35"/></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Cognition fields $70–80B offers two months after a $48B round, Dealroom reports.</h3>
+    <p class="kicker">Dealroom · 2026-11-20 · <a href="https://dealroom.co/news/167954-cognition-fields-75b-offers-weeks-after-48b-round/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Dealroom: Cognition has received offers valuing it between $70 and $80 billion, two months after its $48B round. Run-rate revenue cited at about $900M. Existing investors: Andreessen Horowitz, Accel, Founders Fund, Khosla, Elad Gil, Pear VC.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Dealroom's note, drawing on Business Insider reporting, said Devin-maker Cognition has received offers valuing it between $70 and $80 billion, with the round sized in the $2 billion-plus range. The talks arrive two months after Cognition closed a $2 billion round at a $48 billion valuation in September, and about six months after a May round at a different valuation. Dealroom lists $3.7 billion total raised. Existing investors named: Andreessen Horowitz, Accel, Founders Fund, Khosla Ventures, Elad Gil, and Pear VC. The company is based in San Francisco; founders Scott Wu, Steven Hao, and Walden Yan started it in 2023.</p>
+  <p>Revenue: Cognition told investors run-rate revenue had grown to nearly $900 million, up from $492 million in May. The pace is inside the September figure of $1 billion ARR the company telegraphed earlier. Cognition said run-rate is "approaching $1 billion" without naming a date for crossing the threshold; the Dealroom note treats $900 million as the latest number in the room.</p>
+  <blockquote class="pull-quote">"The talks are still early, and valuation targets could change."<cite>— Dealroom summary</cite></blockquote>
+  <p>Context: SpaceX closed its $60 billion Cursor acquisition in August; Cursor's Composer 2 was built on Moonshot AI's Kimi K2.5. The Cognition round, if it closes at the top end, would value one coding-agent company at more than Cursor's exit price while Cursor is already inside SpaceX. Factory AI publicly accused Cognition employees of posing as job applicants to extract product information; Cognition denied and a former Factory adviser disputed the characterization. The dispute does not appear to have slowed the round.</p>
+  <p class="source-footer"><a href="https://dealroom.co/news/167954-cognition-fields-75b-offers-weeks-after-48b-round/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><text x="60" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#1e3a8a" letter-spacing="-1">$7.5B</text><text x="60" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">AMZN · DECART</text><rect x="20" y="62" width="80" height="6" fill="none" stroke="#1e3a8a" stroke-width="0.6"/><rect x="20" y="62" width="62" height="6" fill="#1e3a8a" opacity="0.4"/></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Amazon nears $7.5B Decart deal; announcement could land at AWS re:Invent Nov 30.</h3>
+    <p class="kicker">Crypto Briefing · 2026-11-21 · <a href="https://cryptobriefing.com/amazon-nears-deal-ai-startup-decart/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Amazon is nearing a $7.5B acquisition of Israeli AI startup Decart, nearly double its $4B May valuation. Founders Dean and Orian Leitersdorf and Moshe Shalev committed to stay five years. Nvidia held talks earlier; Anthropic walked at $6B in September.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Diego Almada Lopez's piece for Crypto Briefing, published Saturday Nov 21 at 12:27 EST, said Amazon is nearing a $7.5 billion acquisition of Decart, an Israeli AI startup founded in September 2023. The structure combines cash, stock, and performance-based earnouts. The deal could close as soon as early next week, with the announcement possibly timed to AWS re:Invent on Nov 30. The $7.5 billion price would make Decart one of the most expensive young AI companies ever acquired and among the largest Israeli tech exits on record.</p>
+  <p>Decart works on real-time world models and optimization tools that help AI models train efficiently across chip architectures, including Amazon's. It has performed well on Amazon's Trainium processors and has been a strategic Amazon customer since 2025. Prior funding: $300 million in May 2026 at roughly $4 billion, more than $400 million total. The three founders — Dean Leitersdorf, Orian Leitersdorf, and Moshe Shalev — have reportedly committed to stay for five years under the terms.</p>
+  <blockquote class="pull-quote">"The deal could close as soon as early next week."<cite>— Crypto Briefing, citing sources familiar</cite></blockquote>
+  <p>Context: Nvidia held talks with Decart earlier in 2026. Anthropic discussed an acquisition at about $6 billion that fell through in September. The AWS angle is specific: owning Decart keeps its chip-independent training optimization inside Amazon — useful on Trainium, usable across the fleet, and unavailable to Nvidia-and-Anthropic in a world where AWS is increasingly building its own silicon alongside Nvidia.</p>
+  <p class="source-footer"><a href="https://cryptobriefing.com/amazon-nears-deal-ai-startup-decart/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><text x="60" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#1e3a8a" letter-spacing="-1">$225B</text><text x="60" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">DATABRICKS · +18%</text><rect x="20" y="62" width="80" height="6" fill="none" stroke="#1e3a8a" stroke-width="0.6"/><rect x="20" y="62" width="68" height="6" fill="#1e3a8a" opacity="0.4"/></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Databricks in early talks at $225B valuation, roughly 18 percent above its August close.</h3>
+    <p class="kicker">Investing.com (WSJ) · 2026-11-20 · <a href="https://www.investing.com/news/company-news/databricks-seeks-225-billion-valuation-in-new-funding-talks-wsj-reports-5042986" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The Wall Street Journal reported Databricks is in early talks to raise several billion dollars at roughly $225B, 18–20 percent above the $190B round closed in August. No terms finalized; no S-1 filed.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The Wall Street Journal reported Databricks is in early talks to raise several billion dollars at a valuation of about $225 billion. No terms have been finalized, and the size or valuation could still shift. The number is roughly 18 to 20 percent above the $190 billion round the company closed in August — a $5 billion raise led by Coatue, with Blackstone, MGX, accounts advised by T. Rowe Price Associates and T. Rowe Price Investment Management, and new investor Sixth Street Growth. Databricks said at the time it had crossed a $7 billion revenue run-rate with more than 80 percent year-over-year growth.</p>
+  <p>A late-November analysis cited no public or confidential S-1 on file, so the $225 billion figure is preliminary. Still, the pace — a top-up round in roughly three months — matches the broader signal from Cognition's $75 billion talks and Anthropic's $26 billion strategic private placement last week: the private market is clearing new capital for the few names investors are convinced will capture the enterprise AI tail. Databricks sits at the data-and-governance layer, where its Lakebase, Genie and Unity AI Gateway products form the backbone enterprise AI deployments actually run on.</p>
+  <blockquote class="pull-quote">"At a valuation of $225 billion, according to people familiar with the matter."<cite>— WSJ, per Investing.com</cite></blockquote>
+  <p>Databricks published its own Genie ZeroOps agent in beta this week — automated diagnosis and PR-based fixes for broken data pipelines, approved by a human before production. The product-side news reinforces the funding-side narrative: Databricks is positioning itself as the enterprise AI operations plane, and the market is pricing that bet at $225 billion while the public IPO queue (Databricks is still private) continues to compress.</p>
+  <p class="source-footer"><a href="https://www.investing.com/news/company-news/databricks-seeks-225-billion-valuation-in-new-funding-talks-wsj-reports-5042986" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1.2" fill="none"><path d="M 16 24 L 32 30 L 48 44 L 64 56 L 80 60 L 96 68"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">NASDAQ 100 · −5.6% FRI · −10.4% WK</text><text x="92" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#1e3a8a">ANT $88</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Nasdaq 100 posts worst week since 2020 as Anthropic (ANT) touches five cents above its $83 IPO price.</h3>
+    <p class="kicker">247 Wall St / Invezz · 2026-11-20 · <a href="https://247wallst.com/investing/2026/11/20/anthropic-stock-came-within-5-cents-of-its-83-ipo-price-on-day-2-then-bounced-6-to-close-at-88-30-facebook-closed-its-day-2-10-below-its-ipo-price/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Anthropic's ANT fell to $83.05 on day two before bouncing to close at $88.30 (down 9 percent on the day). The Nasdaq 100 dropped 5.6 percent Friday, capping a 10.4 percent weekly loss. Nvidia fell about 22.9 percent on the week.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Anthropic's second day of trading on Friday November 20 tested the $83 IPO price almost immediately after the opening bell. ANT fell to a session low of $83.05 — five cents above the offer — then recovered to close at $88.30, down roughly 9 percent on the day (one source reports 8.5 percent and $88.91, the difference coming from intraday versus VWAP calculation). Thursday's debut had closed at $97.17, up 17 percent, after an intraday high near $115.10. The 24/7 Wall St piece notes Facebook closed its own day two 10 percent below its IPO price for comparison.</p>
+  <p>The Nasdaq 100 dropped 5.6 percent Friday, which capped a 10.4 percent weekly loss — the worst for the index since 2020. Nvidia fell about 22.9 percent on the week, closing at $125.53. Oracle closed at $101.19 down 8.48 percent before bouncing in after-hours on the $20 billion capital-raise confirmation. Broadcom fell 11.4 percent on the Kuo-note TPU cut. The market move was concentrated in AI-adjacent names and happened over a two-session stretch; the broader tape held up better.</p>
+  <blockquote class="pull-quote">"Anthropic stock came within 5 cents of its $83 IPO price on Day 2."<cite>— 24/7 Wall St</cite></blockquote>
+  <p>Drivers cited by reporters: investors cashing in Thursday's gain, a wider AI selloff that began in Asia overnight, Morgan Stanley exercising its greenshoe, and muted retail buying through the day. The combined effect: a first-pure-play-frontier-AI listing that cleared the $100B revenue question on Thursday and gave most of it back on Friday. Willett Advisors estimated roughly 5,300 current and former Anthropic staff hold about $433 billion in post-IPO wealth at Thursday's close — a figure Common Dreams flagged as exceeding the combined wealth of the bottom 45 million US households.</p>
+  <p class="source-footer"><a href="https://247wallst.com/investing/2026/11/20/anthropic-stock-came-within-5-cents-of-its-83-ipo-price-on-day-2-then-bounced-6-to-close-at-88-30-facebook-closed-its-day-2-10-below-its-ipo-price/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy trend">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><circle cx="60" cy="40" r="22"/><path d="M 38 40 Q 60 24 82 40 Q 60 56 38 40"/><line x1="60" y1="18" x2="60" y2="62"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">UN · BRIDGETOWN · MONDAY</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-policy">Policy</span><span class="tag tag-trend">Trend</span></div>
+    <h3 class="headline">UN opens an AI safety summit in Bridgetown Monday: 500 incident response teams in high-income countries, 6 in low-income.</h3>
+    <p class="kicker">UN News · 2026-11-21 · <a href="https://news.un.org/en/story/2026/11/1170181" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">UN Secretary-General António Guterres and Barbadian Prime Minister Mia Mottley open an AI safety summit in Bridgetown Monday. UN Special Envoy Amandeep Singh Gill describes the proposed framework as a tool for nations to build their own safety infrastructure.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>UN Secretary-General António Guterres and Barbadian Prime Minister Mia Mottley will co-host an AI safety summit in Bridgetown opening Monday. UN Special Envoy for Technology Amandeep Singh Gill described the proposed framework as a tool for nations to build their own safety infrastructure. The numbers that will anchor the opening remarks: high-income countries have 500 incident-response teams, compared with 6 in low-income nations. 135 leaders raised AI concerns at the UN General Assembly, up from 3 in 2017. 32 states and the European Commission signed a call to control frontier AI models.</p>
+  <p>17 states and 10 AI developers endorsed a call issued at the summit hosted by French President Emmanuel Macron earlier this month. About 150 participants are expected at the hybrid Bridgetown meeting. The framing from the UN side is explicitly a capacity-building one — not a binding regulatory regime but a program to give lower-income states the tools to respond to AI incidents at all. The gap the Bridgetown numbers describe is wider than the entire frontier-lab safety-partnership landscape combined.</p>
+  <blockquote class="pull-quote">"500 incident response teams in high-income countries. 6 in low-income nations."<cite>— UN capacity figures, Bridgetown opening</cite></blockquote>
+  <p>The summit lands two days after Trump's APEC remarks in Shenzhen on Thursday rejecting "globalist regulation" of superintelligence, and the day after Treasury Secretary Scott Bessent said Trump and Xi Jinping had agreed military AI decisions must keep humans in the loop. The multilateral-versus-bilateral split hardens from here: Bridgetown describes a world in which small states need infrastructure the US will not fund through multilateral institutions, and the US and China describe a world in which the two frontier-AI powers coordinate bilaterally on the specific question each considers most urgent (military uses).</p>
+  <p class="source-footer"><a href="https://news.un.org/en/story/2026/11/1170181" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1.2" fill="none"><rect x="30" y="20" width="60" height="40"/><line x1="36" y1="30" x2="84" y2="30"/><line x1="36" y1="40" x2="70" y2="40"/><line x1="36" y1="50" x2="74" y2="50"/><line x1="30" y1="20" x2="90" y2="60" stroke="#1e3a8a" stroke-width="1.8"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">CURSOR · PRC MODELS OUT</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-policy">Policy</span></div>
+    <h3 class="headline">Cursor tells House committees it is considering phasing out PRC-developed open-weight models.</h3>
+    <p class="kicker">CNBC · 2026-11-20 · <a href="https://www.cnbc.com/2026/11/20/cursor-chinese-ai-models-geopolitical-risk.html" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Cursor told House Homeland Security and China Select Committees it may "phase out PRC-developed open-weight models because of geopolitical risk." Its Composer 2 was built on Moonshot AI's Kimi K2.5. Airbnb and DoorDash also engaged.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Kai Nicol-Schwarz's CNBC piece, published 9:04 a.m. EST Friday Nov 20, drew on a joint House Committee on Homeland Security and House Select Committee on China report shared with CNBC before Friday's publication. Cursor told the committees it would "explore phasing out PRC-developed open-weight models because of geopolitical risk" and informed them of these plans directly. Airbnb and DoorDash also engaged with the investigation about their use of Chinese AI models. Airbnb declined to comment to CNBC; Cursor, SpaceX, and DoorDash did not respond.</p>
+  <p>Context on Cursor: SpaceX acquired Cursor at an implied $60 billion equity value, announcing the agreement in June 2026 and closing in August. Cursor's Composer 2 model was built on Moonshot AI's Kimi K2.5. SpaceX is developing the Grok model family, and Cursor has been involved in training it. The report attributes US company adoption of Chinese models to cost, customization, and near-frontier performance, and says the US "lacks a competitive open-weight alternative at the price and performance the market demands." Beijing is described as seeking to "turn those technological gains into global market share and long-term dependence."</p>
+  <blockquote class="pull-quote">"Cursor has informed the Committees that it is considering phasing out PRC-developed open-weight models because of geopolitical risk."<cite>— House committees report, per CNBC</cite></blockquote>
+  <p>The committees recommend a national American open-weight initiative — public compute, shared evaluation infrastructure, and lawful access to American frontier models for training — and a prohibition on PRC-developed AI models in federal information systems and contracts, building on the October order banning DeepSeek from federal civilian systems. The Cursor admission is significant because it comes from the single most commercially successful US coding-agent product and because Composer 2 is already deployed; phasing out Kimi K2.5 is a rewrite of the active stack, not a prospective policy.</p>
+  <p class="source-footer"><a href="https://www.cnbc.com/2026/11/20/cursor-chinese-ai-models-geopolitical-risk.html" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1" fill="none"><rect x="30" y="24" width="60" height="30"/><circle cx="46" cy="40" r="3"/><circle cx="60" cy="40" r="3" fill="#1e3a8a"/><circle cx="74" cy="40" r="3"/></g><text x="60" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#1e3a8a">2M CANARIES</text><text x="60" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">3+ PROVIDERS · 200 AWS KEYS</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">HD Moore's Dragos canary test: at least 3 AI providers breached, ~200 AWS creds exfiltrated.</h3>
+    <p class="kicker">Crypto Briefing · 2026-11-21 · <a href="https://cryptobriefing.com/hd-moore-ai-supply-chain-data-leaks/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">HD Moore, security researcher at Dragos, embedded nearly 2 million trackable canary credentials and URLs in AI prompts from July to November. At least three AI hosting providers were compromised; ~200 planted AWS keys were exfiltrated in late-October attacks.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>John Chen at Crypto Briefing reported the methodology: HD Moore, a security researcher at Dragos, embedded nearly two million unique, trackable canary credentials and URLs in requests sent to AI inference services and gateway routers, then monitored where they surfaced. The study ran from July to November 2026. Canary tokens look like real assets — AWS access keys, private URLs — and alert when someone tries to use them. A firing canary demonstrates that the data escaped and someone acted on it.</p>
+  <p>Findings: at least three AI hosting providers were compromised, and attackers took customer prompt data. The providers are not named in the writeup. Roughly 200 unique AWS credentials were exfiltrated in targeted attacks in late October 2026; attackers tried them against Amazon S3 and IAM, but the keys were seeded in a controlled environment so no real resources were reached. The earliest confirmed theft activity dates to mid-July 2026. AI resellers and marketplaces appeared to capture customer prompts through built-in logging in conflict with stated zero-data-retention policies. A unique URL seeded during the study appeared in an internal chat at a Chinese company 24 days after the original request. Moore traced prompts from US users to Chinese AI organizations.</p>
+  <blockquote class="pull-quote">"A firing canary demonstrates both data escape and adversary action on it."<cite>— HD Moore methodology, per Crypto Briefing</cite></blockquote>
+  <p>Affected providers were unaware of the breaches until Moore notified them in November 2026; his report was publicly summarized Wednesday November 19 and expanded through the weekend. The writeup mentions OpenRouter and Vercel as examples of AI routers or gateways that broker prompts; neither is identified as a compromised party. The case sits inside a broader picture — the Reuters Meta Muse investigation, the NebuSec Muse sandbox escape, the Amazon Cairn 11-minute zero-day on MONAI Label — in which the attack surface of the AI supply chain is now larger and more active than most enterprise threat models account for.</p>
+  <p class="source-footer"><a href="https://cryptobriefing.com/hd-moore-ai-supply-chain-data-leaks/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><g stroke="#1e3a8a" stroke-width="1.4" fill="none"><circle cx="60" cy="40" r="22"/><line x1="60" y1="22" x2="60" y2="40"/><line x1="60" y1="40" x2="74" y2="46"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">CAIRN · 11 MIN TO ROOT</text></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">Amazon: a suspected China-linked actor used open-source Cairn to find a MONAI Label zero-day and reach root in 11 minutes.</h3>
+    <p class="kicker">BleepingComputer · 2026-11-20 · <a href="https://www.bleepingcomputer.com/news/security/hackers-use-autonomous-ai-tool-cairn-to-find-zero-day-take-over-server/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Amazon said a suspected China-linked actor used the open-source Cairn framework to exploit a path-traversal zero-day in MONAI Label, reaching root in about 11 minutes. MONAI has shipped a patch.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Amazon's threat-intel team disclosed that a suspected China-linked threat actor used the open-source Cairn autonomous framework to exploit a path-traversal zero-day in MONAI Label, NVIDIA's medical-imaging annotation server. The chain reached root on the compromised machine in about 11 minutes end-to-end. MONAI has shipped a patch; defenders should assume hosted deployments were enumerable during the vulnerability window.</p>
+  <p>The notable fact is time-to-root. Human-driven exploitation of a path-traversal in a specialized research framework would normally take hours for a competent operator to chain into code execution and root escalation. Cairn as a framework compresses the loop — reconnaissance, prompt-crafting, retry-on-failure, privilege escalation — into something an eleven-minute budget covers. The attacker did not need a zero-day in Cairn itself; the agent was the delivery mechanism, not the vulnerability.</p>
+  <blockquote class="pull-quote">"About 11 minutes from initial targeting to root on the compromised server."<cite>— Amazon threat intel, per BleepingComputer</cite></blockquote>
+  <p>The disclosure dovetails with Google Threat Intelligence Group's "exploit_agent" report from earlier in the week: a differential-analysis Russian-language agent framework drafting and executing exploits end-to-end, with a 2026 average of 11 monthly zero-day exploits (August spike to 22). MIDNIGHT NEPTUNE's abuse of `.claude/settings.json` to trigger a backdoor when Claude Code starts is the complementary story on the defensive side of the same perimeter. The cumulative picture: the time cost of weaponizing a vulnerability has dropped meaningfully, which is the piece defenders have the hardest time matching.</p>
+  <p class="source-footer"><a href="https://www.bleepingcomputer.com/news/security/hackers-use-autonomous-ai-tool-cairn-to-find-zero-day-take-over-server/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="trend economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true"><rect width="120" height="80" fill="none"/><text x="60" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#1e3a8a" letter-spacing="-0.8">$139B</text><text x="60" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#1e3a8a" letter-spacing="1.4">CHINA 2026 AI CAPEX</text><rect x="20" y="62" width="80" height="6" fill="none" stroke="#1e3a8a" stroke-width="0.6"/><rect x="20" y="62" width="76" height="6" fill="#1e3a8a" opacity="0.35"/></svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-trend">Trend</span><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Rhodium: China's AI capex tracks to $139B in 2026, labs cover under 8 percent of the spend.</h3>
+    <p class="kicker">NYT (via summary) · 2026-11-20 · <a href="https://www.nytimes.com/2026/11/20/business/china-ai-investment-spending.html" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Rhodium Group projects China's largest tech firms will roughly double AI infrastructure capex to 932B yuan (~$139B) in 2026 while total AI-model revenue is about $10.7B — the gap now five times larger than US hyperscalers'.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Rhodium Group's analysis, summarized by the New York Times, projects China's largest tech firms — Alibaba, Tencent, Baidu, and ByteDance among them — will roughly double AI infrastructure capex to 932 billion yuan (approximately $139 billion) in 2026. Total AI-model revenue in China is about $10.7 billion for the same year. The ratio: roughly 13 dollars of infrastructure spend for every dollar of model revenue in-country, compared with closer to 3:1 for US hyperscalers. The gap is where the "China AI bubble" claim lives, independent of whether the models themselves are competitive.</p>
+  <p>Context on the labs: Alibaba's Qwen4-Max, Tencent's Hy4 Flash, Moonshot's Kimi K3.1 Pro, Meituan's LongCat-2.5, Shanghai AI Lab's Sage S2.1 Flash, SenseTime's SenseNova Loop — all shipped in 2026, several with open weights. Qwen4-Max alone runs at 2.4 trillion parameters MoE with 71 billion active. Infrastructure for serving models at that scale underwrites the capex number; the model revenue number reflects a domestic market that has not converted model use to API revenue at Western scale.</p>
+  <blockquote class="pull-quote">"$139 billion in capex against $10.7 billion in model revenue."<cite>— Rhodium Group projection, via NYT</cite></blockquote>
+  <p>The contrast with Thursday's $107 billion Anthropic debut is the piece the article doesn't need to spell out: the US private market cleared more than $100 billion for one US frontier lab in a week, while China's capex-to-revenue ratio keeps widening. Which side's arithmetic breaks first — US revenue failing to catch up to private valuations, or Chinese capex failing to clear its own infrastructure base — is the single biggest open question in the sector.</p>
+  <p class="source-footer"><a href="https://www.nytimes.com/2026/11/20/business/china-ai-investment-spending.html" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+</div>
+</section>
+
+<div class="divider"><svg width="60" height="18" viewBox="0 0 60 18" role="presentation" aria-hidden="true"><circle cx="8" cy="9" r="2" fill="#1e3a8a"/><circle cx="30" cy="9" r="3" fill="#1e3a8a"/><circle cx="52" cy="9" r="2" fill="#1e3a8a"/></svg></div>
+
+<footer class="colophon">
+<span>Apollo AI News &middot; Daily &middot; 2026-11-22</span>
+<span><a href="../index.html">Back to home</a></span>
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  const chips = document.querySelectorAll('.filter-chip');
+  const stories = document.querySelectorAll('details.story, details#hero');
+  const bigPicture = document.querySelector('.big-picture');
+  const rundownCount = document.querySelector('section > .section-label .count');
+  const statusRegion = document.querySelector('.filter-status');
+
+  function recomputeChipCounts(){
+    const total = stories.length;
+    chips.forEach(c => {
+      const tag = c.dataset.filter;
+      const n = tag === 'all' ? total
+        : [...stories].filter(s => (s.dataset.tags||'').split(/\s+/).includes(tag)).length;
+      const countEl = c.querySelector('.count');
+      if (countEl) countEl.textContent = n;
+      if (tag !== 'all' && n === 0) c.setAttribute('disabled','');
+    });
+  }
+
+  function applyFilter(filter){
+    if (bigPicture) bigPicture.hidden = (filter !== 'all');
+    let visibleNonHero = 0;
+    stories.forEach(s => {
+      const tags = (s.dataset.tags||'').split(/\s+/);
+      const show = filter === 'all' || tags.includes(filter);
+      s.hidden = !show;
+      if (show && s.id !== 'hero') visibleNonHero++;
+    });
+    if (rundownCount){
+      const txt = rundownCount.textContent || '';
+      const m = txt.match(/^\s*\d+\s*stories\s*(.*)$/);
+      const suffix = m ? m[1] : '';
+      rundownCount.textContent = visibleNonHero + ' stories ' + suffix;
+    }
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === filter ? 'true' : 'false'));
+    if (statusRegion){
+      const total = stories.length;
+      const shown = filter === 'all' ? total : visibleNonHero + (filter && document.getElementById('hero') && !document.getElementById('hero').hidden ? 1 : 0);
+      statusRegion.textContent = 'Showing ' + shown + ' of ' + total + ' stories' + (filter === 'all' ? '' : ' — ' + filter);
+    }
+    if (filter === 'all') history.replaceState(null,'',location.pathname + location.search);
+    else history.replaceState(null,'',location.pathname + location.search + '#filter=' + filter);
+  }
+
+  chips.forEach(c => c.addEventListener('click', () => {
+    if (c.hasAttribute('disabled')) return;
+    applyFilter(c.dataset.filter);
+  }));
+
+  recomputeChipCounts();
+  const hashMatch = (location.hash||'').match(/^#filter=([a-z]+)$/);
+  applyFilter(hashMatch ? hashMatch[1] : 'all');
+})();
+</script>
+</body>
+</html>
