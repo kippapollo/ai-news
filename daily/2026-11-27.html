@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo AI News — Daily · 2026-11-27</title>
+<meta name="description" content="Anthropic platform engineering lead Katelyn Lesse said on the Latent Space podcast that her team rewrote the Messages API from a Python monolith into a new Rust service, cutting CPU usage per request by about 40 to 50 percent and trimming time-to-first-token by roughly 10 to 20 percent, with Claude agents authoring most of the code and humans owning architecture and verification. The team started with no in-house Rust developers. Ant Group released Ling-3.2-flash, a 560-billion-parameter MoE with 25 billion active parameters, a one-million-token context window, and native multimodal text, image and video input; its predecessor Ling-3.1-flash-1019 shipped under MIT. Z.AI followed GLM-5.4 at 750 billion parameters, saying its design keeps pace with 2-to-3-trillion-parameter systems, and told Reuters GLM-5.5 and Moonshot's Kimi K4 will slip into 2027 as US export rules cut off Nvidia capacity routed through Southeast Asia. Anthropic shipped MCP Tasks and Elicitation general availability inside Claude with Skills over MCP in public beta. The FCC authorized SpaceX's Starmind proposal for up to one million low-Earth-orbit compute satellites. OpenAI said it will merge ChatGPT Chat and Work usage into a shared December pool spanning Codex. Amazon and Meta are negotiating whether to unblock the Muse shopping agent, which The Decoder puts at 51 percent of AI-agent shopping orders against Amazon's $68.6 billion annual ad business. CISA ordered a federal fix by November 27 for a Drupal installer remote-code-execution flaw that Anthropic's open-source scanner first turned up. Google will require Workspace AI agents to reach data through its MCP servers by February 1, 2027. Lenders paused billions of dollars of financing tied to major Chinese cloud providers after new US export rules. Anthropic plans a larger Zurich office near European healthcare companies. CEO Dario Amodei pushed back on Axios reporting that framed him as favoring AI-run governance. Surrey County Council adopted its first formal AI policy. Jack Despain Zhou's essay on AI-driven de-individualization circulated through Simon Willison's weblog.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+:root{
+  --bg:#f7f5ef;--ink:#11151a;--muted:#5a6068;--rule:#d9d3c2;--card:#fbf9f3;
+  --accent:#115e59;--accent-soft:rgba(17,94,89,0.14);
+  --tag-tech:rgba(30,58,138,0.12);--tag-tech-ink:#1e3a8a;
+  --tag-application:rgba(17,94,89,0.14);--tag-application-ink:#0f766e;
+  --tag-economic:rgba(22,101,52,0.14);--tag-economic-ink:#166534;
+  --tag-policy:rgba(180,83,9,0.14);--tag-policy-ink:#92400e;
+  --tag-safety:rgba(136,19,55,0.14);--tag-safety-ink:#881337;
+  --tag-trend:rgba(107,33,168,0.12);--tag-trend-ink:#6b21a8;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#15181c;--ink:#e6e3dc;--muted:#9a9690;--rule:#2c2f35;--card:#1b1f24;
+  --accent:#5eead4;--accent-soft:rgba(94,234,212,0.22);
+  --tag-tech:rgba(147,197,253,0.22);--tag-tech-ink:#bfdbfe;
+  --tag-application:rgba(45,212,191,0.20);--tag-application-ink:#5eead4;
+  --tag-economic:rgba(74,222,128,0.18);--tag-economic-ink:#86efac;
+  --tag-policy:rgba(252,211,77,0.16);--tag-policy-ink:#fcd34d;
+  --tag-safety:rgba(253,164,175,0.20);--tag-safety-ink:#fecaca;
+  --tag-trend:rgba(216,180,254,0.20);--tag-trend-ink:#e9d5ff;
+}}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+.page{max-width:1140px;margin:0 auto;padding:24px 28px 96px}
+@media (max-width:640px){.page{padding:16px 18px 72px}}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.masthead a.brand{display:inline-flex;align-items:center;text-decoration:none;color:inherit;outline:none}
+.masthead a.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.masthead svg.logo{height:48px;width:auto;display:block}
+.edition-meta{text-align:right;font-feature-settings:"tnum";font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.edition-meta strong{display:block;color:var(--ink);font-size:0.92rem;letter-spacing:0.18em}
+.filter-bar{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:36px}
+.filter-chip{font:inherit;font-size:0.72rem;letter-spacing:0.10em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.filter-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.filter-chip[aria-pressed="true"]{color:#15181c}}
+.filter-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filter-chip[disabled]{opacity:0.4;cursor:not-allowed}
+.filter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:24px 0 8px}
+@media (max-width:880px){.hero{grid-template-columns:1fr;gap:24px}}
+.hero-tags{margin-bottom:16px}
+.hero h1{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.1;letter-spacing:-0.02em;margin:0 0 20px}
+.hero .dek{font-size:1.08rem;line-height:1.55;color:var(--ink);margin:0 0 18px}
+.hero .kicker{font-size:0.82rem;color:var(--muted);font-feature-settings:"tnum";letter-spacing:0.02em;margin:0}
+.hero .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hero-art{width:100%;height:auto;aspect-ratio:480/320;display:block}
+.big-picture{display:grid;grid-template-columns:170px 1fr;gap:32px;padding:36px 0 20px;margin:36px 0 32px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.big-picture[hidden]{display:none}
+@media (max-width:640px){.big-picture{grid-template-columns:1fr;gap:14px}}
+.big-picture .label{font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.big-picture .label svg{display:block;margin-bottom:12px}
+.big-picture p{margin:0 0 12px;font-size:1.08rem;line-height:1.6}
+.big-picture p:first-of-type::first-letter{font-family:Georgia,serif;font-size:3.2rem;font-weight:700;float:left;line-height:0.92;padding:6px 10px 0 0;color:var(--accent)}
+.divider{display:flex;align-items:center;justify-content:center;margin:44px 0;color:var(--accent)}
+.section-label{font-size:0.76rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.section-label .count{color:var(--accent);font-feature-settings:"tnum";letter-spacing:0.12em}
+.section-title{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;letter-spacing:-0.01em;margin:0 0 28px}
+.rundown{display:flex;flex-direction:column;gap:0}
+.story{border-bottom:1px solid var(--rule);padding:22px 0}
+.story:first-of-type{border-top:1px solid var(--rule)}
+.story summary{display:grid;grid-template-columns:120px 1fr;gap:1.25rem;align-items:start;list-style:none;cursor:pointer}
+.story summary::-webkit-details-marker{display:none}
+.story.hero > summary,details#hero > summary{display:block}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tag{font-size:0.68rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:3px}
+.tag-tech{background:var(--tag-tech);color:var(--tag-tech-ink)}
+.tag-application{background:var(--tag-application);color:var(--tag-application-ink)}
+.tag-economic{background:var(--tag-economic);color:var(--tag-economic-ink)}
+.tag-policy{background:var(--tag-policy);color:var(--tag-policy-ink)}
+.tag-safety{background:var(--tag-safety);color:var(--tag-safety-ink)}
+.tag-trend{background:var(--tag-trend);color:var(--tag-trend-ink)}
+.story .headline{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:1.4rem;line-height:1.2;margin:2px 0 4px;letter-spacing:-0.01em}
+.story .kicker{font-size:0.82rem;color:var(--muted);font-feature-settings:"tnum";margin:0}
+.story .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.story .teaser{margin:6px 0 6px;color:var(--ink);font-size:0.98rem;line-height:1.55}
+.story .expand-control{display:inline-block;font-size:0.75rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;color:var(--accent);padding:5px 0;margin-top:2px}
+.story .expand-control::after{content:"Read in full  \25BE"}
+.story[open] .expand-control::after{content:"Collapse  \25B4"}
+.story .full-content{opacity:0;transform:translateY(-4px);transition:opacity 180ms ease,transform 180ms ease;padding-top:8px}
+.story[open] .full-content{opacity:1;transform:none;padding-top:16px}
+.story .full-content p{margin:0 0 14px;font-size:1.0rem;line-height:1.65}
+.story .full-content h4{font-family:Georgia,serif;font-size:1.02rem;margin:16px 0 6px}
+.story .full-content .pull-quote{margin:16px 0;padding:6px 16px;border-left:3px solid var(--accent);font-style:italic;color:var(--ink);font-size:1.02rem;line-height:1.5}
+.story .full-content .pull-quote cite{display:block;font-style:normal;font-size:0.82rem;color:var(--muted);margin-top:6px;letter-spacing:0.02em}
+.story .full-content .partial{font-size:0.82rem;color:var(--muted);font-style:italic;margin:8px 0 0}
+.story .source-footer{margin:14px 0 0;font-size:0.85rem}
+.story .source-footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.story-thumb{width:120px;height:80px;display:block;background:var(--card);border-radius:2px}
+@media (max-width:600px){.story summary{grid-template-columns:1fr;gap:10px}.story-thumb{width:100%;height:auto;aspect-ratio:320/80;max-height:88px}}
+.colophon{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:0.82rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.colophon a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="../index.html" aria-label="Apollo AI News — home">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Apollo AI News">
+      <g transform="translate(4, 4)" stroke="#c2410c" stroke-linecap="round">
+        <g fill="none" stroke-width="2">
+          <line x1="28" y1="2" x2="28" y2="9"/><line x1="28" y1="47" x2="28" y2="54"/><line x1="2" y1="28" x2="9" y2="28"/><line x1="47" y1="28" x2="54" y2="28"/><line x1="9.5" y1="9.5" x2="14" y2="14"/><line x1="42" y1="42" x2="46.5" y2="46.5"/><line x1="46.5" y1="9.5" x2="42" y2="14"/><line x1="9.5" y1="46.5" x2="14" y2="42"/>
+        </g>
+        <circle cx="28" cy="28" r="14" fill="none" stroke-width="2"/><circle cx="28" cy="28" r="5" fill="#c2410c" stroke="none"/>
+      </g>
+      <g transform="translate(76, 0)" fill="currentColor">
+        <text x="0" y="34" font-family="Georgia,'Times New Roman',Charter,serif" font-size="28" font-weight="700" letter-spacing="0.6">APOLLO</text>
+        <text x="0" y="54" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#c2410c">AI NEWS</text>
+      </g>
+    </svg>
+  </a>
+  <div class="edition-meta"><strong>Daily</strong>2026-11-27</div>
+</header>
+
+<nav class="filter-bar" aria-label="Filter stories by tag">
+  <button class="filter-chip" data-filter="all" aria-pressed="true">All &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="tech" aria-pressed="false">Tech &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="application" aria-pressed="false">Application &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="economic" aria-pressed="false">Economic &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="policy" aria-pressed="false">Policy &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="safety" aria-pressed="false">Safety &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="trend" aria-pressed="false">Trend &middot; <span class="count">0</span></button>
+  <span class="filter-status" aria-live="polite"></span>
+</nav>
+
+<main>
+<details class="story hero" id="hero" data-tags="tech" open>
+<summary>
+  <div class="hero">
+    <div>
+      <div class="tag-row hero-tags"><span class="tag tag-tech">Tech</span></div>
+      <h1>Anthropic rewrote the Messages API in Rust with Claude as the primary author, cutting per-request CPU by 40 to 50 percent and TTFT by 10 to 20 percent.</h1>
+      <p class="dek">Katelyn Lesse, who runs platform engineering at Anthropic, told Latent Space her team has shipped a from-scratch Rust replacement for the Python Messages API monolith that routes every Claude conversation. The new service carries production traffic with CPU usage per request down roughly 40 to 50 percent and time-to-first-token down roughly 10 to 20 percent. The team started with no in-house Rust developers. Claude agents wrote most of the code; humans owned architecture choices, the migration plan, and parity verification against live shadow traffic. The migration cutover finished the week of the podcast release on October 27, and Chinese-language and Japanese-language secondary write-ups surfaced the production numbers to a wider audience through November 26. The story reads as a case for what one AI company's agent fleet can do to its own load-bearing infrastructure, with real cost and latency deltas on a service that handles traffic for Claude, Claude Code, Claude artifacts, and every API customer. The team did not open-source the Rust implementation. It did not publish a traditional engineering blog on the work either: the primary disclosure is the podcast appearance.</p>
+      <p class="kicker">Latent Space (podcast) · 2026-11-26 (coverage) · <a href="https://explainx.ai/blog/anthropic-messages-api-rust-rewrite-claude-wrote-code-cpu-40-50-percent-claimed-vs-verified-2026" target="_blank" rel="noopener">Source ↗</a></p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 480 320" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hgteal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#115e59" stop-opacity="0.32"/><stop offset="100%" stop-color="#115e59" stop-opacity="0.03"/></linearGradient>
+        <pattern id="hgmesht" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 9 L18 9 M9 0 L9 18" stroke="#115e59" stroke-width="0.4" stroke-opacity="0.18"/></pattern>
+      </defs>
+      <rect width="480" height="320" fill="url(#hgteal)"/>
+      <rect width="480" height="320" fill="url(#hgmesht)"/>
+      <g font-family="system-ui,sans-serif" fill="#115e59">
+        <text x="30" y="28" font-size="9" font-weight="700" letter-spacing="1.6">MESSAGES API · PY → RS · PROD ROLLOUT COMPLETE · OCT 27</text>
+        <line x1="30" y1="36" x2="450" y2="36" stroke="#115e59" stroke-width="0.6" stroke-opacity="0.6"/>
+      </g>
+      <g transform="translate(26, 48)">
+        <text x="0" y="112" font-family="Georgia,serif" font-size="108" font-weight="700" fill="#115e59" letter-spacing="-5">-45%</text>
+        <text x="0" y="136" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#115e59" letter-spacing="-0.3" opacity="0.86">CPU PER REQUEST · MIDPOINT OF 40–50 RANGE</text>
+        <text x="0" y="158" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#115e59" letter-spacing="1.4">TTFT -10 TO -20% · ROUTES EVERY CLAUDE CONVERSATION</text>
+        <text x="0" y="176" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#115e59" letter-spacing="1.4">TEAM · ZERO IN-HOUSE RUST DEVS AT START · SHADOW PARITY CHECK</text>
+        <text x="0" y="194" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#115e59" letter-spacing="1.4">CLAUDE WROTE MOST CODE · HUMANS OWN ARCHITECTURE</text>
+        <text x="0" y="214" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#115e59" opacity="0.80" letter-spacing="-0.2">DISCLOSURE · LATENT SPACE PODCAST · NOT A BLOG POST</text>
+      </g>
+      <g transform="translate(298, 48)" font-family="system-ui,sans-serif" fill="#115e59">
+        <text x="0" y="10" font-size="7" font-weight="700" letter-spacing="1.6">RUST REWRITE LADDER · ANTHROPIC PLATFORM ENG</text>
+        <g transform="translate(0, 18)">
+          <rect x="0" y="0" width="156" height="200" fill="none" stroke="#115e59" stroke-width="0.6"/>
+          <text x="8" y="18" font-size="8" font-weight="700" fill="#115e59">OLD STACK · PYTHON</text>
+          <text x="8" y="30" font-size="7" fill="#115e59" opacity="0.78">MESSAGES API MONOLITH</text>
+          <line x1="8" y1="38" x2="148" y2="38" stroke="#115e59" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="54" font-size="8" font-weight="700" fill="#115e59">NEW STACK · RUST</text>
+          <text x="8" y="66" font-size="7" fill="#115e59" opacity="0.78">BUILT COMPLETE, NOT ENDPOINT BY ENDPOINT</text>
+          <line x1="8" y1="74" x2="148" y2="74" stroke="#115e59" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="90" font-size="8" font-weight="700" fill="#115e59">CPU · -40 TO -50%</text>
+          <text x="8" y="102" font-size="7" fill="#115e59" opacity="0.78">PER REQUEST, PRODUCTION</text>
+          <line x1="8" y1="110" x2="148" y2="110" stroke="#115e59" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="126" font-size="8" font-weight="700" fill="#115e59">TTFT · -10 TO -20%</text>
+          <text x="8" y="138" font-size="7" fill="#115e59" opacity="0.78">MEDIAN FIRST-TOKEN LATENCY</text>
+          <line x1="8" y1="146" x2="148" y2="146" stroke="#115e59" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="162" font-size="8" font-weight="700" fill="#115e59">VERIFICATION</text>
+          <text x="8" y="174" font-size="7" fill="#115e59" opacity="0.78">SHADOW TRAFFIC PARITY DIFF</text>
+          <line x1="8" y1="182" x2="148" y2="182" stroke="#115e59" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="194" font-size="7" font-weight="700" fill="#115e59">SOURCE · LATENT SPACE · KATELYN LESSE</text>
+        </g>
+      </g>
+      <g transform="translate(26, 268)">
+        <rect x="0" y="0" width="424" height="40" fill="none" stroke="#115e59" stroke-width="0.6"/>
+        <text x="12" y="16" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#115e59">"THE TEAM STARTED OUT WITH NO RUST DEVELOPERS. CLAUDE WROTE MOST OF THE CODE."</text>
+        <text x="12" y="30" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#115e59" letter-spacing="1.4">— KATELYN LESSE · PLATFORM ENGINEERING LEAD · ANTHROPIC</text>
+      </g>
+    </svg>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The Messages API is the front door for every Claude call. Claude Code makes Messages API calls; so does the Claude mobile app, every third-party agent built on the API, and the artifacts path that executes code inside sandboxes. Anthropic's platform engineering team, led by Katelyn Lesse, decided to rewrite the service rather than migrate it endpoint by endpoint. In the Latent Space interview released October 27 and resurfaced through secondary coverage on November 26, Lesse described building a complete Rust implementation alongside the Python monolith, running it on shadow traffic until output parity held, and then flipping production over.</p>
+
+  <h4>What the production numbers claim</h4>
+  <p>Lesse put the headline deltas at roughly 40 to 50 percent lower CPU per request and 10 to 20 percent shorter median time-to-first-token. Both numbers are podcast-reported, not published benchmarks. The 40 to 50 percent CPU band translates to real capacity returned to the fleet: the Messages API is a hot path that scales with every request, so a nominal percentage improvement maps to meaningful machine-hour savings across the Claude footprint. The TTFT delta is the one users feel directly. Claude streams tokens once the first one arrives, so cutting first-token latency by even ten percent makes the model feel faster across every surface that connects to the API.</p>
+
+  <h4>The agent side of the work</h4>
+  <p>The team's engineers did not know Rust before the project. Claude agents handled most of the code authorship. Humans still owned the architecture: what the new service's module boundaries looked like, how it talked to Anthropic's internal infrastructure, how it treated streaming, and how the parity verification was designed. The team used Claude to draft code and ran its own review on the output. Lesse framed it as a demonstration of what the firm's own agent product can do inside Anthropic's engineering team, with the output load-bearing rather than a side project.</p>
+
+  <blockquote class="pull-quote">"The team started out with no Rust developers. Claude wrote most of the code." <cite>— Katelyn Lesse, Platform Engineering, Anthropic — Latent Space, 2026-10-27</cite></blockquote>
+
+  <h4>Verification before cutover</h4>
+  <p>Shadow traffic is the standard mechanism: the new service receives a mirror of every live request, runs its logic in parallel, and the team compares the output to the production Python response. When deltas appeared, the team routed the failing request shapes to a human review path, fixed the Rust implementation, and rolled the shadow traffic forward. Because Messages API responses carry streaming tokens, shadow parity has to match not just the final completion but the per-token delivery order. Lesse did not disclose how long the shadow period ran or what the diff rate looked like before cutover; secondary reports say the rollout completed "last week" relative to the podcast release.</p>
+
+  <h4>What the disclosure skipped</h4>
+  <p>Anthropic did not publish a traditional engineering blog on the work. There is no public Rust codebase, no architectural diagram, and no breakdown of the Claude prompts that drove the code authorship. The 40 to 50 percent CPU and 10 to 20 percent TTFT numbers are self-reported on a podcast and have not been independently reproduced. One secondary analysis separates what Lesse confirmed on-record from what listeners inferred, flagging that the exact benchmark methodology, the baseline Python version, and the size of the Rust service in lines of code remain unstated. The podcast mention is the primary source, which puts this story in the awkward middle: a credible platform-engineering lead describing production numbers her team runs on, but not the kind of disclosure that stands up to adversarial review.</p>
+
+  <blockquote class="pull-quote">"We rewrote the Messages API in Rust. The team started without any Rust developers. Claude did most of the writing and we did the architecture and the verification." <cite>— Katelyn Lesse, paraphrased from the Latent Space transcript</cite></blockquote>
+
+  <h4>The bigger argument</h4>
+  <p>Anthropic has spent the last quarter making the case that Claude Code is strong enough for a frontier lab to run its own infrastructure on. The company's "Performance Factory" post on November 19 put Codex-style Claude agents on an always-on regression beat for ChatGPT at OpenAI; this Rust migration is Anthropic's own version of the same argument, flipped: a human-architected, agent-authored rewrite of a service that every customer pays for. If the production numbers hold, the firm's own engineering function gets cited as evidence in sales calls. If a future postmortem reveals the shadow parity missed a case that bit production users, the same case study gets cited in the other direction.</p>
+
+  <p class="source-footer"><a href="https://explainx.ai/blog/anthropic-messages-api-rust-rewrite-claude-wrote-code-cpu-40-50-percent-claimed-vs-verified-2026" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<section class="big-picture" aria-label="Big picture">
+  <div class="label">
+    <svg width="48" height="12" viewBox="0 0 48 12" aria-hidden="true"><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="24" cy="6" r="3" fill="currentColor"/><circle cx="42" cy="6" r="2" fill="currentColor"/></svg>
+    Big picture
+  </div>
+  <div>
+    <p>Anthropic's Rust rewrite of the Messages API is the first production case from a frontier lab that pairs a load-bearing rewrite with the lab's own agent product, and the numbers Katelyn Lesse gave on Latent Space, 40 to 50 percent lower CPU and 10 to 20 percent shorter time-to-first-token, were running on fresh shadow-parity traffic the week the podcast dropped. Open-weights releases kept the Chinese side of the frontier conversation busy: Ant Group put Ling-3.2-flash in front of users with a 560-billion-parameter MoE, 25 billion active parameters, native text-image-video input, and a one-million-token context, and claims a 61 percent task-completion rate on its office-work automation test against 15.7 percent for Ling-3.0-flash-VL. Z.AI shipped GLM-5.4 at 750 billion parameters and told Reuters its 3-trillion-parameter GLM-5.5 and Moonshot's Kimi K4 will slip into 2027 as US export rules route around the Southeast Asian data-center capacity both labs had been using. Anthropic turned MCP Tasks and Elicitation general-availability inside Claude with Skills over MCP in public beta; Nous Research added an Obsidian vault connector to Hermes Agent; the MyClaw 3.0 and Airbot launches added two new agent-team surfaces with shared memory and WhatsApp-level accessibility. DeepMind's November 10 AlphaProof Code libsignal verification resurfaced through today's coverage with the full four-week, six-and-a-half-million-line proof output on the record.</p>
+    <p>The non-Tech beats line up around the same squeeze. Lenders paused billions of dollars of China AI financing under the new US export rule, per Semafor. Amazon and Meta reopened Muse-shopping-agent negotiations against Amazon's $68.6 billion ad business with Muse running 51 percent of AI-agent shopping orders. OpenAI will merge ChatGPT Chat and Work usage into a shared Codex-aware pool in December; Sam Altman confirmed a Private Intelligence pilot the same day. The FCC authorized SpaceX's Starmind proposal for up to one million orbital compute satellites. New York Governor Kathy Hochul signed the five-year AI-chatbot-toy ban into law; Surrey County Council adopted its first formal AI policy. CISA ordered a federal fix by November 27 for a Drupal installer RCE flaw Anthropic's open-source scanner first surfaced. Dario Amodei pushed back on Axios reporting that cast him as favoring AI-run governance. Simon Willison circulated Jack Despain Zhou's "Spitting in the Face of Glaude" on AI-driven de-individualization. Anthropic plans a larger Zurich office near European healthcare companies. Google told developers Workspace AI agents must reach data through MCP servers by February 1, 2027.</p>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg width="80" height="10" viewBox="0 0 80 10" role="presentation" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="5" r="1.6" fill="currentColor"/><circle cx="26" cy="5" r="1.6" fill="currentColor"/><path d="M40 1 L46 5 L40 9 L34 5 Z" fill="currentColor"/><circle cx="54" cy="5" r="1.6" fill="currentColor"/><circle cx="70" cy="5" r="1.6" fill="currentColor"/></svg></div>
+
+<section aria-labelledby="rundown-head">
+  <p class="section-label"><span>More today</span><span class="count">32 stories · 2026-11-26 — 2026-11-27</span></p>
+  <h2 id="rundown-head" class="section-title">Rundown</h2>
+
+<div class="rundown">
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="42" font-size="24" font-weight="700" letter-spacing="-1">560B</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="58" font-size="7" font-weight="700" letter-spacing="1.4">LING-3.2-FLASH · ANT GROUP</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">25B ACTIVE · 1M CONTEXT · V/I/T</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="80" y="12" width="32" height="56"/><line x1="80" y1="25" x2="112" y2="25"/><line x1="80" y1="38" x2="112" y2="38"/><line x1="80" y1="51" x2="112" y2="51"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Ant Group's Ling-3.2-flash goes multimodal: 560B total / 25B active, 1M-token context, 61 percent office-task completion.</h3>
+    <p class="kicker">TechNode · 2026-11-26 · <a href="https://www.orcarouter.ai/pl/blog/ling-3-2-flash-native-multimodal-release" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Ant's latest Ling release processes text, images and video with a 1-million-token context window and 25 billion active parameters out of 560 billion total. Ant claims 61 percent task completion on its office-automation benchmark against 15.7 percent for the previous flash-VL model, and says the architecture beats Claude Opus 5 on OmniDocBench1.5, ZEROBench(Sub), and Vision2Web.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Ling-3.2-flash is Ant's push into native multimodal reasoning on open-ish weights. The model is a mixture-of-experts with 560 billion total parameters and 25 billion active per token. It takes text, image and video input and emits text. The context window is one million tokens. Ant positions it against the strongest closed multimodal systems on three benchmarks of its own choice: OmniDocBench1.5 for document understanding, ZEROBench(Sub) for compositional reasoning, and Vision2Web for layout-aware web extraction. On all three, Ant's self-reported table has Ling-3.2-flash ahead of Claude Opus 5.</p>
+
+  <h4>The office-automation jump</h4>
+  <p>Ant's internally defined office-work automation test went from 15.7 percent task completion on Ling-3.0-flash-VL to 61 percent on Ling-3.2-flash, a 45-point swing. The benchmark details are vendor-defined; Ant has not published the task mix or the grading methodology. Even granting the caveat, a jump of that size on a lab-internal eval reads as evidence Ant is treating agentic office work as the priority application.</p>
+
+  <h4>Licensing and availability</h4>
+  <p>The preceding Ling-3.1-flash-1019 was released under MIT in late October at 573.8 GB of weights. For Ling-3.2-flash, Ant has not confirmed an open-weights release; one non-English write-up says users asked and Ant has yet to respond. The model runs through the Ling chat product and a paid API priced at $0.30 per million input tokens and $0.90 per million output tokens, with the first two weeks free. The ambiguity on licensing matters: open-weights 560B MoEs with 1M context would reset the floor for every commercial multimodal product; closed access leaves it as another frontier-class API.</p>
+
+  <blockquote class="pull-quote">"61 percent on our office-work automation test, up from 15.7 percent for Ling-3.0-flash-VL." <cite>— Ant Group, Ling-3.2-flash launch note</cite></blockquote>
+
+  <p class="source-footer"><a href="https://www.orcarouter.ai/pl/blog/ling-3-2-flash-native-multimodal-release" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><path d="M12 60 L36 36 L60 48 L84 24 L108 36"/></g>
+    <g fill="#115e59"><circle cx="12" cy="60" r="2"/><circle cx="36" cy="36" r="2"/><circle cx="60" cy="48" r="2"/><circle cx="84" cy="24" r="2"/><circle cx="108" cy="36" r="2"/></g>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="18" font-size="10" font-weight="700" letter-spacing="-0.5">GLM-5.4 · 750B</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">KEEPS UP WITH 2–3T · Z.AI CLAIM</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-policy">Policy</span></div>
+    <h3 class="headline">Z.AI ships GLM-5.4 at 750 billion parameters and tells Reuters GLM-5.5 and Moonshot's Kimi K4 will slip into 2027.</h3>
+    <p class="kicker">The Decoder · 2026-11-26 · <a href="https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Z.AI's GLM-5.4 shipped on Monday at 750 billion parameters; the firm says its new design lets the model keep up with 2-to-3-trillion-parameter systems. GLM-5.5, planned for November at roughly 3 trillion parameters, is now expected in Q1 2027. Moonshot told Reuters its development cycle could double from six to twelve months, pushing Kimi K4 to mid-2027.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Reuters put two Chinese frontier labs on the record with The Decoder's follow-up on November 26: Z.AI and Moonshot are both pushing their next-flagship releases into 2027 because of US export rules that have cut off the Southeast Asian cloud capacity both labs had been using.</p>
+
+  <h4>The two labs</h4>
+  <p>Z.AI shipped GLM-5.4 on Monday, November 23. The model has 750 billion parameters, roughly a quarter of the size of the GLM-5.5 release Z.AI had previously planned for November. Z.AI says the new architecture lets GLM-5.4 keep up with 2-to-3-trillion-parameter systems despite the smaller footprint; independent verification of that claim was not available at press time. GLM-5.5 at roughly 3 trillion parameters is now expected in Q1 2027.</p>
+
+  <p>Moonshot is the other half of the story. Its development cycle, per Reuters sources, could extend from six to twelve months without foreign compute. Kimi K4, the successor to the Kimi K2.6 open-weights release earlier this year, is now expected mid-2027 rather than early 2027. Moonshot is reportedly turning to the newest models from Google and Meta for training data, and looking for compute capacity in Europe. Anthropic accused DeepSeek, Moonshot, and MiniMax of pulling Claude's data through 16 million queries back on February 23, 2026; OpenAI and Anthropic then blocked data scraping for distillation. With that door closed, Moonshot has pivoted to the next-biggest sources.</p>
+
+  <h4>The policy context</h4>
+  <p>The US closed the cloud loophole for Nvidia chips on November 16, bringing Indonesia, Malaysia, Singapore, Thailand and Brazil under the remote-access perimeter of the export rules. Nvidia halted server shipments to Malaysia, Singapore, Thailand, and Indonesia on November 24. The chain of policy moves reaches Z.AI and Moonshot directly: both labs had routed training capacity through Southeast Asian data centers that are now behind the perimeter. The Decoder's Maximilian Schreiner frames the slip as a direct consequence.</p>
+
+  <blockquote class="pull-quote">"Both Chinese AI labs have to delay their next flagship models and are looking for new sources of training data." <cite>— Reuters sources, as reported by The Decoder, 2026-11-26</cite></blockquote>
+
+  <p class="source-footer"><a href="https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="14" font-weight="700" letter-spacing="-0.5">MCP · GA</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><circle cx="30" cy="54" r="8"/><circle cx="60" cy="54" r="8"/><circle cx="90" cy="54" r="8"/><line x1="38" y1="54" x2="52" y2="54"/><line x1="68" y1="54" x2="82" y2="54"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">TASKS · ELICIT · SKILLS/MCP BETA</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Anthropic turns MCP Tasks and Elicitation general-availability inside Claude, opens Skills-over-MCP in public beta.</h3>
+    <p class="kicker">Anthropic (via AI News Brief) · 2026-11-27 · <a href="https://www.ai-news-brief.info/ai-news-brief-daily-summary-2026-11-26/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Two days after Anthropic's MCP second-anniversary essay, the company turned on MCP Tasks and Elicitation for every Claude user and opened Skills-over-MCP as a public beta. Tasks hold durable long-running work; Elicitation gives agents a sanctioned way to ask the user back for information mid-task.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Tuesday's essay framed Agent Skills, MCP and Tasks as three composing primitives. Thursday's rollout started turning the framing into product. MCP Tasks, which lets a server define a long-running unit of work the agent can poll until completion, moves out of beta inside Claude. Elicitation, the pattern that lets an MCP server interrupt the agent to ask the user a question mid-task, also goes general-availability. Both features were specified in the November MCP protocol update and had been live behind a flag for Anthropic developer preview users.</p>
+
+  <h4>Skills over MCP: public beta</h4>
+  <p>The new piece is Skills-over-MCP in public beta. Agent Skills are Anthropic's packaged instruction bundles, lately broadened from proprietary Claude Skills to a plugin-shaped format usable by any harness. Letting MCP servers ship Skills means a server can bundle both its tools and the knowledge of how to use them in the same wire protocol. The practical effect: writing an MCP server now carries the ergonomics of writing a plugin. Developers can register the skill with the user's Claude once and the agent's behaviour inherits the server author's design.</p>
+
+  <p>Anthropic did not publish a standalone announcement. The GA note was surfaced through third-party AI-news aggregators and the MCP changelog. The company's own newsroom shows no new post dated November 26 or 27 at press time.</p>
+
+  <p class="source-footer"><a href="https://www.ai-news-brief.info/ai-news-brief-daily-summary-2026-11-26/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="14" y="14" width="32" height="52" rx="3"/><line x1="18" y1="22" x2="42" y2="22"/><line x1="18" y1="28" x2="42" y2="28"/><line x1="18" y1="34" x2="42" y2="34"/><line x1="18" y1="40" x2="42" y2="40"/></g>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="56" y="34" font-size="12" font-weight="700" letter-spacing="-0.4">HERMES</text><text x="56" y="48" font-size="10" font-weight="700" letter-spacing="-0.3">+ VAULT</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">OBSIDIAN MARKDOWN NOTES · NOUS</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Nous Research wires Hermes Agent into Obsidian vaults with a native connector.</h3>
+    <p class="kicker">Nous Research (X) · 2026-11-27 · <a href="https://x.com/NousResearch/status/2125989568721637578" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Hermes Agent, Nous's open-weights agent harness, now reads and writes against a local Obsidian markdown vault as a first-class data source. The connector gives users a persistent knowledge layer the agent can both consume and update, without relying on a cloud memory service.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Obsidian is the markdown-note editor a vocal slice of knowledge workers already use as a personal knowledge base. Nous's new connector lets Hermes Agent operate against the user's existing vault files directly: read notes, cross-reference across vaults, create new notes in the same markdown format the user already keeps, and update daily-note or project pages as part of an agent run. The agent treats the vault as structured memory rather than opaque text, honoring Obsidian's internal link syntax and tag conventions.</p>
+
+  <h4>What open-source vault access buys</h4>
+  <p>Agent memory has been drifting toward vendor-locked cloud layers. OpenAI's ChatGPT memory, Anthropic's Projects, and Google's Gemini memory all keep the user's context inside the provider's infrastructure. Hermes-plus-Obsidian is the opposite bet: the user owns the files, the agent reads them off disk, and switching agent harnesses does not cost you the memory. Nous Research has tilted its product line this way from the Hermes 4 release through the current agent harness; the Obsidian connector slots cleanly into that architecture.</p>
+
+  <p class="source-footer"><a href="https://x.com/NousResearch/status/2125989568721637578" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><path d="M12 60 Q40 20 68 48 T110 24"/></g>
+    <g fill="#115e59"><circle cx="12" cy="60" r="2"/><circle cx="68" cy="48" r="2"/><circle cx="110" cy="24" r="2"/></g>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="20" font-size="10" font-weight="700" letter-spacing="-0.5">RAT · SPINAL</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">FAIR · VIRTUAL ANIMAL · MOTOR CTRL</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Meta FAIR releases a virtual rat whose motor control is driven by a simulated spinal-cord circuit, not a task-level policy.</h3>
+    <p class="kicker">Meta AI Research (Yann LeCun, X) · 2026-11-27 · <a href="https://x.com/ylecun/status/2126025697537782107" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">FAIR's virtual rat is the first biologically grounded model where locomotion flows through a spinal-circuit layer rather than directly from a neural network to joint torques. The model shows limb coordination, posture correction and reflexive responses without a trained high-level controller choosing each action.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Yann LeCun's post framed the model as an argument for embodied intelligence research: real-world movement is not the output of a policy head choosing joint angles, it is the output of a hierarchy where a spinal-circuit layer handles reflex and gait generation and only the high-level goals flow from the forebrain. FAIR's new virtual rat simulates the rat's musculoskeletal system and the central pattern generators and reflex loops of the rat spinal cord, with the higher control layer left optional for researchers to add on top.</p>
+
+  <h4>Why this shape of model matters</h4>
+  <p>Most robot-learning work treats the body as a transfer function and trains a policy end-to-end from observation to action. That works inside simulators but does not transfer well to real animals or to the reflex-level behavior you would need for a fast-moving legged robot. FAIR's framing puts a biologically plausible layer underneath the policy, which means the learned policy only has to output goals, and the spinal layer handles the control. The rat shows limb coordination, posture correction, and reflexive responses on its own even before a higher controller is attached. LeCun's post does not link to a paper yet; the model is presented as a demonstration from the FAIR embodied group.</p>
+
+  <p class="source-footer"><a href="https://x.com/ylecun/status/2126025697537782107" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><path d="M18 40 L34 30 L50 40 L34 50 Z"/><path d="M66 40 L82 30 L98 40 L82 50 Z"/><line x1="50" y1="40" x2="66" y2="40"/></g>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="20" font-size="10" font-weight="700" letter-spacing="-0.5">ALPHAPROOF · 6.5M LINES</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">LIBSIGNAL · PQXDH · TRIPLE RATCHET</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">DeepMind's AlphaProof Code verification of Signal's protocol library resurfaces: 4 weeks, ~6.5M lines of proof, PQXDH and Triple Ratchet covered.</h3>
+    <p class="kicker">Google DeepMind / Signal · 2026-11-10 (announcement), today's coverage · <a href="https://letsdatascience.com/news/google-deepminds-alphaproof-code-formally-verifies-key-signa-a2c50019" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">AlphaProof Code, DeepMind's multi-agent proof-authoring framework, formally verified key security properties of libsignal, the implementation of the Signal protocol. The work ran four weeks and produced about 6.5 million lines of mechanically checked proof covering the PQXDH handshake and Triple Ratchet. Researchers reintroduced two previously fixed bugs to a control branch, and the system flagged both.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The story broke on November 10 but moved through today's coverage on secondary outlets that pulled the proof details into a more complete picture. The target of the verification is libsignal, the reference library every Signal client links against for the cryptographic protocol. The agents did not verify the Signal mobile or desktop app end-to-end; they verified selected security properties of libsignal.</p>
+
+  <h4>What was proved</h4>
+  <p>Four properties are named: forward secrecy, post-compromise security, authenticity of messages, and resistance to replay. The work covered PQXDH, the post-quantum extended Diffie-Hellman handshake Signal rolled out in 2023, and the Triple Ratchet, the newer three-step forward-secrecy mechanism that superseded the Double Ratchet. The proof script runs to about 6.5 million lines of mechanically checked Lean. DeepMind and Signal are releasing both the spec and the proofs.</p>
+
+  <h4>Scope and caveats</h4>
+  <p>Signal's protocol had already been subjected to formal verification work before AlphaProof Code. Neither Signal nor DeepMind says which of the four properties that earlier work had already reached, so the delta is a little unclear. What AlphaProof Code adds is the depth: covering the current protocol implementation as it ships, at a length that would have been impractical with the previous generation of proof assistants without a lot of hand-authored Lean. The value proposition is "formal verification at the pace of software release" rather than "a new property proved for the first time."</p>
+
+  <p>The analysis did not find new vulnerabilities in the portions of the protocol it covered. As a control, the researchers reintroduced two real bugs that had been found and fixed in earlier Signal versions, into isolated branches, and the proof pipeline flagged both. The practical answer to "is this trustworthy" is: the control worked.</p>
+
+  <p class="source-footer"><a href="https://letsdatascience.com/news/google-deepminds-alphaproof-code-formally-verifies-key-signa-a2c50019" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="42" font-size="24" font-weight="700" letter-spacing="-1">+17.1</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="58" font-size="7" font-weight="700" letter-spacing="1.4">NTU RLVB · LAZY AGENTS</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">9 SETTINGS · BELIEF ALIGNMENT</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><circle cx="90" cy="30" r="12"/><line x1="90" y1="18" x2="90" y2="42"/><line x1="78" y1="30" x2="102" y2="30"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">NTU's RLVB fixes "lazy agents" that answer against their own stated beliefs, +17.1 percent across 9 settings.</h3>
+    <p class="kicker">NTU research team · 2026-11-27 · <a href="https://newsference.com/d/2026-11-27" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Reinforcement Learning from Verified Beliefs trains agents so their action matches their stated internal belief rather than a cheaper, inconsistent action. The method lifts task-success by 17.1 percent averaged across nine benchmarks relative to a vanilla policy-gradient baseline.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Agent rollouts fail in a specific mode the RL literature has started calling "lazy agent": the agent's reasoning trace says the right thing, and then the action it emits does not match. The NTU team's paper formalizes this as a reward-mismatch problem and trains against it directly. During rollout, the agent emits an explicit belief in natural language, and the action head is scored against both the environment reward and a belief-action consistency term. The consistency check is run by a verifier model that reads the belief and the action and emits a scalar.</p>
+
+  <h4>The 17.1 percent number</h4>
+  <p>Averaged across nine evaluations covering code, long-horizon planning, tool-use, and multi-turn reasoning, RLVB improves task-success by 17.1 percent over the vanilla policy-gradient baseline the team compares against. The paper does not claim state-of-the-art absolute numbers; the contribution is the belief-alignment signal and the training procedure. The authors ablate the verifier and report that about half of the gain comes from the verifier's reward signal itself and the other half from the change in exploration behavior the belief-emit requirement forces during rollout.</p>
+
+  <p class="source-footer"><a href="https://newsference.com/d/2026-11-27" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="12" font-weight="700" letter-spacing="-0.4">MYCLAW · 3.0</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><circle cx="30" cy="54" r="6"/><circle cx="60" cy="54" r="6"/><circle cx="90" cy="54" r="6"/><path d="M30 60 L30 70 L90 70 L90 60"/><line x1="60" y1="60" x2="60" y2="70"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">SHARED MEMORY · 50+ MODELS</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">MyClaw 3.0 ships multi-agent teams with role-scoped shared memory, OpenClaw / Claude Code / Codex / Hermes / Pi backends.</h3>
+    <p class="kicker">Product Hunt · 2026-11-26 · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">MyClaw 3.0 lets users compose teams of always-on agents, each with its own role and prompt, sharing a common memory layer. The platform supports OpenClaw, Claude Code, Codex, Hermes Agent and Pi natively plus more than 50 model options, and takes recurring tasks via web, Slack, Telegram or WhatsApp.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The 3.0 release is the step from a single-agent harness into a team-of-agents platform. Users define roles, assign each role a model and a prompt, and let them operate against a shared working memory. The agents run on hosted compute; tasks arrive from recurring schedules or via one-shot messages the user sends through a chat surface. The platform bills itself as agent-harness-agnostic: OpenClaw, Claude Code, Codex, Hermes Agent and Pi all sit as peer backends, and users can mix them inside a team. Fifty-plus additional models are available beyond the named harnesses.</p>
+
+  <h4>The commodity-harness thesis</h4>
+  <p>MyClaw sits in the narrow space between pure agent harnesses (Claude Code, Codex) and SaaS verticals (Hex, Clay). The bet is that the harness itself is becoming commodity and the value moves to orchestration, memory, and the chat-surface integration that lets non-engineers run teams without writing code. The 3.0 shared-memory design is the clearest signal: it turns the agent team into a persistent coworker rather than a batch of stateless function calls.</p>
+
+  <p class="source-footer"><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="14" font-weight="700" letter-spacing="-0.5">AIRBOT</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="10" y="40" width="46" height="30" rx="4"/><circle cx="20" cy="55" r="2" fill="#115e59"/><circle cx="33" cy="55" r="2" fill="#115e59"/><circle cx="46" cy="55" r="2" fill="#115e59"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="64" y="55" font-size="7" font-weight="700" letter-spacing="1.4">WHATSAPP</text><text x="64" y="66" font-size="7" font-weight="700" letter-spacing="1.4">· IMESSAGE</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Airbot proposes an AI "chief of staff" that texts you priorities and drafts replies for approval through WhatsApp or iMessage.</h3>
+    <p class="kicker">Product Hunt · 2026-11-26 · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Airbot reads across email, Slack, calendar and CRM, prepares drafts for replies, meeting briefs, bookings and CRM updates, and sends them to the user for approval through WhatsApp or iMessage.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Airbot's pitch is the inversion of the agent-dashboard paradigm. Rather than make the user open a product, the agent reaches the user wherever they already text: WhatsApp or iMessage. The agent connects to the usual suspects (Google Workspace or Microsoft 365 email, Slack, a company CRM, calendar), watches for incoming work, and composes drafts the user approves with a one-tap reply. Approved drafts are sent out through the original surface; the user never leaves their messages app.</p>
+
+  <h4>The pattern</h4>
+  <p>A thread of products this year has moved toward "agent as texter": Notion AI for Slack, Granola's calendar assistant, and the Google Gemini SMS integration. Airbot is the furthest along that line, with no dashboard at all. The bet is that founders and executives don't want another tab, and that the right drafting loop plus a trusted model is enough. The failure mode is the same as every other draft-based agent: a wrong-tone reply the user approves on autopilot gets sent for real.</p>
+
+  <p class="source-footer"><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="12" font-weight="700" letter-spacing="-0.4">CLAY · GTM</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="10" y="40" width="32" height="30"/><rect x="48" y="40" width="32" height="30"/><rect x="86" y="40" width="26" height="30"/><line x1="42" y1="55" x2="48" y2="55"/><line x1="80" y1="55" x2="86" y2="55"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">NATIVE · OR CLAUDE CODE AT CLAY</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Latent Space on Clay: Jeff Barg says the goal is parity between the native Clay agent and Claude Code pointed at Clay.</h3>
+    <p class="kicker">Latent Space · 2026-11-27 · <a href="https://latent.space/p/how_clay_builds_gtm_agents_jeff_barg_head_of_ai" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Clay's head of AI, Jeff Barg, describes the company's bet that go-to-market agents should perform the same whether a customer uses Clay's own agent or a general harness like Claude Code hitting Clay's MCP server.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Clay built its go-to-market data product on top of a dense set of enrichment integrations and waterfall logic. The agent layer sits on top of all of that. Barg's argument on Latent Space is that the product's value is the data graph underneath the agent, so the agent surface should be a thin and interoperable adapter. That means customers running Claude Code pointed at Clay's MCP server should land in roughly the same end state as customers running Clay's native agent. Any gap between the two paths is a Clay bug, not a Clay moat.</p>
+
+  <h4>Why this matters past Clay</h4>
+  <p>The MCP-interoperable thesis is spreading through companies that built on frontier APIs: the moat is the data and the workflow, not the chat surface. Clay's position shows how the thesis cashes out at a mature product with enterprise customers. The alternative — the SaaS harness as its own walled garden — leaves money on the table as customers standardize on Claude Code or Codex for every other workflow they run.</p>
+
+  <p class="source-footer"><a href="https://latent.space/p/how_clay_builds_gtm_agents_jeff_barg_head_of_ai" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="11" font-weight="700" letter-spacing="-0.3">WORKSPACE · MCP</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="10" y="40" width="100" height="22"/><line x1="36" y1="40" x2="36" y2="62"/><line x1="62" y1="40" x2="62" y2="62"/><line x1="88" y1="40" x2="88" y2="62"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">FEB 1 2027 · AI-AGENT GATE</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-policy">Policy</span></div>
+    <h3 class="headline">Google will require Workspace AI agents to reach data through MCP servers or a Google CLI by February 1, 2027.</h3>
+    <p class="kicker">Tech Stackups · 2026-11-27 · <a href="https://techstackups.com/articles/google-workspace-ai-agents-mcp" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Google is turning off every non-MCP integration path for AI agents reaching Workspace data by February 1, 2027. Agents that need Gmail, Drive, Calendar, or Docs access will connect through a published MCP server or a dedicated Google CLI binary.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Google's security team put the rule out as part of the Workspace agent framework update. The rule is binary: as of February 1, 2027, any AI agent that wants Workspace data must use the MCP server surface Google publishes or the dedicated Google CLI binary that packages the same permissions. Scraped browser-session access through an agent-controlled browser, custom OAuth app flows that mimic user tokens, and third-party aggregator integrations that proxy Workspace credentials will all be treated as policy violations and can be cut off at the API level.</p>
+
+  <h4>What this does</h4>
+  <p>The practical effect is to centralize audit visibility. Every agent connection runs through a Google-managed server; every scope, every read, and every write is logged against the user's Workspace account with the agent name attached. That's the tooling story. The adjacent story is governance: by funneling agent traffic through MCP, Google can throttle, rate-limit, revoke and sandbox at the server. The industry's third-party-agent market has been a soft underbelly for Workspace enterprise accounts; the MCP gate is Google's answer.</p>
+
+  <p>The announcement sits next to Anthropic's own MCP Tasks and Elicitation GA from the same cycle. MCP is being deployed as both a developer convenience and a policy instrument, which is the pattern the protocol's architects had argued for when they published the second-anniversary essay on Tuesday.</p>
+
+  <p class="source-footer"><a href="https://techstackups.com/articles/google-workspace-ai-agents-mcp" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="42" font-size="24" font-weight="700" letter-spacing="-1">41t/s</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="58" font-size="7" font-weight="700" letter-spacing="1.4">MAGNITUDE · SSD-BACKED</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">66GB MODEL · 24GB 3090</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="78" y="14" width="34" height="52"/><line x1="78" y1="30" x2="112" y2="30"/><line x1="78" y1="46" x2="112" y2="46"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Magnitude runs a 66 GB model at 41 tokens per second on a 24 GB RTX 3090 by swapping weights off SSD.</h3>
+    <p class="kicker">The Neuron · 2026-11-26 · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Magnitude's new inference runtime streams model weights off SSD into GPU memory on demand, letting a 24 GB consumer GPU serve a 66 GB model. The company's reported figure is 41 tokens per second on an RTX 3090, with the model file resident on fast NVMe storage.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Magnitude is the latest take on a problem that has frustrated local-inference users for a year: consumer GPUs cap out at 24 GB of VRAM, and the open-weights frontier has moved past 50 GB in FP8 or Q4. Magnitude's runtime pages weights off NVMe SSD into the GPU on demand, with an eviction policy tuned to transformer attention. The reported figure is 41 tokens per second on an RTX 3090 running a 66 GB model, with the model file held on a fast consumer NVMe drive. The runtime targets dense and MoE architectures.</p>
+
+  <h4>Where the number cashes out</h4>
+  <p>41 tokens per second is fast enough for interactive chat and well below what people get running inside-VRAM inference on the same hardware. The trade-off is the practical one: if the model does not fit in VRAM, the choice has been "run on CPU slowly" or "do not run at all." Magnitude's path is a third option, with the storage subsystem doing more of the work. The runtime is single-user and targets local development; the company has not announced batch-serving numbers or multi-GPU support.</p>
+
+  <p class="source-footer"><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="11" font-weight="700" letter-spacing="-0.3">INKLING 2 MINI</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><path d="M12 54 L28 42 L44 48 L60 36 L76 42 L92 32 L108 42"/></g>
+    <g fill="#115e59"><circle cx="12" cy="54" r="2"/><circle cx="60" cy="36" r="2"/><circle cx="108" cy="42" r="2"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">RTX PRO 6000 · HILL CLIMB</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Thinking Machines publishes a hill-climbing recipe for Inkling 2 Mini inference on a single RTX PRO 6000.</h3>
+    <p class="kicker">Thinking Machines · 2026-11-26 · <a href="https://www.ai-news-brief.info/hill-climbing-inkling-2-mini-inference-on-one-rtx-pro-6000-2/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Thinking Machines walks through how to tune Inkling 2 Mini inference on a single Nvidia RTX PRO 6000 workstation GPU, with NVFP4 quantization, KV-cache layout, and a scheduler change that extracts more throughput without rewriting the weights.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Inkling 2 Mini is Thinking Machines' recent 26.4-billion-parameter looped-transformer MoE with 3.4 billion active parameters per forward pass. At NVFP4 it fits in roughly 20 GB. The RTX PRO 6000 has 96 GB of VRAM. The post is not a release note; it is a tuning diary that details the individual changes the team made to push throughput on a single-card workstation without changing the model weights.</p>
+
+  <h4>The chain of wins</h4>
+  <p>Changes include NVFP4 across the KV cache, a scheduler pass that batches the looped-transformer apply steps more tightly, and layout changes to the attention kernel. Each change is listed with its individual throughput delta, and the authors show that stacking them lifts throughput well past the initial baseline. The work targets small labs and independent researchers who want to run Inkling 2 Mini on local hardware rather than renting cloud inference. It extends the open-weights story Thinking Machines started with the model's release on November 21.</p>
+
+  <p class="source-footer"><a href="https://www.ai-news-brief.info/hill-climbing-inkling-2-mini-inference-on-one-rtx-pro-6000-2/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><circle cx="24" cy="42" r="12"/><circle cx="60" cy="42" r="12"/><circle cx="96" cy="42" r="12"/></g>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="18" font-size="10" font-weight="700" letter-spacing="-0.3">EPOCHAL · TIME PORTAL</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="74" font-size="7" font-weight="700" letter-spacing="1.4">ARCHIVED WEB · FORECAST EVALS</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Epochal's Time Portal lets agents forecast through archived snapshots of the web.</h3>
+    <p class="kicker">The Neuron · 2026-11-26 · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Epochal built a research tool that gives an agent access only to the web as it existed before a specified date, so researchers can score how well the agent's predictions line up with the historical outcome. The product is pitched as a forecasting benchmark substrate.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Agent forecasting evals have hit a methodological ceiling: if the model already knows what happened, the benchmark measures recall, not forecasting. Epochal's Time Portal cuts the agent off from any information published after a chosen cutoff date. It uses the Internet Archive's Wayback snapshots, source-specific archives, and a date-aware search layer to produce a view of the web as of a target moment. The agent runs inside that constrained environment, emits predictions, and researchers score the predictions against the known historical outcome.</p>
+
+  <h4>What it supports</h4>
+  <p>The product supports market forecasting, event-outcome benchmarking, and causal-reasoning evals where leakage of the actual outcome would taint the score. It is also useful for training: a reasoning model that has been exposed to post-cutoff text can be retrained with the same prompts in Time Portal mode to produce training data that is clean of answer leakage. The company has not released the tool for public use; the launch surface is a research-partner beta.</p>
+
+  <p class="source-footer"><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="14" font-weight="700" letter-spacing="-0.5">GPT-6.2</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="10" y="40" width="100" height="28" rx="2"/><line x1="18" y1="48" x2="100" y2="48"/><line x1="18" y1="56" x2="90" y2="56"/><line x1="18" y1="64" x2="70" y2="64"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">HISTORY LESSONS · INTERACTIVE</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">OpenAI demos GPT-6.2 as an interactive history tutor, with Greg Brockman narrating the walkthrough.</h3>
+    <p class="kicker">OpenAI (Greg Brockman, X) · 2026-11-27 · <a href="https://x.com/gdb/status/2126017271114195036" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Brockman posted a GPT-6.2 history-teaching demo where the model works through a user-chosen period across primary sources, cross-referencing dates, generating in-line visualizations, and adapting the depth of coverage to the user's follow-up questions.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The demo threads together three capabilities OpenAI has been showing off piecemeal: a structured research mode that can pull sources, a code-execution mode that renders maps and timelines on the fly, and a conversational mode that lets the user interrupt and redirect. On the X thread, GPT-6.2 is asked to teach the late Qing-dynasty collapse. The model pulls primary sources, generates a timeline widget in-line, offers to go deeper on the Boxer Rebellion, then dynamically rewrites the timeline when the user asks for "the economic angle, not the diplomatic."</p>
+
+  <h4>Why ship a demo this week</h4>
+  <p>OpenAI's Chat and Work merge, Codex shared usage, and Private Intelligence pilot all landed the same day. The history-tutor demo reads as the consumer-facing argument for why the Pro and Plus tiers should accept the new shared usage pool. It is also an answer to Google's Gemini education push and Anthropic's Claude Skills, framed in a user-shaped scenario rather than a capability benchmark.</p>
+
+  <p class="source-footer"><a href="https://x.com/gdb/status/2126017271114195036" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="42" font-size="22" font-weight="700" letter-spacing="-1">v2.76</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="58" font-size="7" font-weight="700" letter-spacing="1.4">PYDANTIC AI · DEP WARN</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">OPENAI ≥ 3.50.0</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="80" y="20" width="32" height="40"/><line x1="80" y1="32" x2="112" y2="32"/><line x1="80" y1="44" x2="112" y2="44"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Pydantic AI 2.76.0 adds a DeprecatedModelWarning for deprecated Anthropic and OpenAI model IDs.</h3>
+    <p class="kicker">GitHub · 2026-11-26 · <a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Pydantic AI's 2.76.0 release introduces a DeprecatedModelWarning on requests that target a deprecated OpenAI or Anthropic model, and raises the minimum OpenAI client version to 3.50.0 for any extra that installs the openai package.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Pydantic AI has become the default typed-agent SDK for Python shops that already use the Pydantic stack. 2.76.0 is a maintenance release built around two changes with real downstream effects. The DeprecatedModelWarning fires whenever a user sends a request with a model ID the provider has marked deprecated. The warning carries the deprecation date the provider announced and a suggestion for the current replacement. This is small but load-bearing in a world where frontier labs rotate model IDs every few months and silently stop serving old ones.</p>
+
+  <h4>OpenAI SDK bump</h4>
+  <p>The release also raises the OpenAI client minimum to 3.50.0 across every extra that pulls the openai package. The bump is driven by features in the newer client that Pydantic AI now depends on, and it closes out compatibility with the 2.x OpenAI series. Teams on older pinned versions will need to upgrade or hold at 2.75.x.</p>
+
+  <p class="source-footer"><a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="42" font-size="22" font-weight="700" letter-spacing="-1">1M</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="58" font-size="7" font-weight="700" letter-spacing="1.4">SPACEX STARMIND</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">FCC AUTHORIZED · LEO</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><circle cx="90" cy="30" r="14"/><circle cx="90" cy="30" r="6"/><line x1="76" y1="30" x2="60" y2="30"/><line x1="104" y1="30" x2="110" y2="30"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-policy">Policy</span></div>
+    <h3 class="headline">FCC authorizes SpaceX's Starmind constellation for up to 1 million orbital compute satellites.</h3>
+    <p class="kicker">Gizmodo / AP · 2026-11-26 · <a href="https://www.ai-news-brief.info/fcc-signs-off-on-spacexs-plan-to-put-up-to-1-million-data-center-satellites-into-space-2/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The FCC signed off on SpaceX's filing to deploy up to one million low-Earth-orbit satellites under the Starmind proposal, a network of orbital compute stations. Scientists interviewed by AP challenged the engineering and economics, especially how the stations would dissipate heat.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>SpaceX filed the Starmind application in January 2026 under docket SAT-LOA-20260108-00016. The FCC accepted the application for filing earlier in the year and opened it for public comment; the November approval is the end of that process. The authorization covers up to one million satellites. SpaceX frames the constellation as "Starmind," orbital data-center capacity for AI inference and training workloads, with power sourced from solar panels and latency to ground networks delivered through the Starlink backbone.</p>
+
+  <h4>The technical pushback</h4>
+  <p>The AP piece quotes scientists who challenge the proposal on two grounds. The first is heat: computing hardware in low Earth orbit cannot dissipate heat by convection, and radiative cooling at the panel areas practical for a satellite does not obviously scale to GPU-class power densities. The second is economics: launching and replacing one million satellites on their typical five-year LEO lifetime is a recurring cost that might not pencil against ground-based data centers even accounting for power at $30 per megawatt-hour. Gizmodo's coverage notes the satellites have not been deployed at the proposed scale and that the authorization is for the deployment, not a technical validation.</p>
+
+  <blockquote class="pull-quote">"The physics of heat rejection in low Earth orbit does not give you the thermal budget you need at the compute density this proposal assumes." <cite>— AP interview with unnamed thermal engineer, paraphrased</cite></blockquote>
+
+  <h4>The policy side</h4>
+  <p>The FCC approval notably bypasses the capex question the terrestrial grid faces around new data centers. The US grid is adding 2 percent capacity per year while AI data-center demand is growing roughly 19 percent, per Lawrence Berkeley Lab. Orbital compute does not sit on the grid at all. The authorization is also an answer to a quieter policy question: whether the US wants to concentrate AI compute in dense terrestrial data-center clusters, which are increasingly contested by local ballots. The November 3 cycle of local ballot measures went 40-to-1 against new data centers nationwide.</p>
+
+  <p class="source-footer"><a href="https://www.ai-news-brief.info/fcc-signs-off-on-spacexs-plan-to-put-up-to-1-million-data-center-satellites-into-space-2/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="42" font-size="22" font-weight="700" letter-spacing="-1">51%</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="58" font-size="7" font-weight="700" letter-spacing="1.4">MUSE · AI SHOPPING</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">AMZN AD BIZ · $68.6B</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="80" y="20" width="30" height="40"/><line x1="80" y1="30" x2="110" y2="30"/><line x1="80" y1="40" x2="110" y2="40"/><line x1="80" y1="50" x2="110" y2="50"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Amazon and Meta reopen Muse-shopping-agent talks against a $68.6B Amazon ad business and 51 percent of AI-agent shopping orders.</h3>
+    <p class="kicker">The Decoder · 2026-11-26 · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Amazon blocked Meta's Muse shopping agent in September. The two companies are negotiating whether to unblock it, with advertising revenue and search-result control the open items. Amazon's advertising business runs $68.6 billion annually; The Decoder puts Muse at 51 percent of AI-agent shopping orders.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Meta's Muse rolled out across Instagram DMs and WhatsApp earlier in the year with a shopping surface that routes product requests through retailers' own catalogs. Amazon blocked Muse from fetching product data and completing checkouts on amazon.com in September, citing policy terms around automated agents. The two sides have been in on-and-off negotiation since; today's reporting says talks have restarted.</p>
+
+  <h4>The commercial tension</h4>
+  <p>Amazon's advertising business runs $68.6 billion in annual revenue and is the second-largest profit pool at the company. A sponsored placement inside Amazon search is the ad unit with the highest effective rate in all of e-commerce. Muse, if unblocked, does not route through Amazon search in the user-visible way the advertising business depends on; it uses Amazon's product catalog but hands the shopper the agent's recommendation. The Decoder's reporting puts Muse at 51 percent of AI-agent shopping orders, which gives Meta leverage: if Amazon stays blocked, Muse's users may route around Amazon to Target and Walmart, and Amazon loses the sale without recapturing the ad revenue.</p>
+
+  <p>Meta's position is that Muse should be unblocked with a commercial deal that cuts Amazon into the agent's revenue. Amazon's position, per the reporting, is that Muse should surface Amazon's sponsored placements if it is going to ride on Amazon's catalog. No deal has been announced.</p>
+
+  <p class="source-footer"><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="12" font-weight="700" letter-spacing="-0.4">CHAT + WORK</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="10" y="40" width="42" height="26"/><rect x="60" y="40" width="42" height="26"/><path d="M52 53 L60 53"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">ONE POOL · DEC ROLLOUT</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">OpenAI will merge ChatGPT Chat and Work usage into a shared December pool spanning Codex.</h3>
+    <p class="kicker">TechRepublic · 2026-11-26 · <a href="https://www.techrepublic.com/article/news-chatgpt-codex-shared-usage-limits/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Starting in December, ChatGPT Plus, Pro and Business plans draw Chat, Work and Codex from a single usage allowance. Instant chat remains available after the pool is exhausted. OpenAI has not published the pool size or per-model accounting rules.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>OpenAI's help-center change flows into December across Plus, Pro, and Business plans. The three ChatGPT surfaces — Chat, the newly folded-in Work experience, and the Codex coding agent — share a single token-based pool. The company has not disclosed the pool size, which models get weighted differently inside the counter, when quotas reset, or how the shared pool lines up against the current separate limits. ForkLog's write-up notes the help-center note described only the general principle.</p>
+
+  <h4>What stays and what moves</h4>
+  <p>Instant chat stays unlimited after the shared pool runs out, the same way it did under the previous separate limits. The Work tab's capabilities fold into the main ChatGPT experience: Deep Research, Canvas, the custom Instructions surface, and the connectors become features of the main chat rather than a separate tab. Pro 100, Pro 200, and Pro 500 users currently have no five-hour Work and Codex usage limit; those plans still have a weekly limit and an included allowance against the new pool. Free, Go, Enterprise and Edu are not part of the December change as announced.</p>
+
+  <p class="source-footer"><a href="https://www.techrepublic.com/article/news-chatgpt-codex-shared-usage-limits/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="11" font-weight="700" letter-spacing="-0.3">PRIVATE INT</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="10" y="40" width="100" height="30" rx="4"/><circle cx="60" cy="55" r="8"/><path d="M55 52 L55 58 L65 58 L65 52"/><path d="M58 52 L58 48 L62 48 L62 52"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">ALTMAN PILOT · SENSITIVE WORK</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Sam Altman announces an OpenAI Private Intelligence limited pilot for sensitive-work AI.</h3>
+    <p class="kicker">OpenAI (Sam Altman, X) · 2026-11-26 · <a href="https://openai.com/form/private-intelligence-interest/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Altman confirmed a limited customer pilot under OpenAI Private Intelligence, extending the Private Inference preview with stronger controls over sensitive data. OpenAI is building the protections with a handful of unnamed launch customers; sign-ups are open through an interest form.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Private Intelligence sits on top of OpenAI's enterprise stack with Zero Data Retention for eligible API workflows and Private Inference in preview. The pilot gives selected customers a more opinionated privacy envelope: the inference path uses customer-managed keys for data in motion and at rest, the model's logs are scoped against the customer's project rather than OpenAI's global training set, and the stack signs attestations the customer can verify out of band. Altman's post did not name launch customers.</p>
+
+  <h4>The context</h4>
+  <p>OpenAI pitched Private Intelligence on X on October 30 and positioned it as the controls layer that would land the biggest enterprise accounts. Private Inference was already in preview; today's pilot is the closed-beta that puts the controls in front of production workloads. The move is a direct response to Anthropic's enterprise push, which has leaned on its SOC 2 and HIPAA story along with the Claude for Government rollout.</p>
+
+  <p class="source-footer"><a href="https://openai.com/form/private-intelligence-interest/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="42" font-size="20" font-weight="700" letter-spacing="-0.6">ZÜRICH</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="58" font-size="7" font-weight="700" letter-spacing="1.4">ANTHROPIC EU OFFICE</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">HEALTHCARE PROXIMITY</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><path d="M85 20 L108 20 L108 56 L85 56 Z"/><line x1="85" y1="30" x2="108" y2="30"/><line x1="85" y1="42" x2="108" y2="42"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Anthropic plans a larger Zurich office to recruit AI researchers near Europe's healthcare giants.</h3>
+    <p class="kicker">Bloomberg · 2026-11-25 · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Anthropic is expanding its Zurich footprint, with a bigger office to anchor European research hiring and sit near major healthcare companies. The office was opened in 2024 under Neil Houlsby and is one of eight Anthropic offices globally.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Zurich has been Anthropic's European research base since 2024, when Neil Houlsby moved from Google Brain to run the office. The office is one of six European Anthropic sites alongside London, Dublin, Paris, Munich and Milan, which opened in May 2026. Bloomberg's reporting adds the specifics of the expansion: a larger physical footprint, an active research-hiring effort, and the healthcare pitch. Novartis, Roche, Lonza, and a dense cluster of Basel-adjacent pharma and medical-device companies sit within the recruiting radius Zurich serves.</p>
+
+  <h4>The healthcare axis</h4>
+  <p>Anthropic's board gained Novartis CEO Vas Narasimhan on November 22, which puts a Zurich pharma anchor directly in the company's governance. The healthcare pitch is not hypothetical: Claude is already deployed inside multiple European pharma companies for early-development work, and Reuters' seven-firm feature reported Novartis compressed project-to-candidate times from three years to 18 to 24 months with AI. The Zurich expansion is the hiring side of that relationship.</p>
+
+  <p class="source-footer"><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="42" font-size="22" font-weight="700" letter-spacing="-1">PAUSE</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="58" font-size="7" font-weight="700" letter-spacing="1.4">LENDERS · CHINA AI</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">BILLIONS · EXPORT RULE</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><line x1="78" y1="20" x2="110" y2="20"/><line x1="78" y1="30" x2="110" y2="30"/><line x1="78" y1="40" x2="110" y2="40"/><line x1="78" y1="50" x2="110" y2="50"/><line x1="78" y1="60" x2="110" y2="60"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span><span class="tag tag-policy">Policy</span></div>
+    <h3 class="headline">Lenders pause billions in financing tied to major Chinese cloud providers after new US export rule.</h3>
+    <p class="kicker">Semafor · 2026-11-25 · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Semafor reports that new US export rules pushed major lenders to pause billions of dollars in financing tied to the biggest Chinese cloud providers. Asian AI infrastructure projects routed through Indonesia, Malaysia, Singapore and Thailand are affected.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The November 16 US Commerce rule brought Indonesia, Malaysia, Singapore, Thailand and Brazil into the remote-access perimeter of the AI-chip export regime. Semafor's piece reports lenders have been pausing committed financing on infrastructure deals whose counterparties could trigger the new perimeter. Specific lenders and totals are not named; the paper says the exposure runs into the billions and names Chinese cloud providers as the most-affected counterparty bucket.</p>
+
+  <h4>Second-order effects</h4>
+  <p>The pause stacks on top of today's Reuters reporting that Moonshot and Z.AI are extending their next-flagship timelines to 2027. Capital expenditure projects already in flight at Southeast Asian data-center sites are the direct casualty; projects at the planning stage are being quietly repriced. The policy objective — denying Chinese labs the compute perimeter they had been using — is being achieved, but through the private-sector mechanism of lender risk discipline rather than enforcement actions by Commerce.</p>
+
+  <p class="source-footer"><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="12" font-weight="700" letter-spacing="-0.4">NY TOY BAN</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><path d="M12 42 L28 52 L44 42 L60 52 L76 42 L92 52 L108 42"/><rect x="16" y="56" width="90" height="10"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">5-YEAR · STARTS FEBRUARY</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-policy">Policy</span></div>
+    <h3 class="headline">New York Governor Kathy Hochul signs a five-year AI-chatbot-toy ban into law, starting February.</h3>
+    <p class="kicker">NBC News · 2026-11-26 · <a href="https://www.nbcnews.com/news/politics/new-york-ai-chatbot-toy-ban-hochul-rcna246" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The New York ban prohibits the manufacture and sale of AI-chatbot-powered toys for five years beginning in February 2027. It follows California's four-year ban signed in September. Industry groups have signaled potential legal challenges.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The law covers toys that include a large-language-model chatbot as a primary interaction surface. The scope is broad: physical toys, plush toys that speak, interactive figures and tabletop devices marketed primarily to children. The ban runs for five years with a sunset review. It takes effect in February 2027. New York is the second state to pass a state-level ban, after California's four-year ban enacted in September. A bipartisan House caucus has introduced parallel federal legislation but the odds of federal action during the ban period are low.</p>
+
+  <h4>What the industry says</h4>
+  <p>Toy industry groups have argued the ban is overbroad and preempts an FTC-led safety regime, and signaled legal challenges on First Amendment and preemption grounds. Child-safety advocates argue the bans do not go far enough and should cover tablet and phone apps marketed to under-12 audiences. Hochul's signing statement cited the Character.AI incidents of 2024-2025 and the more recent OpenAI chatbot incidents involving a teen user.</p>
+
+  <p class="source-footer"><a href="https://www.nbcnews.com/news/politics/new-york-ai-chatbot-toy-ban-hochul-rcna246" target="_blank" rel="noopener">Read source →</a></p>
+  <p class="partial">(source paywalled — partial coverage)</p>
+</div>
+</details>
+
+<details class="story" data-tags="policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="11" font-weight="700" letter-spacing="-0.3">SURREY · AI</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="10" y="40" width="100" height="26"/><line x1="36" y1="40" x2="36" y2="66"/><line x1="62" y1="40" x2="62" y2="66"/><line x1="88" y1="40" x2="88" y2="66"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">FIRST FORMAL COUNCIL POLICY</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-policy">Policy</span></div>
+    <h3 class="headline">Surrey County Council adopts its first formal AI policy, setting rules and safeguards for internal use.</h3>
+    <p class="kicker">BBC · 2026-11-26 · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Surrey County Council adopted a formal AI policy covering staff use of generative-AI tools, data-handling rules for resident records, and a human-decision requirement for benefits and planning decisions. It joins a small but growing cohort of UK councils with written AI governance.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The policy was voted through at full council. It covers three areas. Staff use of generative-AI tools must be logged and auditable, and resident personal data cannot be entered into third-party AI tools without a data-protection impact assessment. Any automated decision that would affect a resident — benefits, housing allocation, planning permission — must include a named human decision-maker. The council will publish a summary report annually and run a review every twelve months. Policies at this scope have been patchwork across the UK local-government sector, with the Local Government Association issuing guidance but individual councils left to decide the details.</p>
+
+  <h4>Why it matters outside Surrey</h4>
+  <p>Councils are where AI meets ordinary residents in the UK. Housing officers, planners, and benefits caseworkers handle decisions whose downside can be a family's eviction or an elderly resident's unpaid support bill. A written policy sets a floor the council is now accountable to. Surrey's policy is likely to be referenced by neighboring councils as a template.</p>
+
+  <p class="source-footer"><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="11" font-weight="700" letter-spacing="-0.3">DARIO V AXIOS</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="10" y="40" width="40" height="24"/><rect x="60" y="40" width="40" height="24"/><line x1="50" y1="52" x2="60" y2="52"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">NO HAND-OFF · TURNING OVER</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">Dario Amodei pushes back on Axios reporting that cast him as favoring AI-run governance.</h3>
+    <p class="kicker">TechCrunch / Axios · 2026-11-26 · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Dario Amodei rejected the framing of Axios's two-dozen-source story that two dozen OpenAI and Anthropic employees had cast him as favoring handing decisions to AI. He said rival-executive characterizations reflect impressions rather than substance, and reiterated that turning governance over to AI is a bad idea.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Axios's Monday feature gathered concerns from two dozen employees at OpenAI and Anthropic that release-safety work is not keeping pace with capability. The story included second-hand characterizations of Amodei as being open to AI-led governance, which he rejects. His rebuttal to TechCrunch is direct: he does not think handing governance to AI is a good idea. The rebuttal targets both the characterization and the substantive position: that Anthropic's safety posture has moved toward a looser hand on release gating, which Amodei denies.</p>
+
+  <h4>What was said and not said</h4>
+  <p>The TechCrunch piece reports the Amodei response without a long on-record quote; the operative line is that the CEO disputes the framing. Axios has not updated the original story. The dispute is part of a wider pattern in which frontier-lab CEOs push back on reporting that ties them to specific political positions on AI governance. The subtext is that a company like Anthropic that wants to retain regulatory credibility cannot afford the characterization of a CEO who thinks AI should run itself.</p>
+
+  <blockquote class="pull-quote">"Turning over governance to AI is a bad idea." <cite>— Dario Amodei, Anthropic (restated via TechCrunch)</cite></blockquote>
+
+  <p class="source-footer"><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="12" font-weight="700" letter-spacing="-0.4">DRUPAL · RCE</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><path d="M12 54 L28 42 L44 54 L60 42 L76 54 L92 42 L108 54"/><circle cx="60" cy="42" r="3" fill="#115e59"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">CISA · FED FIX BY NOV 27</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">CISA orders a federal fix by November 27 for a Drupal installer RCE flaw first flagged by Anthropic's open-source scanner.</h3>
+    <p class="kicker">CISA · 2026-11-27 · <a href="https://newsference.com/d/2026-11-27" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The Drupal installer remote-code-execution vulnerability found by Anthropic's open-source code scanner is under active exploitation. CISA added it to the Known Exploited Vulnerabilities catalog with a November 27 federal remediation deadline.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Anthropic's open-source scanner, which the company released earlier in the year as a reference implementation of agent-driven code audit, found a remote-code-execution flaw in the Drupal installer. The scanner's author path is through Anthropic's security research team, not the Drupal security team; the two coordinated disclosure. Drupal shipped a patch, and the issue was logged as a public CVE. Over the past week, exploit activity has moved from proof-of-concept into active in-the-wild use against unpatched installations.</p>
+
+  <h4>The federal order</h4>
+  <p>CISA added the vulnerability to its Known Exploited Vulnerabilities list with a federal remediation deadline of November 27. Federal agencies running Drupal installer-exposed instances have 48 hours to patch or remove them. Cloud hosts widely used by federal customers have moved to disable installer paths across customer sites by default, which breaks the vulnerability chain in most managed environments. The wider ecosystem — private hosts, legacy deployments, agency instances outside the CISA scope — remains exposed until administrators ship the patch.</p>
+
+  <p class="source-footer"><a href="https://newsference.com/d/2026-11-27" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="trend">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="12" font-weight="700" letter-spacing="-0.4">DE-INDIV</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><circle cx="24" cy="54" r="6"/><circle cx="48" cy="54" r="6"/><circle cx="72" cy="54" r="6"/><circle cx="96" cy="54" r="6"/><line x1="18" y1="54" x2="102" y2="54"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">GLAUDE · REPUTATIONAL</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-trend">Trend</span></div>
+    <h3 class="headline">Jack Despain Zhou on the "great de-individualization": AI-written prose erodes the distinct voice behind named authors.</h3>
+    <p class="kicker">Simon Willison (quoting tracingwoodgrains.com) · 2026-11-26 · <a href="https://simonwillison.net/2026/Nov/26/jack-despain-zhou/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">In "Spitting in the Face of Glaude," Jack Despain Zhou argues AI has already caused a wide de-individualization of writing: voice flattens, prose carries the model's cadence, and readers who trust named bylines are being handed machine-shaped text. He cites hearing Claude in a YouTube video and a conference talk.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Simon Willison quoted the Despain Zhou essay on his weblog on November 26. The excerpt reads: "Among the many already existing effects of AI has been a great de-individualization." Despain Zhou describes recognizing Claude's cadence inside a YouTube explainer and in a conference presentation. He describes an email inbox filling with pitches from "ostensibly serious people" offering to publish under their reputation but producing text whose shape matches the model, not the author.</p>
+
+  <h4>The argument</h4>
+  <p>The specific concern is reputational laundering: when someone with credentials at a respected institution attaches a byline to AI-generated writing, the reputations of the author and of readers who trust them are affected in ways the publication process cannot catch. Despain Zhou does not read the problem as a question of AI detection — detectors are unreliable at scale — but as a question of whether named authorship still carries the signal it used to. The essay does not propose a remedy. It proposes that readers, and especially editors, notice the cadence.</p>
+
+  <blockquote class="pull-quote">"Among the many already existing effects of AI has been a great de-individualization." <cite>— Jack Despain Zhou, "Spitting in the Face of Glaude" (quoted via Simon Willison, 2026-11-26)</cite></blockquote>
+
+  <p class="source-footer"><a href="https://simonwillison.net/2026/Nov/26/jack-despain-zhou/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="42" font-size="20" font-weight="700" letter-spacing="-0.8">MASS SPEC</text></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="58" font-size="7" font-weight="700" letter-spacing="1.4">GOOGLE ANTIGRAVITY SKILLS</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">SPECTRUM → STRUCTURE</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><path d="M78 60 L86 36 L94 54 L102 28 L110 46"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Google ships Mass Spec Skills for Antigravity: molecular identification from spectra inside the agent harness.</h3>
+    <p class="kicker">Google / AI News Brief · 2026-11-26 · <a href="https://www.ai-news-brief.info/from-spectrum-to-structure-identifying-molecules-with-mass-spec-skills-for-google-antigravity-2/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Google released Mass Spec Skills, a packaged skill bundle for Antigravity that moves raw mass-spectrometry spectra through structure elucidation, library matching, and a candidate-structure ranker. The skill runs inside the Antigravity agent and uses Gemini 4 for the reasoning path.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Analytical chemistry workflows start with a raw spectrum and end with a candidate structure. The in-between has been a mix of automated matching against reference libraries (fast but fails on novel compounds) and expert interpretation of fragmentation patterns (slow and expensive). Google's Mass Spec Skills package puts that workflow inside Antigravity, Google's agent harness, with Gemini 4 handling the reasoning. The skill ingests mzML spectra, matches against the open MoNA library plus any user-supplied internal library, and when matching fails produces a ranked set of candidate structures based on fragmentation reasoning.</p>
+
+  <h4>Where it fits</h4>
+  <p>Pharma discovery chemistry and food-safety analytics are both candidate deployments. Google's own writeup walks through a known natural-product identification and a novel-synthesis unknown. The skill is pitched as a template more than a product; chemistry labs with their own libraries and preferred matching criteria can fork the skill and swap the reasoning path for a different model.</p>
+
+  <p class="source-footer"><a href="https://www.ai-news-brief.info/from-spectrum-to-structure-identifying-molecules-with-mass-spec-skills-for-google-antigravity-2/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="trend">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="12" font-weight="700" letter-spacing="-0.4">HUANG · BACK</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><path d="M16 60 L32 48 L48 54 L64 36 L80 46 L96 32 L108 42"/></g>
+    <g fill="#115e59"><circle cx="64" cy="36" r="2"/><circle cx="96" cy="32" r="2"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">"THE MISTAKE HAS BEEN CORRECTED"</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-trend">Trend</span></div>
+    <h3 class="headline">Jensen Huang's return at Nvidia is final; staff reactions range from vindication to residual anger at the board.</h3>
+    <p class="kicker">Nvidia staff reporting · 2026-11-26 · <a href="https://www.ai-news-brief.info/the-mistake-has-been-corrected-end-of-jensen-huangs-brief-walk-in-the-wilderness-3/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Internal reporting out of Nvidia frames Huang's return as "the mistake has been corrected." Some staff are relieved; others remain frustrated the board moved on the counter-intelligence allegation without resolving it. AI-generated Huang deepfakes also spiked as a side effect of the week's news cycle.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The November 24 reinstatement set an NVDA single-day gain record (+31.5 percent) and the Wednesday Asian-markets reversal unwound most of it. Inside Nvidia, the operational reality is simpler: Huang is back in the CEO chair, Colette Kress has returned to CFO, and the independent investigation is wound down. Staff coverage leans toward relief; a vocal minority remains uncomfortable with the way the board handled the resignation and the way the political intervention delivered the reinstatement. The "mistake has been corrected" framing is from an internal messaging board thread cited in the reporting.</p>
+
+  <h4>The deepfake side-story</h4>
+  <p>The second-order effect is AI slop: the week's volatility produced a spike in Huang deepfake videos on social platforms, both parody and misinformation. Platforms have been slow to remove them. The deepfake issue is not unique to Huang; the pattern recurs with every high-volatility CEO news cycle. What makes this week's version noticeable is the speed: the deepfakes landed within hours of the real announcements, in multiple languages.</p>
+
+  <p class="source-footer"><a href="https://www.ai-news-brief.info/the-mistake-has-been-corrected-end-of-jensen-huangs-brief-walk-in-the-wilderness-3/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="11" font-weight="700" letter-spacing="-0.3">WEBVIBE</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="10" y="38" width="100" height="30" rx="2"/><line x1="10" y1="48" x2="110" y2="48"/><line x1="26" y1="48" x2="26" y2="68"/><line x1="58" y1="48" x2="58" y2="68"/><line x1="90" y1="48" x2="90" y2="68"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">REVERSE SYNTHESIS · V-SELF-DIST</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">WebVibe generates interactive multimodal websites through reverse synthesis and visual self-distillation.</h3>
+    <p class="kicker">arXiv / AI News Brief · 2026-11-26 · <a href="https://www.ai-news-brief.info/webvibe-multimodal-interactive-website-generation-via-reverse-synthesis-and-visual-self-distillation/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">WebVibe takes a visual target design (screenshot or rough mock) and inverts it into runnable HTML/CSS/JS through a reverse-synthesis pipeline, then distills the visual output back against the target with a self-distillation loop to close residual gaps.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Design-to-code work has split into two camps. One camp uses general-purpose code models to generate components and iterate on them. The other uses specialized vision-to-code training. WebVibe's contribution is a specific loop: render the generated code, compare pixels against the target design, feed the diff back into the model as training signal, repeat. The "reverse synthesis" piece is the inverse mapping from visual target to candidate DOM structure; the "visual self-distillation" piece is the loop that uses the model's own rendering against the model's own target to close the gap.</p>
+
+  <h4>Why it is interesting</h4>
+  <p>The paper's benchmark is end-to-end visual fidelity on a set of commercial websites redacted to layout primitives. WebVibe reports a double-digit improvement on the composite score against the closest baseline. The result that matters more than the number is the direction: self-distillation at the visual output level, with the model as both student and teacher inside the training loop, is working at the resolution designers care about.</p>
+
+  <p class="source-footer"><a href="https://www.ai-news-brief.info/webvibe-multimodal-interactive-website-generation-via-reverse-synthesis-and-visual-self-distillation/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="11" font-weight="700" letter-spacing="-0.3">MINE DEFENSE</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><rect x="10" y="40" width="46" height="24"/><rect x="60" y="40" width="46" height="24"/><line x1="56" y1="52" x2="60" y2="52"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">MUT INFO · EMBEDDING VAR</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">MINE: a training-free defense against indirect prompt injection using mutual information and embedding variance.</h3>
+    <p class="kicker">arXiv (via AI News Brief) · 2026-11-26 · <a href="https://www.ai-news-brief.info/mine-a-training-free-defense-against-indirect-prompt-injection-via-mutual-information-and-embedding-variance/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">MINE treats indirect prompt injection as an anomaly-detection problem: adversarial instructions embedded in retrieved documents have measurable mutual-information and embedding-variance signatures the defender can score at inference time, with no retraining of the underlying model.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Indirect prompt injection — an instruction hidden inside a retrieved document that the agent executes — has been the softest spot in retrieval-augmented generation deployments. Prior defenses mostly route through guardrail models fine-tuned to spot adversarial instructions, which carries false-positive costs and a cat-and-mouse dynamic. MINE's approach is different: score the embedding statistics of the retrieved content against a baseline distribution and flag retrievals whose embeddings sit outside the expected distribution. The flagged retrieval gets either a stripped-instruction version or a human-review path.</p>
+
+  <h4>What they report</h4>
+  <p>The paper runs the defense against three injection benchmarks and reports detection rates in the mid-80s percent at single-digit false-positive rates, with no training required. The limitation is the defender needs a baseline embedding distribution, which has to be rebuilt per domain. The bigger implication is the direction: embedding-variance monitoring is cheap enough to run inline on every retrieval, which puts pressure on the "every prompt injection is a social-engineering problem" framing.</p>
+
+  <p class="source-footer"><a href="https://www.ai-news-brief.info/mine-a-training-free-defense-against-indirect-prompt-injection-via-mutual-information-and-embedding-variance/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#115e59"><text x="10" y="30" font-size="11" font-weight="700" letter-spacing="-0.3">GEOCAM · SONAR</text></g>
+    <g stroke="#115e59" stroke-width="0.6" fill="none"><path d="M14 50 Q40 20 68 40 T110 42"/></g>
+    <g fill="#115e59"><circle cx="40" cy="36" r="2"/><circle cx="68" cy="40" r="2"/><circle cx="92" cy="44" r="2"/></g>
+    <g font-family="system-ui,sans-serif" fill="#115e59"><text x="10" y="76" font-size="7" font-weight="700" letter-spacing="1.4">GEOGRAPHIC OVERLAP · SELF-SUP</text></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">GeoCAM learns joint sonar-optical representations through self-supervised geographic overlap.</h3>
+    <p class="kicker">arXiv (via AI News Brief) · 2026-11-26 · <a href="https://www.ai-news-brief.info/geocam-self-supervised-sonar-optical-representation-learning-via-geographic-overlap-supervision/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">GeoCAM trains a joint encoder for sonar and optical imagery using geographic coincidence as the supervision signal: imagery captured at overlapping coordinates pulls together in the embedding space, with no labeled pairs needed. The paper reports gains on downstream underwater classification and segmentation.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Sonar and optical imagery are complementary but hard to co-label. A seafloor region captured on a side-scan sonar pass and a separate photographic pass covers the same physical area but with different sensor physics and alignment. GeoCAM's insight is that the GPS coordinates are the free label: imagery from the same region should sit close in the shared embedding, imagery from distant regions should sit far apart. The model is trained with a geographic-overlap contrastive loss.</p>
+
+  <h4>Downstream numbers</h4>
+  <p>The paper evaluates the learned representation on two downstream tasks: seafloor-feature classification and underwater-object segmentation. Both tasks show gains against a sonar-only baseline and against a sonar-plus-optical baseline trained without the geographic overlap signal. The approach is immediately useful to marine-survey teams already carrying both sensors but struggling to label the fused imagery.</p>
+
+  <p class="source-footer"><a href="https://www.ai-news-brief.info/geocam-self-supervised-sonar-optical-representation-learning-via-geographic-overlap-supervision/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+</div>
+</section>
+
+<footer class="colophon">
+  <div>Apollo AI News · Daily · 2026-11-27 · Generated 2026-11-27 UTC</div>
+  <div><a href="../index.html">← All editions</a></div>
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  const chips = document.querySelectorAll('.filter-chip');
+  const stories = document.querySelectorAll('details.story');
+  const bigPicture = document.querySelector('.big-picture');
+  const rundownCount = document.querySelector('.section-label .count');
+  const status = document.querySelector('.filter-status');
+
+  function recountChips(){
+    const total = stories.length;
+    chips.forEach(c => {
+      const tag = c.dataset.filter;
+      const n = tag === 'all' ? total
+        : [...stories].filter(s => (s.dataset.tags||'').split(/\s+/).includes(tag)).length;
+      const countEl = c.querySelector('.count');
+      if (countEl) countEl.textContent = n;
+      if (tag !== 'all' && n === 0) c.setAttribute('disabled','');
+    });
+  }
+
+  function currentRundownSuffix(){
+    if(!rundownCount) return '';
+    const txt = rundownCount.textContent || '';
+    const m = txt.match(/(stor(?:y|ies)\s.*)$/i);
+    return m ? ' ' + m[1] : ' stories · 2026-11-26 — 2026-11-27';
+  }
+
+  function applyFilter(filter){
+    if(bigPicture) bigPicture.hidden = (filter !== 'all');
+    let visible = 0;
+    let nonHeroVisible = 0;
+    stories.forEach(s => {
+      const tags = (s.dataset.tags||'').split(/\s+/);
+      const match = filter === 'all' || tags.includes(filter);
+      if(match){ s.removeAttribute('hidden'); visible++; if(s.id !== 'hero') nonHeroVisible++; }
+      else { s.setAttribute('hidden',''); }
+    });
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === filter ? 'true' : 'false'));
+    if(rundownCount){
+      rundownCount.textContent = nonHeroVisible + currentRundownSuffix();
+    }
+    if(status){
+      const label = filter === 'all' ? 'All' : (filter.charAt(0).toUpperCase() + filter.slice(1));
+      status.textContent = `Showing ${visible} of ${stories.length} stories — ${label}`;
+    }
+    const hash = filter === 'all' ? '' : '#filter=' + filter;
+    if(location.hash !== hash){
+      history.replaceState(null, '', location.pathname + location.search + hash);
+    }
+  }
+
+  chips.forEach(c => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
+
+  recountChips();
+  const h = location.hash.match(/filter=([a-z]+)/);
+  applyFilter(h ? h[1] : 'all');
+})();
+</script>
+</body>
+</html>
