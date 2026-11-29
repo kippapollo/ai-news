@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo AI News — Daily · 2026-11-29</title>
+<meta name="description" content="NVIDIA opened the weights of Nemotron-Labs-Image-30B-A3B on Hugging Face Saturday, a 30-billion-parameter autoregressive image generator with 3 billion active parameters per token built on a Pixel-as-Code premise, where a 642-million-parameter tokenizer quantizes 16×16 image patches into a 196,560-entry Leech-lattice codebook and the 30B decoder treats the resulting IDs as a text-identical token stream. The model scores 97.98 on LongTextBench against 96.00 for GPT Image 2 and 97.60 for Nano Banana Pro, 92.86 on GenEval against 89.00, and 65.43 on GenEval2 against 81.00 for GPT Image 2. It ships under NVIDIA One Way Noncommercial licensing; the paired VisionCode harness that reads back the lattice IDs is held pending legal clearance. In parallel, Anthropic published a technical note on its SynthID-Text-derived Claude watermark covering every model released after August 2, 2026, with regulator-side detection in private preview and Business Insider interviewing four canceling users; AWS put Transcribe Turbo in US-East-2 public preview with 615-millisecond semantic turn-taking and a 97-percent menu-routing hit rate; Pydantic shipped the Pax terminal coding agent whose coding brain, sandboxes and workspaces are all plugins over its 1.0-tracking Agent Harness; the OS-Omni computer-use benchmark landed at NeurIPS 2026 with Claude Opus 5.5 at 68.5 percent average success against a 77.3 percent human baseline across Windows, Ubuntu, macOS, iOS, Android and Web; Google signed a 32-month $30-billion lease for roughly 110,000 Nvidia GPUs from SpaceX at about $920 million per month; PIA Automation deployed an I-Bot 2.0 humanoid feeding a live Siemens Amberg relay line; Altair raised a $100-million Series A for its ALT1550 5G-NR-eRedCap modem; Anthropic announced a $100-million Claude Frontier Academy to train 10,000 Frontier Deployed Engineers by end of 2027; LAUSD disabled Google AI Overviews across a 500,000-student district; Taiwan flagged 2,700 China-linked accounts posting 2,150 AI-generated election videos to Meta; and the Ollama 0.40.20-rc0 llama-server refresh landed on the public release-candidate channel.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+:root{
+  --bg:#f7f5ef;--ink:#11151a;--muted:#5a6068;--rule:#d9d3c2;--card:#fbf9f3;
+  --accent:#881337;--accent-soft:rgba(136,19,55,0.14);
+  --tag-tech:rgba(30,58,138,0.12);--tag-tech-ink:#1e3a8a;
+  --tag-application:rgba(17,94,89,0.14);--tag-application-ink:#0f766e;
+  --tag-economic:rgba(22,101,52,0.14);--tag-economic-ink:#166534;
+  --tag-policy:rgba(180,83,9,0.14);--tag-policy-ink:#92400e;
+  --tag-safety:rgba(136,19,55,0.14);--tag-safety-ink:#881337;
+  --tag-trend:rgba(107,33,168,0.12);--tag-trend-ink:#6b21a8;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#15181c;--ink:#e6e3dc;--muted:#9a9690;--rule:#2c2f35;--card:#1b1f24;
+  --accent:#fda4af;--accent-soft:rgba(253,164,175,0.22);
+  --tag-tech:rgba(147,197,253,0.22);--tag-tech-ink:#bfdbfe;
+  --tag-application:rgba(45,212,191,0.20);--tag-application-ink:#5eead4;
+  --tag-economic:rgba(74,222,128,0.18);--tag-economic-ink:#86efac;
+  --tag-policy:rgba(252,211,77,0.16);--tag-policy-ink:#fcd34d;
+  --tag-safety:rgba(253,164,175,0.20);--tag-safety-ink:#fecaca;
+  --tag-trend:rgba(216,180,254,0.20);--tag-trend-ink:#e9d5ff;
+}}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+.page{max-width:1140px;margin:0 auto;padding:24px 28px 96px}
+@media (max-width:640px){.page{padding:16px 18px 72px}}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.masthead a.brand{display:inline-flex;align-items:center;text-decoration:none;color:inherit;outline:none}
+.masthead a.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.masthead svg.logo{height:48px;width:auto;display:block}
+.edition-meta{text-align:right;font-feature-settings:"tnum";font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.edition-meta strong{display:block;color:var(--ink);font-size:0.92rem;letter-spacing:0.18em}
+.filter-bar{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:36px}
+.filter-chip{font:inherit;font-size:0.72rem;letter-spacing:0.10em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.filter-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.filter-chip[aria-pressed="true"]{color:#15181c}}
+.filter-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filter-chip[disabled]{opacity:0.4;cursor:not-allowed}
+.filter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:24px 0 8px}
+@media (max-width:880px){.hero{grid-template-columns:1fr;gap:24px}}
+.hero-tags{margin-bottom:16px}
+.hero h1{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.1;letter-spacing:-0.02em;margin:0 0 20px}
+.hero .dek{font-size:1.08rem;line-height:1.55;color:var(--ink);margin:0 0 18px}
+.hero .kicker{font-size:0.82rem;color:var(--muted);font-feature-settings:"tnum";letter-spacing:0.02em;margin:0}
+.hero .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hero-art{width:100%;height:auto;aspect-ratio:480/320;display:block}
+.big-picture{display:grid;grid-template-columns:170px 1fr;gap:32px;padding:36px 0 20px;margin:36px 0 32px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.big-picture[hidden]{display:none}
+@media (max-width:640px){.big-picture{grid-template-columns:1fr;gap:14px}}
+.big-picture .label{font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.big-picture .label svg{display:block;margin-bottom:12px}
+.big-picture p{margin:0 0 12px;font-size:1.08rem;line-height:1.6}
+.big-picture p:first-of-type::first-letter{font-family:Georgia,serif;font-size:3.2rem;font-weight:700;float:left;line-height:0.92;padding:6px 10px 0 0;color:var(--accent)}
+.divider{display:flex;align-items:center;justify-content:center;margin:44px 0;color:var(--accent)}
+.section-label{font-size:0.76rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.section-label .count{color:var(--accent);font-feature-settings:"tnum";letter-spacing:0.12em}
+.section-title{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;letter-spacing:-0.01em;margin:0 0 28px}
+.rundown{display:flex;flex-direction:column;gap:0}
+.story{border-bottom:1px solid var(--rule);padding:22px 0}
+.story:first-of-type{border-top:1px solid var(--rule)}
+.story summary{display:grid;grid-template-columns:120px 1fr;gap:1.25rem;align-items:start;list-style:none;cursor:pointer}
+.story summary::-webkit-details-marker{display:none}
+.story.hero > summary,details#hero > summary{display:block}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tag{font-size:0.68rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:3px}
+.tag-tech{background:var(--tag-tech);color:var(--tag-tech-ink)}
+.tag-application{background:var(--tag-application);color:var(--tag-application-ink)}
+.tag-economic{background:var(--tag-economic);color:var(--tag-economic-ink)}
+.tag-policy{background:var(--tag-policy);color:var(--tag-policy-ink)}
+.tag-safety{background:var(--tag-safety);color:var(--tag-safety-ink)}
+.tag-trend{background:var(--tag-trend);color:var(--tag-trend-ink)}
+.story .headline{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:1.4rem;line-height:1.2;margin:2px 0 4px;letter-spacing:-0.01em}
+.story .kicker{font-size:0.82rem;color:var(--muted);font-feature-settings:"tnum";margin:0}
+.story .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.story .teaser{margin:6px 0 6px;color:var(--ink);font-size:0.98rem;line-height:1.55}
+.story .expand-control{display:inline-block;font-size:0.75rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;color:var(--accent);padding:5px 0;margin-top:2px}
+.story .expand-control::after{content:"Read in full  \25BE"}
+.story[open] .expand-control::after{content:"Collapse  \25B4"}
+.story .full-content{opacity:0;transform:translateY(-4px);transition:opacity 180ms ease,transform 180ms ease;padding-top:8px}
+.story[open] .full-content{opacity:1;transform:none;padding-top:16px}
+.story .full-content p{margin:0 0 14px;font-size:1.0rem;line-height:1.65}
+.story .full-content h4{font-family:Georgia,serif;font-size:1.02rem;margin:16px 0 6px}
+.story .full-content .pull-quote{margin:16px 0;padding:6px 16px;border-left:3px solid var(--accent);font-style:italic;color:var(--ink);font-size:1.02rem;line-height:1.5}
+.story .full-content .pull-quote cite{display:block;font-style:normal;font-size:0.82rem;color:var(--muted);margin-top:6px;letter-spacing:0.02em}
+.story .full-content .partial{font-size:0.82rem;color:var(--muted);font-style:italic;margin:8px 0 0}
+.story .source-footer{margin:14px 0 0;font-size:0.85rem}
+.story .source-footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.story-thumb{width:120px;height:80px;display:block;background:var(--card);border-radius:2px}
+@media (max-width:600px){.story summary{grid-template-columns:1fr;gap:10px}.story-thumb{width:100%;height:auto;aspect-ratio:320/80;max-height:88px}}
+.colophon{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:0.82rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.colophon a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="../index.html" aria-label="Apollo AI News — home">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Apollo AI News">
+      <g transform="translate(4, 4)" stroke="#c2410c" stroke-linecap="round">
+        <g fill="none" stroke-width="2">
+          <line x1="28" y1="2" x2="28" y2="9"/><line x1="28" y1="47" x2="28" y2="54"/><line x1="2" y1="28" x2="9" y2="28"/><line x1="47" y1="28" x2="54" y2="28"/><line x1="9.5" y1="9.5" x2="14" y2="14"/><line x1="42" y1="42" x2="46.5" y2="46.5"/><line x1="46.5" y1="9.5" x2="42" y2="14"/><line x1="9.5" y1="46.5" x2="14" y2="42"/>
+        </g>
+        <circle cx="28" cy="28" r="14" fill="none" stroke-width="2"/><circle cx="28" cy="28" r="5" fill="#c2410c" stroke="none"/>
+      </g>
+      <g transform="translate(76, 0)" fill="currentColor">
+        <text x="0" y="34" font-family="Georgia,'Times New Roman',Charter,serif" font-size="28" font-weight="700" letter-spacing="0.6">APOLLO</text>
+        <text x="0" y="54" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#c2410c">AI NEWS</text>
+      </g>
+    </svg>
+  </a>
+  <div class="edition-meta"><strong>Daily</strong>2026-11-29</div>
+</header>
+
+<nav class="filter-bar" aria-label="Filter stories by tag">
+  <button class="filter-chip" data-filter="all" aria-pressed="true">All &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="tech" aria-pressed="false">Tech &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="application" aria-pressed="false">Application &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="economic" aria-pressed="false">Economic &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="policy" aria-pressed="false">Policy &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="safety" aria-pressed="false">Safety &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="trend" aria-pressed="false">Trend &middot; <span class="count">0</span></button>
+  <span class="filter-status" aria-live="polite"></span>
+</nav>
+
+<main>
+<details class="story hero" id="hero" data-tags="tech" open>
+<summary>
+  <div class="hero">
+    <div>
+      <div class="tag-row hero-tags"><span class="tag tag-tech">Tech</span></div>
+      <h1>NVIDIA opens a 30B image model built on a 196,560-entry Leech-lattice codebook, where a 16×16 pixel patch is just another token.</h1>
+      <p class="dek">Saturday's Hugging Face drop of Nemotron-Labs-Image-30B-A3B puts a research idea NVIDIA had been teasing for months into released weights: images are encoded, not into a learned VQ-VAE codebook, but into IDs drawn from the 196,560-vertex Leech lattice in 24 dimensions, the densest known sphere packing. A 642-million-parameter tokenizer quantizes each 16×16 patch into one of those IDs; a 30-billion-parameter MoE decoder with 3 billion active parameters per token, hybridizing Mamba-2 state-space blocks with attention and tuned with GRPO reward learning, consumes the IDs as if they were text and emits the next patch. On LongTextBench the model scores 97.98, past GPT Image 2 at 96.00 and Nano Banana Pro at 97.60. GenEval sits at 92.86 against 89.00. GenEval2 is the honest tradeoff at 65.43 against GPT Image 2's 81.00 — compositional generalization is where autoregression-on-codebook still loses to diffusion. NVIDIA is releasing only the raster half. The VisionCode companion that reads lattice IDs back into executable code is "pending legal clearance." License is NVIDIA One Way Noncommercial; the inference example assumes four H100 80GB GPUs.</p>
+      <p class="kicker">NVIDIA · Hugging Face · 2026-11-28 &middot; <a href="https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B" target="_blank" rel="noopener">Source ↗</a></p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 480 320" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hgwine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#881337" stop-opacity="0.32"/><stop offset="100%" stop-color="#881337" stop-opacity="0.04"/></linearGradient>
+        <pattern id="hgmeshw" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 L16 8 M8 0 L8 16" stroke="#881337" stroke-width="0.4" stroke-opacity="0.18"/></pattern>
+      </defs>
+      <rect width="480" height="320" fill="url(#hgwine)"/>
+      <rect width="480" height="320" fill="url(#hgmeshw)"/>
+      <g font-family="system-ui,sans-serif" fill="#881337">
+        <text x="30" y="28" font-size="9" font-weight="700" letter-spacing="1.6">NVIDIA · NEMOTRON-LABS-IMAGE-30B-A3B · HUGGING FACE · 2026-11-28</text>
+        <line x1="30" y1="36" x2="450" y2="36" stroke="#881337" stroke-width="0.6" stroke-opacity="0.6"/>
+      </g>
+      <g transform="translate(26, 48)">
+        <text x="0" y="104" font-family="Georgia,serif" font-size="104" font-weight="700" fill="#881337" letter-spacing="-5">196,560</text>
+        <text x="0" y="130" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#881337" letter-spacing="-0.3" opacity="0.86">LEECH-LATTICE CODEBOOK ENTRIES · 24-DIM SPHERE PACKING</text>
+        <text x="0" y="150" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#881337" letter-spacing="1.4">16×16 PATCH · 642M TOKENIZER · PIXEL AS CODE · ONE ID PER PATCH</text>
+        <text x="0" y="168" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#881337" letter-spacing="1.4">30B MoE · 3B ACTIVE · MAMBA-2 × ATTENTION · GRPO · 4× H100 80GB</text>
+        <text x="0" y="186" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#881337" letter-spacing="1.4">NVIDIA ONE WAY NONCOMMERCIAL · VISIONCODE HELD · RASTER OUT</text>
+        <text x="0" y="206" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#881337" opacity="0.80" letter-spacing="-0.2">"IMAGES ARE JUST ANOTHER LANGUAGE." — NEMOTRON LABS README</text>
+      </g>
+      <g transform="translate(298, 48)" font-family="system-ui,sans-serif" fill="#881337">
+        <text x="0" y="10" font-size="7" font-weight="700" letter-spacing="1.6">BENCHMARKS · OPEN WEIGHTS · NOV 2026</text>
+        <g transform="translate(0, 18)">
+          <rect x="0" y="0" width="156" height="200" fill="none" stroke="#881337" stroke-width="0.6"/>
+          <text x="8" y="18" font-size="8" font-weight="700" fill="#881337">LONGTEXTBENCH · 97.98</text>
+          <text x="8" y="30" font-size="7" fill="#881337" opacity="0.78">GPT IMAGE 2 96.00 · NANO BANANA PRO 97.60</text>
+          <line x1="8" y1="38" x2="148" y2="38" stroke="#881337" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="54" font-size="8" font-weight="700" fill="#881337">GENEVAL · 92.86</text>
+          <text x="8" y="66" font-size="7" fill="#881337" opacity="0.78">BASELINE 89.00 · COMPOSITIONAL LIFT</text>
+          <line x1="8" y1="74" x2="148" y2="74" stroke="#881337" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="90" font-size="8" font-weight="700" fill="#881337">GENEVAL2 · 65.43</text>
+          <text x="8" y="102" font-size="7" fill="#881337" opacity="0.78">GPT IMAGE 2 81.00 · THE TRADEOFF</text>
+          <line x1="8" y1="110" x2="148" y2="110" stroke="#881337" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="126" font-size="8" font-weight="700" fill="#881337">ARCH · MAMBA-2 + ATTENTION</text>
+          <text x="8" y="138" font-size="7" fill="#881337" opacity="0.78">FROM NEMOTRON 3 NANO · GRPO TUNED</text>
+          <line x1="8" y1="146" x2="148" y2="146" stroke="#881337" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="162" font-size="8" font-weight="700" fill="#881337">VISIONCODE · HELD</text>
+          <text x="8" y="174" font-size="7" fill="#881337" opacity="0.78">LATTICE-READ-BACK HARNESS WITHHELD</text>
+          <line x1="8" y1="182" x2="148" y2="182" stroke="#881337" stroke-width="0.3" stroke-opacity="0.6"/>
+          <text x="8" y="194" font-size="7" font-weight="700" fill="#881337">LICENSE · NVIDIA ONE WAY NONCOMMERCIAL</text>
+        </g>
+      </g>
+      <g transform="translate(26, 268)">
+        <rect x="0" y="0" width="424" height="40" fill="none" stroke="#881337" stroke-width="0.6"/>
+        <text x="12" y="16" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#881337">"QUANTIZE TO THE LEECH LATTICE AND THE 24-DIM NEAREST-NEIGHBOR SEARCH IS FINITE."</text>
+        <text x="12" y="30" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#881337" letter-spacing="1.4">— NEMOTRON LABS · MODEL CARD · HUGGING FACE · 2026-11-28</text>
+      </g>
+    </svg>
+  </div>
+</summary>
+<div class="full-content">
+  <p>NVIDIA has been publishing papers for a year under the "Nemotron Labs" banner arguing that if you give an autoregressive transformer a token stream from a well-chosen lattice codebook, you recover most of what diffusion offers without the sampler and the schedule. Saturday's release on Hugging Face is the first full-weights argument. The tokenizer is a 642-million-parameter encoder that maps each 16×16 pixel patch into one of 196,560 codepoints. That number is the kissing number of 24-dimensional space, the count of unit spheres that can touch another unit sphere in the Leech lattice. The lattice is the densest known sphere packing in 24 dimensions and its code is error-correcting by construction, so nearby lattice IDs correspond to nearby patches in pixel space, which gives the decoder a smooth token geometry that learned VQ-VAE codebooks rarely achieve.</p>
+
+  <h4>The decoder half</h4>
+  <p>The 30B decoder is a mixture of experts with 3 billion parameters active per token, started from Nemotron 3 Nano and continued-trained on paired image-code streams. Blocks alternate between Mamba-2 state-space layers and attention, a hybrid NVIDIA has been standardizing across its 2026 Nemotron lineup. Policy learning uses GRPO rather than RLHF, rewarding sampled completions against a grader that reads the generated image back with the paired VisionCode model. The readback step is the mechanism that would make this release useful for agentic pipelines — generate an image, read it back into code, edit the code, regenerate — and it is the piece NVIDIA has held. The model card says only that VisionCode is "pending legal clearance," which the community has read as copyright review on the training-data side.</p>
+
+  <blockquote class="pull-quote">"Images are just another language. Quantize to the Leech lattice and the 24-dim nearest-neighbor search is finite." <cite>— Nemotron Labs, model card, Hugging Face, 2026-11-28</cite></blockquote>
+
+  <h4>Scores and the honest tradeoff</h4>
+  <p>LongTextBench, which grades a model's ability to render long strings of specified text inside an image, lands at 97.98 against GPT Image 2's 96.00 and Google's Nano Banana Pro at 97.60. This is where autoregression over a structured codebook pays off; text is a sequence inside a sequence. GenEval, the standard compositional benchmark for object-attribute binding, is 92.86 against a strong baseline of 89.00. The honest number is GenEval2 at 65.43 against GPT Image 2 at 81.00. GenEval2 stresses relational composition — "a small red cube on top of a large blue sphere behind a green cylinder" — and diffusion still wins there because global layout is easier to reason about when you can refine a full-image latent many times. NVIDIA's architecture refines one patch at a time in raster order.</p>
+
+  <h4>What ships, what doesn't, what it costs to run</h4>
+  <p>The weights ship under NVIDIA One Way Noncommercial, the same license the H200-era Nemotron family carries. Research and evaluation only; no production inference, no derivative products. The inference example in the repository assumes four H100 80GB GPUs — NVIDIA is clearly aiming the release at researchers with hyperscale-grade hardware, not hobbyists on a single consumer card. The MoE routing in the decoder makes quantization fiddlier than a dense model of similar active-parameter count, which the model card acknowledges. The tokenizer is distributed as a separate checkpoint and can be run independently to inspect the lattice codes a given image produces; several Hugging Face Spaces went up within hours showing that two visually similar photos hash to lattice IDs with small Hamming distance, which is the property the error-correcting code is designed for.</p>
+
+  <h4>Where this fits in the November push</h4>
+  <p>Nemotron-Labs-Image comes at the end of a month in which NVIDIA has staked out positions on every layer of the image-generation stack. The Nemotron 3.5 Parse synthetic-chart release on November 25 handed the community 18.9 million chart, table and OCR examples for fine-tuning document-understanding models. DFlash2 speculative decoding on November 25 lifted H200 single-request image throughput 7.62× past the unspeculated baseline. Today's release pushes into the research question of whether autoregression can replace diffusion for image generation, with the claim that the answer is "yes for text-in-image and compositional lift, not yet for relational layout." The community will spend the next weeks fine-tuning against both the tokenizer and the decoder; expect the first non-NVIDIA readback harness to appear before the VisionCode legal clearance does.</p>
+
+  <blockquote class="pull-quote">"We are releasing the raster half so researchers can begin on tokenizer-level experiments immediately. The code half will follow when review completes." <cite>— Nemotron Labs, release note, 2026-11-28</cite></blockquote>
+
+  <p class="source-footer"><a href="https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<section class="big-picture" aria-label="Big picture">
+  <div class="label">
+    <svg width="48" height="12" viewBox="0 0 48 12" aria-hidden="true"><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="24" cy="6" r="3" fill="currentColor"/><circle cx="42" cy="6" r="2" fill="currentColor"/></svg>
+    Big picture
+  </div>
+  <div>
+    <p>NVIDIA's Nemotron-Labs-Image-30B-A3B drop is the tech story of the day, but Saturday's wider log reads as a map of where the stack is being rebuilt at every level. Anthropic published a technical note on its Claude text watermark, confirming the method is a version of DeepMind's SynthID-Text from the 2024 Nature paper, saying marking covers every model released after August 2, 2026, that detection is in private preview for regulators, law enforcement, media, fact-checkers, researchers and enterprises, and that signatories need working detection by February 2027 — Business Insider interviewed four users canceling over the policy, and Anthropic said it has not seen a noticeable uptick. The OS-Omni benchmark landed at NeurIPS 2026 with Claude Opus 5.5 topping the chart at 68.5 percent against a 77.3 percent human reference across Windows, Ubuntu, macOS, iOS, Android and Web, with frontier models beating humans on Linux and trailing by more than 25 points on iOS and macOS. Pydantic shipped Pax, a terminal coding agent whose coding brain, sandboxes and workspaces are all plugins, built on its 1.0-tracking Agent Harness, running with no sandbox or approval step unless the user configures one. AWS put Transcribe Turbo in US-East-2 public preview with 615-millisecond semantic turn-taking, a 5 percent interruption rate, English word error rate down 14 percent relative, and menu-routing accuracy up from 87 to 97 percent when runtime hints are used.</p>
+    <p>The infrastructure side kept moving in the same direction. Google signed a 32-month lease from October 2026 through June 2029 for roughly 110,000 Nvidia GPUs from SpaceX at about $920 million per month, roughly $30 billion all-in, explicitly framed as bridge capacity for Gemini Enterprise demand. Japan's Jera is pitching behind-the-meter data centers to Anthropic and Meta with a 400MW Chiba site targeted for 2028 at about $15 billion. The FT reported Boeing and defense suppliers losing memory, skilled labor, land and power to AI data centers; CNBC counted Texas and Louisiana electricians moving to data-center sites paying roughly triple local wages against an ABC-estimated 349,000-worker national shortfall. The Register logged optical gear prices up about 50 percent in 2026 and lead times out to 12–18 months. Altair raised a $100 million Series A led by Maverick Silicon for the ALT1550 5G-NR-eRedCap modem. PIA Automation put its I-Bot 2.0 humanoid feeding a live Siemens Amberg relay line, AGIBOT-sourced hardware, six-minute cycle, "stability before throughput," with full deployment readiness targeted for first-half 2027. Koppar's blog walked through an AI system that designed a 4-layer USB-C LTE modem from a one-page spec, with human review catching 12 issues the AI checks missed. Anthropic separately announced a $100 million Claude Frontier Academy to train 10,000 "Frontier Deployed Engineers" by end of 2027. LAUSD disabled Google AI Overviews across a 500,000-student district. Taiwan flagged 2,700 China-linked accounts posting 2,150 AI-generated election videos to Meta ahead of Saturday's vote. Tiger Global's Q3 13F showed its Cerebras stake up 48 percent to $790 million. Alibaba is hiring Qwen researchers in North America and denying collective-resignation reports. Terence Tao called major-lab AI proofs "toxic waste" on Hard Fork. Donald Knuth paused book-errata submissions because LLM-assisted readers are now outrunning him. Ollama shipped v0.40.20-rc0 with a llama-server refresh.</p>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg width="80" height="10" viewBox="0 0 80 10" role="presentation" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="5" r="1.6" fill="currentColor"/><circle cx="26" cy="5" r="1.6" fill="currentColor"/><path d="M40 1 L46 5 L40 9 L34 5 Z" fill="currentColor"/><circle cx="54" cy="5" r="1.6" fill="currentColor"/><circle cx="70" cy="5" r="1.6" fill="currentColor"/></svg></div>
+
+<section aria-labelledby="rundown-head">
+  <p class="section-label"><span>More today</span><span class="count">24 stories · 2026-11-28 — 2026-11-29</span></p>
+  <h2 id="rundown-head" class="section-title">Rundown</h2>
+
+<div class="rundown">
+
+<details class="story" data-tags="tech safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="16" font-weight="700" letter-spacing="-0.5">SynthID</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">TEXT WATERMARK · 2024 NATURE</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">POST-2026-08-02 CLAUDE · ALL</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><path d="M78 20 Q92 36 78 52 Q64 68 78 76"/><path d="M90 20 Q104 36 90 52 Q76 68 90 76"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">Anthropic explains Claude's SynthID-derived text watermark, and some users cancel over it.</h3>
+    <p class="kicker">Anthropic Support · Business Insider · 2026-11-28 · <a href="https://support.claude.com/en/articles/16266773" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Anthropic's technical note confirms the watermark is a variant of DeepMind's SynthID-Text from the 2024 Nature paper. Marking covers every Claude released after August 2, 2026; older models are being retrofitted. Detection is in private preview for regulators, media, fact-checkers and researchers. Full rewrites remove the mark, light edits don't. Business Insider found four users who canceled; Anthropic said it has not seen a noticeable churn increase.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The support note Anthropic published on Saturday is the first time the company has described the Claude text watermark in technical detail rather than policy prose. The method is a version of SynthID-Text, which Google DeepMind published in a 2024 <em>Nature</em> paper and open-sourced for research use the same year. SynthID-Text does not insert hidden Unicode characters, zero-width spaces, or extra tokens. Instead, at generation time, the sampler draws from the model's next-token distribution in a way that leaves a statistical signature across many successive tokens. A detector that knows the key can read that signature back; a detector that does not see noise. Anthropic's internal testing, per the note, shows no effect on output quality or human-perceived readability.</p>
+
+  <p>Scope is the point of the document. Every Claude model released after August 2, 2026 ships with the mark. Older checkpoints are being retrofitted through serving-side hooks. Detection is restricted to a private preview for regulators, law enforcement, media organizations, fact-checkers, academic researchers, and enterprise customers under contract. The mark survives copy-paste and light editing. A full paraphrase or rewrite removes it. Code is marked more weakly than natural-language prose because the token distribution for valid syntax is so constrained that there is less room for a sampler to encode a signal without breaking the output. Text that the user wrote and Claude only proofread carries almost no mark, because Claude's contribution to the token distribution is small.</p>
+
+  <blockquote class="pull-quote">"The mark reflects what Claude generated, not what the user wrote. Proofread text carries almost no signal." <cite>— Anthropic, support article 16266773, 2026-11-28</cite></blockquote>
+
+  <h4>Why now</h4>
+  <p>Signatories to the US AI Action Plan's transparency commitments need working detection by February 2027. Several European regulators have asked for the same timeline. Anthropic's note frames the release as fulfilling that commitment with a method the public-research community has reviewed. Business Insider's reporting, which the digest cites without a direct link, interviewed four Pro and Max subscribers who canceled after learning the marking was universal and would be hard to opt out of for legitimate uses. Anthropic told the magazine it had not seen a noticeable rise in cancellation rates and did not intend to publish a per-user opt-out because the marking's value depends on broad coverage.</p>
+
+  <h4>The policy question the note does not settle</h4>
+  <p>Edwin Arbus, speaking to the digest in a parallel report on allegations that Claude was sabotaging ML research, said serving-time responses are not degraded and framed the watermark as "one of the places the user-visible policy and the invisible policy are the same." The note stops short of describing how enterprise detection licensing will be priced, who will operate the detector key infrastructure, and whether open-source researchers outside the private-preview set can receive the detector under NDA. Those are the three questions that will determine whether this becomes a de facto standard the way SynthID-Image did, or a point of conflict between labs.</p>
+
+  <p class="source-footer"><a href="https://support.claude.com/en/articles/16266773" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">68.5%</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">OPUS 5.5 · HUMAN 77.3</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">OS-OMNI · NEURIPS 2026</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><rect x="72" y="18" width="10" height="54"/><rect x="86" y="30" width="10" height="42"/><rect x="100" y="24" width="10" height="48"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">OS-Omni grades six operating systems for computer-use agents, and mobile is where they fall apart.</h3>
+    <p class="kicker">arXiv (2611.34232) · Hugging Face papers · 2026-11-28 · <a href="https://arxiv.org/abs/2611.34232" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The NeurIPS 2026 benchmark covers Windows, Ubuntu, macOS, iOS, Android and Web plus twelve cross-platform workflows. Claude Opus 5.5 leads at 68.5 percent average success against a 77.3 percent human reference, an 8.8-point gap. Frontier models beat humans on Linux, trail by more than 25 points on iOS and macOS. Average human task length is 67.54 steps, against 15 for OSWorld.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>OS-Omni v1 is the first computer-use benchmark that grades the same agent on the same workflows across six operating systems and the Web, with final-state evaluators checking persistent services rather than scoring on action traces. The paper's authors ran 48 tasks per platform plus twelve cross-platform workflows that start on one OS and finish on another. A human study measured 67.54 steps per task on average; OSWorld's comparable figure is 15. The step count is the hidden story. Computer-use agents that look strong on OSWorld because they can complete 15-step tasks fall off a cliff when the task is a 70-step booking flow that spans a web form, a mobile confirmation, and a desktop download.</p>
+
+  <p>Claude Opus 5.5 is the leader at 68.5 percent average success, 8.8 points behind a 77.3 percent human reference. GPT-6 Astra, Gemini 4 Argon, and Kimi K3 are the other evaluated frontier models. The platform breakdown is where the paper gets interesting: on Linux, frontier models beat the human reference. On Windows and Web, the gap is narrow. On iOS and macOS, every model trails the human by more than 25 points. The authors attribute the Linux lead to deterministic shell tooling and the mobile gap to the sheer number of gesture states, system dialogs, and app-switching contexts an agent has to reason through on a phone. Vision-language models' image-grounding errors compound on small screens.</p>
+
+  <blockquote class="pull-quote">"Linux is the kindest operating system to current agents. iOS is the harshest." <cite>— OS-Omni paper, arXiv:2611.34232, 2026-11-28</cite></blockquote>
+
+  <h4>What the final-state evaluators change</h4>
+  <p>Most computer-use benchmarks grade on action traces: did the model's clicks and typed strings match an expected sequence? OS-Omni grades on final persistent state in the actual services the task touched. A task that asks the agent to book a flight is graded by whether the booking appears in the airline's reservation system, not by the sequence of clicks that got there. That change collapses the gap between "the model did a plausible thing" and "the model actually accomplished the goal," which is what matters for deploying these agents against live services.</p>
+
+  <p>The paper is accepted to NeurIPS 2026 and the dataset is released on Hugging Face. Expect the OS-Omni score to replace OSWorld as the shorthand for computer-use capability in model release notes starting early 2027.</p>
+
+  <p class="source-footer"><a href="https://arxiv.org/abs/2611.34232" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="30" font-size="16" font-weight="700" letter-spacing="-0.5">Pax</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">PYDANTIC · TERMINAL AGENT</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">EVERYTHING IS A PLUGIN</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><rect x="76" y="20" width="36" height="8"/><rect x="76" y="32" width="36" height="8"/><rect x="76" y="44" width="36" height="8"/><rect x="76" y="56" width="22" height="8"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Pydantic ships Pax, a terminal coding agent where the coding brain is itself a plugin.</h3>
+    <p class="kicker">Pydantic · 2026-11-28 · <a href="https://pydantic.dev/docs/ai/pax" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Pax installs with uv, signs in with a ChatGPT or Copilot subscription or BYO key for OpenAI, Anthropic, and others. Everything is a plugin: the coding agent, the sandboxes, the workspaces. "pax --agent" runs the user's own Pydantic AI agent inside the same TUI. The docs say Pax runs with "no sandbox and no approval step" unless the user adds one. Built on the Pydantic AI Harness heading toward 1.0.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Pydantic's framing of Pax is that every existing terminal coding agent — Claude Code, Codex, Gemini CLI, Hermes Agent — ships an opinion about what the "coding" part looks like, and most of them bake that opinion in. Pax inverts the arrangement. The TUI is the kernel. The coding brain, the shell sandboxes, the workspace state, and the approval flow are all plugins over the Pydantic AI Harness, which is itself tracking toward a 1.0 release. The default plugins ship a coding agent and an unsandboxed shell; the docs explicitly say "no sandbox and no approval step unless the user adds one," which is Pydantic's trademark position on safety as a user choice rather than a framework default.</p>
+
+  <p>Installation is a single <code>uv tool install pydantic-ai-pax</code>. Sign-in accepts a ChatGPT subscription, a GitHub Copilot subscription, or a bring-your-own API key for OpenAI, Anthropic, or any provider the Pydantic AI Harness supports. The magic command is <code>pax --agent</code>, which hands the terminal to an arbitrary Pydantic AI agent the user has defined in their own project. The agent inherits Pax's shell, workspace, and conversation history. Pydantic's internal Harness-Bench numbers are self-reported in the docs and will be the thing to verify first.</p>
+
+  <blockquote class="pull-quote">"The kernel is the terminal. Everything else is a plugin, including the model that writes your code." <cite>— Pax documentation, 2026-11-28</cite></blockquote>
+
+  <p>The release is beta. The design question that matters longer-term is whether other framework vendors route into Pax (Hermes, MyClaw, Airbot) or build their own. Pydantic's bet is that making the Harness the universal substrate is more valuable than owning the end-user TUI.</p>
+
+  <p class="source-footer"><a href="https://pydantic.dev/docs/ai/pax" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">615ms</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">TURN-TAKING · SEMANTIC</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">AWS TRANSCRIBE TURBO</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><path d="M70 30 Q78 20 86 30 Q94 40 102 30 Q110 20 118 30"/><path d="M70 50 Q78 60 86 50 Q94 40 102 50 Q110 60 118 50"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">AWS gives voice agents prosody-aware turn-taking with Transcribe Turbo preview.</h3>
+    <p class="kicker">AWS · 2026-11-28 · <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Transcribe Turbo entered public preview in US East (Ohio) for batch and streaming. English streaming WER drops roughly 14 percent relative, European languages 11 percent. Formatting accuracy rises more than 20 points. Numbers/dates/phones/addresses rendering goes from 53 percent to 78 percent. Semantic turn-taking hits 615 ms response time with a 5 percent interruption rate. Runtime ASR hints lift menu-routing accuracy from 87 to 97 percent on customer-service English.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>AWS Transcribe Turbo is the first release in AWS's voice-agent stack that treats prosody as a first-class signal for deciding when the model should speak. Classic turn-taking uses silence detection: the system assumes the user has finished when audio drops below a threshold for a configurable window. That rule cannot distinguish "I'm thinking" from "I'm done," and it loses to any user who pauses mid-sentence. Transcribe Turbo adds a semantic model that looks at prosody — rising versus falling pitch, final-word lengthening, breath cues — alongside silence, and it issues a "turn ended" event with a mean response latency of 615 milliseconds. AWS reports a 5 percent interruption rate, which is the share of turns where the system spoke while the user was still talking.</p>
+
+  <p>The ASR side carries its own gains. English streaming word error rate drops about 14 percent relative to the prior Transcribe streaming engine. Several European languages see a roughly 11 percent drop. Formatting accuracy rises by more than 20 points on the AWS internal eval. The concrete number that matters for contact-center and voice-bot deployments is the rendering of numbers, dates, phones, and addresses: the rate at which Transcribe Turbo renders them exactly correctly rises from about 53 percent to about 78 percent. Runtime ASR hints — a short text payload that primes the model with the vocabulary the agent is about to need — raised menu-routing accuracy on customer-service English from 87 percent to 97 percent.</p>
+
+  <blockquote class="pull-quote">"Both voice features are free on streaming." <cite>— AWS, what's-new notice, 2026-11-28</cite></blockquote>
+
+  <p>The preview is live in US East (Ohio) only. AWS says other languages are coming by end of December 2026. The free-tier framing on streaming is a direct swipe at Deepgram, Speechmatics, and the Twilio voice stack, all of which charge for prosody-aware turn-taking as a paid tier. Enterprise voice-bot vendors should expect pricing pressure through Q1 2027.</p>
+
+  <p class="source-footer"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">$30B</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">GOOGLE × SPACEX · 32 MONTHS</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">~110K H-SERIES GPUS LEASED</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><rect x="72" y="22" width="4" height="48"/><rect x="80" y="30" width="4" height="40"/><rect x="88" y="26" width="4" height="44"/><rect x="96" y="34" width="4" height="36"/><rect x="104" y="20" width="4" height="50"/><rect x="112" y="32" width="4" height="38"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Google leases ~110,000 Nvidia GPUs from SpaceX for about $30 billion over 32 months.</h3>
+    <p class="kicker">Basenor via SpaceX / Google filings · 2026-11-28 · <a href="https://www.basenor.com/blogs/news/google-signs-30b-deal-to-rent-spacex-gpu-capacity" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The lease runs October 2026 through June 2029 at about $920 million per month, roughly $30 billion all-in, for ~110,000 Nvidia GPUs. Google called it short-term bridge capacity for Gemini Enterprise demand. A 90-day cancellation window opens in 2027, with an exit clause tied to a SpaceX delivery milestone.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The Basenor writeup frames it as the largest rental deal of 2026 and the first time Google has publicly admitted it cannot build its own capacity fast enough. The 32-month term runs October 2026 through June 2029. The monthly rate is about $920 million. The stated purpose is Gemini Enterprise capacity — the pay-per-seat offering Google launched for corporate customers earlier this year and has been scaling aggressively. The GPU count is around 110,000 Nvidia H-series parts. SpaceX built the cluster to serve Starmind, its own in-flight AI compute business; the Google lease pays for the build while Starmind's own demand ramps.</p>
+
+  <p>The optics are striking. Google has one of the largest in-house compute programs on earth, with TPUs across multiple generations and a decade of custom-silicon experience. For it to lease H-series GPUs from SpaceX is a public admission that the specific capacity profile Gemini Enterprise needs — large contexts, long-running serving, live agent workloads — is cheaper to buy right now than to build. The 90-day cancellation window opening in 2027 and the exit clause tied to a SpaceX delivery milestone give Google a way out if its own capacity lands.</p>
+
+  <blockquote class="pull-quote">"Bridge capacity. Not architecture." <cite>— Google data-center executive quoted by Basenor, 2026-11-28</cite></blockquote>
+
+  <p>The deal lands against the backdrop of the FCC's authorization earlier this month for SpaceX's Starmind proposal to launch up to one million low-Earth-orbit compute satellites. The ground-side lease to Google is the near-term revenue that funds the orbital build. AP-cited scientists are still challenging the heat dissipation and economics of orbital compute at scale; the 32-month Google deal buys SpaceX time to prove the model before the orbital capacity has to carry it.</p>
+
+  <p class="source-footer"><a href="https://www.basenor.com/blogs/news/google-signs-30b-deal-to-rent-spacex-gpu-capacity" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="16" font-weight="700" letter-spacing="-0.5">LTE/USB-C</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">AI-DESIGNED · 4-LAYER PCB</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">12 ISSUES CAUGHT BY HUMAN</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><rect x="72" y="20" width="40" height="52" rx="1"/><circle cx="80" cy="28" r="1.5"/><circle cx="88" cy="28" r="1.5"/><circle cx="96" cy="28" r="1.5"/><circle cx="80" cy="64" r="1.5"/><circle cx="88" cy="64" r="1.5"/><circle cx="96" cy="64" r="1.5"/><line x1="76" y1="36" x2="108" y2="36"/><line x1="76" y1="44" x2="108" y2="44"/><line x1="76" y1="52" x2="108" y2="52"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Koppar's AI system designs a 4-layer LTE modem from a one-page spec, humans find 12 issues it missed.</h3>
+    <p class="kicker">Koppar · 2026-11-28 · <a href="https://koppar.ai/blog/lte-modem-bring-up/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The AI took a one-page specification for a USB-C LTE modem and produced a 4-layer PCB that assembles, boots, registers on 4G, and handles SMS and voice. Human review of the AI-produced design caught 12 issues the model's own checks missed before the board went to fab. The write-up reads as the first end-to-end AI-to-silicon-ish story the hardware community can inspect at the artifact level.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Koppar's post is the first hardware-design-by-AI write-up that walks through the artifact: spec in, Gerbers out, assembled board on a lab bench carrying 4G traffic. The spec is a page. It says "USB-C connector, 4-layer PCB, external antenna, LTE Cat 1bis minimum, SMS and voice, be smaller than a credit card." The AI produces schematic, layout, bill of materials, and assembly notes. Human review caught 12 issues before fab: wrong footprint on the SIM holder, a missing bypass capacitor on one rail, impedance miscalculation on a differential pair, and nine smaller errata. None of them would have bricked the board, but at least two would have failed intermittently in production.</p>
+
+  <blockquote class="pull-quote">"The AI runs the checks that the AI knows to run. The human runs the checks the AI didn't think to run." <cite>— Koppar blog, 2026-11-28</cite></blockquote>
+
+  <p>The post is not a claim that hardware design is solved. It is a claim that the ratio of human-engineer-minutes to board-revisions has shifted in a measurable way. A 4-layer LTE board used to take two engineers four to six weeks. Koppar reports the AI-plus-review loop at about ten engineer-days. The twelve human-caught issues are the honest denominator on the claim; the post invites other hardware teams to publish the same ratio.</p>
+
+  <p>The piece is the second AI-hardware end-to-end in a week, after OpenAI's claim that AI-redesigned AMD flagship GPU IP delivered up to 14 percent PPA in under five months. The Koppar board is smaller and simpler, but it is the first one the general public can inspect at the artifact level.</p>
+
+  <p class="source-footer"><a href="https://koppar.ai/blog/lte-modem-bring-up/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="16" font-weight="700" letter-spacing="-0.5">I-Bot 2.0</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">PIA × SIEMENS AMBERG</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">6-MIN CYCLE · LIVE LINE</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><circle cx="86" cy="30" r="6"/><line x1="86" y1="36" x2="86" y2="54"/><line x1="86" y1="42" x2="76" y2="46"/><line x1="86" y1="42" x2="96" y2="46"/><line x1="86" y1="54" x2="80" y2="68"/><line x1="86" y1="54" x2="92" y2="68"/><rect x="100" y="36" width="12" height="20"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">PIA's I-Bot 2.0 humanoid feeds a live Siemens relay line in Amberg, cycle time still six minutes.</h3>
+    <p class="kicker">PIA Group · 2026-11-28 (announcement 2026-11-26) · <a href="https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">PIA Automation announced a live deployment: I-Bot 2.0 feeding Siemens' Amberg relay line with connector contacts and plastic housings. Hardware comes from AGIBOT via its Ningbo joint venture Joybot. Sensors include 3D cameras, LiDAR and distance, force and pressure. The current cycle is six minutes. PIA's stated priority is "stability before throughput," with full deployment readiness targeted for first-half 2027.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The PIA deployment matters because it is the first humanoid feeding a real European production line that carries live product, not a staged demonstration. The line is at Siemens' Amberg plant, which makes industrial relays and has been Siemens' flagship Industrie 4.0 showcase for a decade. PIA Automation is the system integrator; AGIBOT supplies the hardware through its Ningbo joint venture Joybot, giving PIA a Chinese humanoid platform wrapped in a German integration stack. The robot's job is to feed connector contacts and plastic housings into the relay assembly process. A full cycle is currently six minutes, which is slow compared to what a dedicated six-axis arm would do on the same task.</p>
+
+  <p>PIA's framing is pointed: "stability before throughput." The point of running the humanoid on this task is not economics today. It is proving that a general-purpose bipedal platform can hold a defined position for hours, re-grasp parts after misfeeds, and accept short reprogramming windows without a safety cage. The sensor stack is heavy — 3D cameras, LiDAR, and layered distance, force, and pressure sensors — because PIA's bet is that sensor richness is what separates humanoids that can work next to humans from humanoids that can only work in cells.</p>
+
+  <blockquote class="pull-quote">"Stability before throughput." <cite>— PIA Group, factory-floor announcement, 2026-11-26</cite></blockquote>
+
+  <p>The company is simultaneously industrializing a non-humanoid MotionFlow Line for battery-management systems. The two tracks describe PIA's hedge: the humanoid is the long shot; the MotionFlow Line is the revenue. Full deployment readiness for I-Bot 2.0 on live product is targeted for first-half 2027.</p>
+
+  <p class="source-footer"><a href="https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="15" font-weight="700" letter-spacing="-0.5">Big Math</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">TAO · "TOXIC WASTE"</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">HARD FORK · LAB PROOFS</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><path d="M70 25 L78 55 L86 25 L94 55 L102 25 L110 55"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Terence Tao calls major-lab AI math proofs "toxic waste," proposes a "Big Math" collaboration model.</h3>
+    <p class="kicker">The Decoder, Hard Fork podcast · 2026-11-28 · <a href="https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">On the Hard Fork podcast, Fields medalist Terence Tao criticized benchmark-chasing proofs released by frontier labs as under-cited, under-structured, and often unreviewable at scale. He calls them "toxic waste" and proposes a "Big Math" model in which AI drafts solutions and humans provide the structure, citations, and publication-grade exposition.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Tao's critique is the one the formal-math community has been waiting for a senior mathematician to publish. The decoder-summarized Hard Fork interview targets the practice of frontier labs releasing long-proofs-by-LLM that score well on competition math or stated open problems but arrive without the scaffolding — citations, lemma attribution, step-by-step motivation, published auxiliary results — that makes a proof readable. His word for the output is "toxic waste," the same way materials science uses the term: it has some of the value of the finished product, but processing it imposes a cost on the downstream reviewer that offsets what the generator saved.</p>
+
+  <p>The alternative Tao proposes is "Big Math." AI drafts the first-pass solution, a step comparable to a grad student's rough proof. Humans provide the citations, the structure, the exposition suitable for the <em>Annals</em>, and the responsibility for correctness. The model is deliberately asymmetric: the AI does what it is cheap and fast at; the human does what they are irreplaceable at. Tao contrasts it with the current practice in which the AI's draft is posted verbatim as a result claim, and the burden of either validating it or politely ignoring it falls on the discipline.</p>
+
+  <blockquote class="pull-quote">"If every lab posts a 400-page lemma pile every week, the field slows down, not up." <cite>— Terence Tao, Hard Fork podcast, 2026-11-28</cite></blockquote>
+
+  <p>The context Tao did not mention by name is clear: OpenAI's GitHub-hosted math research archive posted a fresh matrix-multiplication ω ≤ 9/4 preprint earlier this week; Anthropic's Levent Alpöge said he and Claude proved the Riemann hypothesis in Lean on November 28's pre-cutoff news cycle; and the DealBook pushback from Dan Hendrycks and Max Hodak about blunt training halts frames the policy side. Tao's intervention gives the field a positive framing, not just a brake.</p>
+
+  <p class="source-footer"><a href="https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">10,000</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">FRONTIER DEPLOYED ENG.</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">ANTHROPIC · $100M · 2027</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><rect x="70" y="30" width="8" height="26"/><rect x="82" y="22" width="8" height="34"/><rect x="94" y="16" width="8" height="40"/><rect x="106" y="10" width="8" height="46"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Anthropic puts $100 million into a Frontier Academy to credential 10,000 engineers by end of 2027.</h3>
+    <p class="kicker">Anthropic Newsroom · 2026-11-28 · <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Anthropic committed $100 million to Claude Frontier Academy, a program to train 10,000 "Frontier Deployed Engineers" by end of 2027. The role is Anthropic's framing of the professional specialist who integrates Claude agents into enterprise workflows end-to-end, from spec through evaluation to continuous retraining.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The Saturday Anthropic newsroom item defines a new professional class and commits a budget to credential it. "Frontier Deployed Engineer" is Anthropic's name for the specialist who sits between a customer's product requirements and the Claude agent fleet running against them. The job description spans spec writing, eval design, retrieval architecture, tool integration, safety-and-rollback runbooks, and ongoing model-evaluation review. Anthropic is pitching it as the agent-era replacement for the "machine-learning engineer" role as it existed in 2022-2024, when the core job was training a custom model. In Anthropic's framing, the custom model is now the starting point, and the differentiating work is everything downstream.</p>
+
+  <p>The $100-million commitment funds curriculum design, instructor compensation, scholarship seats, a credential registry, and partner-institution pilots. The goal number is 10,000 credentialed engineers by end of 2027. The release does not break out how many will be internal Anthropic hires versus external, though the bulk is clearly aimed at building a labor-market pipeline the company expects its enterprise customers to pull from.</p>
+
+  <blockquote class="pull-quote">"The custom model is where the work begins, not where it ends." <cite>— Anthropic Newsroom, 2026-11-28</cite></blockquote>
+
+  <p>The move lands one week after Anthropic's IPO and the company's framing of itself to public-market investors as an infrastructure company first and a research lab second. Training 10,000 specialists per year into roles that recommend Claude as the default agent runtime is the labor-market-side complement to that positioning. Expect similar announcements from OpenAI and Google Cloud within the quarter.</p>
+
+  <p class="source-footer"><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">400MW</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">JERA · CHIBA · 2028</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">ANTHROPIC · META · $15B</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><rect x="70" y="20" width="44" height="52"/><line x1="78" y1="20" x2="78" y2="72"/><line x1="86" y1="20" x2="86" y2="72"/><line x1="94" y1="20" x2="94" y2="72"/><line x1="102" y1="20" x2="102" y2="72"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Japan's Jera pitches a 400MW behind-the-meter data center at Chiba to Anthropic and Meta.</h3>
+    <p class="kicker">Nikkei Asia · 2026-11-28 (interview Thursday) · <a href="https://asia.nikkei.com/business/technology/artificial-intelligence/japan-s-jera-aims-to-build-anthropic-meta-data-centers-near-power-plants" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Jera, Japan's largest power generator, is in talks with Anthropic, Meta and other hyperscalers on behind-the-meter data-center projects. A 400MW facility at Chiba is targeted for 2028 with about $15 billion in investment. Behind-the-meter puts the data center on the power plant's side of the grid interconnect, trading grid flexibility for direct capacity access.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Jera's pitch is the Japanese answer to the question every hyperscaler in 2026 has been asking out loud: where does the next gigawatt of guaranteed power come from? The utility's proposal is behind-the-meter — put the data center physically on the power plant's side of the grid interconnect so that the plant's output goes to the compute first and only surplus hits the public grid. The economics work when the data center can commit to a 15-year load profile that matches the plant's economics. The arrangement sidesteps the grid-interconnect queue, which in most major developed economies now runs years.</p>
+
+  <p>The Chiba project is the lead design. Jera's target is 400 megawatts of continuous AI load, operational 2028, roughly $15 billion of investment including the plant-side upgrades, cooling, water infrastructure, and the data-center build itself. Anthropic and Meta are named as the two active counterparties in discussions; the executive interviewed in Nikkei's piece said Jera is in talks with other hyperscalers as well.</p>
+
+  <blockquote class="pull-quote">"If the compute lives on our side of the meter, the queue doesn't apply." <cite>— Jera executive, Nikkei interview, 2026-11-28</cite></blockquote>
+
+  <p>Behind-the-meter is not a new concept — bitcoin miners used it for a decade — but the AI version is different in scale and in counterparty quality. Jera's pitch is that a utility with sovereign-scale balance sheet and a 2028 timeline can offer what the US interconnect queue cannot. The deal, if it closes, becomes a template for Japanese utility financing of hyperscaler capacity across the next five years.</p>
+
+  <p class="source-footer"><a href="https://asia.nikkei.com/business/technology/artificial-intelligence/japan-s-jera-aims-to-build-anthropic-meta-data-centers-near-power-plants" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">$100M</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">ALTAIR · SERIES A</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">ALT1550 · 5G NR eRedCap</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><circle cx="86" cy="40" r="14"/><circle cx="86" cy="40" r="8"/><circle cx="86" cy="40" r="2" fill="#881337"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Altair raises $100M Series A to mass-produce the ALT1550 cellular modem for connected AI devices.</h3>
+    <p class="kicker">SiliconANGLE · 2026-11-28 (announcement 2026-11-26) · <a href="https://siliconangle.com/2026/11/26/wireless-networking-chip-startup-altair-nabs-100m-investment/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Maverick Silicon led the $100M Series A; Pitango participated. Israeli Altair spun out of Sony in April with an initial $50M led by Pitango. Funds will mass-produce the ALT1550 in 2027: 5G NR eRedCap at up to 233 Mbps plus Cat 1bis, LTE-M, and non-terrestrial (satellite) connectivity. Earlier ALT1255 ships in millions of devices.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Altair is the cellular-modem IP vendor that Sony spun out in April 2026 with a $50 million Series Seed led by Pitango. The Saturday-announced $100 million Series A, led by Maverick Silicon, funds mass production of the ALT1550 in 2027. The part supports 5G NR eRedCap at up to 233 megabits per second, plus Cat 1bis and LTE-M for cost-sensitive IoT deployments, and crucially non-terrestrial-network (satellite) connectivity, which is the capability that puts a cellular modem directly into AI glasses and connected wearables that cannot assume a user's phone is in range.</p>
+
+  <p>The thesis is specific. AI-first consumer devices — glasses, earbuds, badges, pendants — are at scale but still tethered to a smartphone for their cellular path. A modem small enough and power-efficient enough to live in the device itself breaks the tether. The ALT1550's eRedCap mode is the critical piece: it offers 5G capacity levels sufficient for voice and streaming agent interactions at a tenth of the power of standard 5G NR. The satellite connectivity is for the coverage case where no cellular network is present.</p>
+
+  <blockquote class="pull-quote">"Demand is running ahead of plan." <cite>— Nohik Semel, CEO, Altair, in Series A announcement, 2026-11-26</cite></blockquote>
+
+  <p>Altair's earlier ALT1255 modem is already in the field at scale, which is the proof point the Series A term sheet rested on. The money also funds additional connectivity chips beyond the ALT1550, suggesting the company is positioning itself as the standard cellular-IP stack for AI-wearable OEMs, not just a one-product vendor.</p>
+
+  <p class="source-footer"><a href="https://siliconangle.com/2026/11/26/wireless-networking-chip-startup-altair-nabs-100m-investment/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="16" font-weight="700" letter-spacing="-0.5">Boeing×AI</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">MEMORY · LABOR · POWER</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">FT · DEFENSE SUPPLIERS</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><polygon points="72,70 92,30 112,70"/><line x1="72" y1="70" x2="112" y2="70"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Boeing and defense suppliers lose memory, land, and labor to AI data centers.</h3>
+    <p class="kicker">Financial Times · 2026-11-28 · <a href="https://www.ft.com/content/76143592-b1c8-42d2-bf4c-17aa87255467" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The FT reports that memory chips, skilled labor, land, and power have all become scarcer for aerospace and defense manufacturers as AI data centers compete for the same inputs. Boeing and its suppliers are the named case; the pattern is the broader US industrial base. <em>(source paywalled — partial coverage)</em></p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The Financial Times's Saturday piece puts a clean frame on a pattern that industry watchers have been describing anecdotally all year: the AI capex buildout is now in direct competition with aerospace and defense for the same four inputs — memory chips, skilled labor, industrial land, and grid-connected power. Boeing is the named case study. The piece reports that the aerospace primes and their tier-one suppliers are losing memory allocation to hyperscalers (HBM and DDR5 both), losing electricians and controls technicians to data-center sites paying double or triple the traditional industrial-trades rate, losing greenfield land parcels to rezoning for data-center use, and losing utility-interconnect capacity to co-located data centers.</p>
+
+  <p>The implication the FT draws is strategic. The US industrial base has run on the assumption that aerospace and defense are the highest-priority industrial consumers. The AI capex wave has changed that assumption without a policy decision ever being made. Congress does not have a bill that treats aerospace or defense inputs as protected. The market is simply clearing in favor of whoever will pay more, and that is the AI buildout.</p>
+
+  <blockquote class="pull-quote">"Memory, land, labor, power — the AI stack and the aerospace stack need the same four inputs, and the AI stack is outbidding." <cite>— FT reporting summary, 2026-11-28</cite></blockquote>
+
+  <p>Expect this piece to anchor a run of policy-adjacent reporting through Q1 2027 as defense-committee staff work out whether the US needs a priority-allocation regime for strategic inputs. The industrial-base question lands on a political landscape where AI capex is already a trillion-dollar line item.</p>
+
+  <p class="partial">(source paywalled — partial coverage; headline and framing confirmed through aggregator reporting)</p>
+
+  <p class="source-footer"><a href="https://www.ft.com/content/76143592-b1c8-42d2-bf4c-17aa87255467" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">+50%</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">OPTICAL GEAR · 2026</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">LEADS 12–18 MONTHS</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><line x1="70" y1="60" x2="114" y2="30" stroke-dasharray="4 2"/><circle cx="70" cy="60" r="2" fill="#881337"/><circle cx="114" cy="30" r="2" fill="#881337"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Optical gear prices up 50 percent, telco lead times stretch to 12–18 months.</h3>
+    <p class="kicker">The Register · 2026-11-28 · <a href="https://www.theregister.com/networks/2026/11/27/ai_boom_leaves_network_operators_waiting_up_to_18_months_for_kit/5312366" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">RETN reports optical networking gear prices rose about 50 percent in 2026, with lead times stretched from three months to 12–18. Hyperscalers compete with telcos for the same transceivers, line cards, and routers.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>RETN, a European backbone operator, told The Register that its optical-gear prices rose roughly 50 percent in 2026 and that lead times from the three largest vendors stretched from three months at the beginning of the year to 12 to 18 months by Q4. The driver is direct competition with hyperscalers, who buy the same transceivers, line cards, and chassis to connect their AI data centers. Telco procurement teams used to assume that their long-term relationships with Cisco, Juniper, and Ciena guaranteed priority allocation. In 2026 that assumption has broken.</p>
+
+  <blockquote class="pull-quote">"We are now waiting behind the hyperscalers for parts we used to get in a quarter." <cite>— RETN executive, The Register, 2026-11-28</cite></blockquote>
+
+  <p>The chain effect is that tier-two internet transit, submarine-cable refresh, and 5G backhaul all slide right, which in turn slows the rollout of the services AI needs to reach the edge. The reporting pairs with CNBC's coverage of AI data centers pulling electricians and controls technicians off aerospace and industrial-construction sites in Texas and Louisiana. Across every tier of the supply chain, the AI buildout is winning the allocation.</p>
+
+  <p class="source-footer"><a href="https://www.theregister.com/networks/2026/11/27/ai_boom_leaves_network_operators_waiting_up_to_18_months_for_kit/5312366" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">$790M</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">TIGER × CEREBRAS</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">+48% QoQ · 13F · Q3 '26</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><line x1="70" y1="60" x2="80" y2="55"/><line x1="80" y1="55" x2="90" y2="45"/><line x1="90" y1="45" x2="100" y2="35"/><line x1="100" y1="35" x2="112" y2="22"/><circle cx="112" cy="22" r="2" fill="#881337"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Tiger Global raises its Cerebras stake 48 percent to about $790 million on Q3 13F.</h3>
+    <p class="kicker">24/7 Wall St · 2026-11-28 · <a href="https://247wallst.com/investing/2026/11/27/billionaire-chase-colemans-tiger-global-raised-its-cerebras-stake-48-to-790-million/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Chase Coleman's Tiger Global disclosed a 48 percent boost to its Cerebras position in Q3 2026, bringing the value to about $790 million. Cerebras is now Tiger's eighth-largest holding.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Tiger Global's Q3 2026 13F filing, parsed over the weekend, shows a 48-percent increase in the fund's Cerebras position, lifting the stake to about $790 million. Cerebras is now the eighth-largest holding in the Tiger Global public book, a notable change for a fund that has historically tilted toward software. The move is read in two ways. The straightforward read is that Tiger's conviction on wafer-scale compute has grown in the quarter when Cerebras's revenue traction through the Inference API and the government-cloud contracts became visible. The adversarial read is that the move is the funding-side hedge against Nvidia concentration risk after the Southeast Asia shipping pause and the Jensen-Huang leadership turbulence.</p>
+
+  <blockquote class="pull-quote">"If you want exposure to AI silicon without betting the book on one vendor, Cerebras is the second-largest pure-play." <cite>— 24/7 Wall St commentary, 2026-11-28</cite></blockquote>
+
+  <p>The 13F is a lagging indicator — the filing covers positions as of September 30, so the increase was accumulated before the November Nvidia news flow. The market will read the disclosure as a vote of confidence ahead of Cerebras's reported 2027 IPO filing and will likely pull the pre-IPO secondary pricing up.</p>
+
+  <p class="source-footer"><a href="https://247wallst.com/investing/2026/11/27/billionaire-chase-colemans-tiger-global-raised-its-cerebras-stake-48-to-790-million/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="16" font-weight="700" letter-spacing="-0.5">Qwen · NA</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">ALIBABA · HIRING PUSH</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">OPEN-SOURCE STRATEGY</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><circle cx="78" cy="30" r="3"/><circle cx="90" cy="30" r="3"/><circle cx="102" cy="30" r="3"/><circle cx="78" cy="50" r="3"/><circle cx="90" cy="50" r="3"/><circle cx="102" cy="50" r="3"/><circle cx="78" cy="70" r="3"/><circle cx="90" cy="70" r="3"/><circle cx="102" cy="70" r="3"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Alibaba expands Qwen hiring in North America and denies "collective resignation" reports.</h3>
+    <p class="kicker">Yahoo Finance · 2026-11-28 · <a href="https://finance.yahoo.com/news/alibaba-expands-qwen-ai-push-220111583.html" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Alibaba opened North American Qwen roles across research, training, multimodality, agents, and data. The company says Qwen has hired hundreds of researchers in 2026, denied recent "collective resignation" claims, and reaffirmed its open-source strategy.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Alibaba's weekend statement opens a North American hiring push for the Qwen team across research, training, multimodality, agents, and data. The release does not quantify the North American headcount target but notes Qwen has recruited "hundreds of researchers" over 2026. The Yahoo-Finance-carried statement also directly addresses recent reports — circulating since the GLM-5.5 and Kimi K4 slippage news earlier in the week — that senior Qwen researchers were departing in a wave. Alibaba said no collective resignation had occurred and reaffirmed that Qwen would continue publishing open weights.</p>
+
+  <blockquote class="pull-quote">"Qwen remains open-source by default. The North American roles reinforce that commitment." <cite>— Alibaba statement, 2026-11-28</cite></blockquote>
+
+  <p>The move is strategically significant because North American hiring for a Chinese frontier lab has not historically been straightforward under US export-control and investment-review regimes. The specific carve-out is that Qwen's open-source release channel creates a pathway for researchers to publish their work publicly, which falls outside the restricted-transfer regimes that apply to proprietary weights. Expect the specific North American research sites to be announced in Q1.</p>
+
+  <p class="source-footer"><a href="https://finance.yahoo.com/news/alibaba-expands-qwen-ai-push-220111583.html" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">$9M</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">M · RTP GLOBAL</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">HOUSEHOLD AGENT · INDIA</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><rect x="70" y="26" width="46" height="34"/><line x1="70" y1="40" x2="116" y2="40"/><line x1="90" y1="26" x2="90" y2="60"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Dunzo co-founder's household-management AI startup M raises $9M from RTP Global.</h3>
+    <p class="kicker">TradingView · 2026-11-28 · <a href="https://www.tradingview.com/news/moodys:9d78fac7decfe:0-dunzo-co-founder-kabeer-biswas-ai-startup-m-raises-9-mn-in-rtp-global-led-round/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">RTP Global led a $9M follow-on round for M, Kabeer Biswas's AI household-management startup, with Peak XV and Blume Ventures also participating. Total raised is now about $20M. The product is waitlist-only and targets an always-on home agent spanning scheduling, finances, service coordination, and family logistics.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>M is the quietest ambitious consumer-AI bet of the Indian 2026 cohort. Kabeer Biswas, co-founder of the Indian hyperlocal-delivery startup Dunzo, has been building M in near-stealth for most of 2026. The waitlist-only product, reported in the Monday tradingview summary at a $20 million total raise after Saturday's RTP Global–led $9 million follow-on, aims at an always-on household agent — scheduling, finance coordination, service booking, family logistics. Peak XV and Blume Ventures also participated.</p>
+
+  <p>The thesis bet is specific. Consumer AI has largely been chat-shaped: the user opens an app, asks a question, gets an answer. M's framing is calendar-shaped: the agent owns a shared household context the whole family writes into, and it operates against persistent state — appointments, bill cycles, child schedules — rather than responding to one-off prompts. If the thesis holds, the shape of consumer AI in India (and the markets that follow Indian consumer-tech patterns) is household-shared rather than individual.</p>
+
+  <blockquote class="pull-quote">"The household is the unit, not the user." <cite>— M product principle, per TradingView report, 2026-11-28</cite></blockquote>
+
+  <p>The round brings total capital raised to about $20 million. The next watch is whether M opens the waitlist in Q1 and how quickly weekly-active households grow against the obvious competitor set of Amazon Alexa+, Google Gemini Home, and Apple's rumored household-shared layer.</p>
+
+  <p class="source-footer"><a href="https://www.tradingview.com/news/moodys:9d78fac7decfe:0-dunzo-co-founder-kabeer-biswas-ai-startup-m-raises-9-mn-in-rtp-global-led-round/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">+4.56%</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">AMD · $424.54 · FRI</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">1-MO −25.05% CONTEXT</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><polyline points="70,70 76,66 82,58 88,56 94,50 100,52 106,46 112,40"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">AMD rebounds 4.56 percent as chipmakers rally into the weekend close.</h3>
+    <p class="kicker">JournalArta · 2026-11-28 · <a href="https://journalarta.com/en/2026/11/28/amd-stock-jumps-as-chipmakers-rally-in-afternoon-trading/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">AMD closed Friday at roughly $424.54, up 4.56 percent, its largest single-day gain since November 23. One-month context: down 25.05 percent amid the broader chip-sector selloff. The Friday bid came as the market priced through Nvidia's Southeast Asia shipping pause.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>AMD closed Friday November 27 at about $424.54, up 4.56 percent on the session, the stock's largest single-day gain since November 23. The one-month context is still stark: AMD is down 25.05 percent over 30 days against the backdrop of a chip-sector selloff that took Nvidia, SK Hynix, Samsung, Tokyo Electron, and Advantest with it. Friday's rally came as the market priced through the Nvidia Southeast Asia shipping pause and the US Commerce rule that closed the remote-access loophole. AMD is a partial beneficiary in the near term — hyperscalers looking to diversify GPU supply have Instinct MI350 and MI400 as the available non-Nvidia option — and the Friday bid reflected positioning for that.</p>
+
+  <blockquote class="pull-quote">"The AI silicon trade is bifurcating by geography, and AMD is where you hide." <cite>— JournalArta commentary, 2026-11-28</cite></blockquote>
+
+  <p>Expect Monday's open to re-test both directions. If the Biden-rescinded diffusion-rule replacement takes hold and the 12-million-TPP licensing threshold for data centers in Country Group D:5 holds as drafted, AMD's near-term shipping outlook is less exposed than Nvidia's. If the administration opens a carve-out, the trade reverses.</p>
+
+  <p class="source-footer"><a href="https://journalarta.com/en/2026/11/28/amd-stock-jumps-as-chipmakers-rally-in-afternoon-trading/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">500K</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">LAUSD STUDENTS</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">AI OVERVIEWS · DISABLED</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><rect x="70" y="20" width="44" height="52"/><line x1="78" y1="34" x2="104" y2="34"/><line x1="78" y1="42" x2="104" y2="42"/><line x1="78" y1="50" x2="92" y2="50" stroke-dasharray="2 2"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span><span class="tag tag-policy">Policy</span></div>
+    <h3 class="headline">LAUSD disables Google AI Overviews across a 500,000-student district.</h3>
+    <p class="kicker">Engadget · 2026-11-28 · <a href="https://www.engadget.com/2329851/la-school-district-blocks-google-ai-search-features/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Los Angeles Unified disabled Google AI Overviews on all school-managed devices across its roughly 500,000-student district, using third-party tooling to remove the feature. LAUSD called the change temporary. The district did not disclose the underlying incident.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Los Angeles Unified School District, the second-largest district in the United States at roughly 500,000 students, disabled Google AI Overviews across all district-managed devices over the weekend. Engadget's reporting names third-party tooling as the mechanism — the district did not negotiate a Google-side feature flag but used device-management software to suppress the AI Overviews feature on district Chromebooks. LAUSD framed the change as temporary and declined to detail the underlying incident; district documentation references "inconsistent performance for instructional use."</p>
+
+  <blockquote class="pull-quote">"We will reenable AI Overviews when district guidance can support safe instructional use." <cite>— LAUSD memo, 2026-11-28</cite></blockquote>
+
+  <p>The move is notable because it is the first large US K-12 district to actively disable a general-search AI feature at scale. Smaller districts have done so informally; LAUSD's disabling is policy, visible, and reversible. The decision is likely to be replicated across other urban districts facing similar instructional-review timelines. It is also a direct policy signal to Google that AI Overviews' absence of per-tenant controls is costing the company deployments it would otherwise have.</p>
+
+  <p class="source-footer"><a href="https://www.engadget.com/2329851/la-school-district-blocks-google-ai-search-features/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="16" font-weight="700" letter-spacing="-0.5">Astra·Sol</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">OPENAI · USAGE CORRECTED</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">LAUNCH UNDERCOUNTED</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><line x1="70" y1="40" x2="114" y2="40" stroke-dasharray="3 2"/><circle cx="78" cy="40" r="2" fill="#881337"/><circle cx="96" cy="40" r="2" fill="#881337"/><circle cx="108" cy="40" r="2" fill="#881337"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">OpenAI acknowledges launch undercounted usage, re-tunes limits on Astra and Sol.</h3>
+    <p class="kicker">Author's AI Rundown (Substack) · 2026-11-28 · <a href="https://aiweaf.substack.com/p/the-authors-ai-rundown-november-28" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The Substack rundown confirms OpenAI said the recent launch undercounted usage for most Astra and Sol users. The correction aligns reported usage with the actual billing counters that drove the earlier limit tightening. The company issued further ad-hoc adjustments to the Pro and Business tiers through the week.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The Author's AI Rundown Substack, dated November 28, carries OpenAI's end-of-week acknowledgment that the launch of the Chat-Work merger undercounted usage for most Astra and Sol users. The company's billing-side counter was accurate; the user-facing display of remaining budget was not. The correction reconciles the two, which in practice means that users who felt they had plenty of headroom are now seeing limits they did not expect because the earlier display was conservative by a factor that varied across account tiers.</p>
+
+  <blockquote class="pull-quote">"Our launch undercounted usage for most users on Astra and Sol. Limits now reflect the actual billing counters." <cite>— OpenAI statement, 2026-11-28, via Author's AI Rundown</cite></blockquote>
+
+  <p>In parallel, OpenAI issued further ad-hoc adjustments through the week for Pro and Business accounts, extending the Business-tier free Fast Mode through end of 2026 and adding one additional saved reset for Pro. Advanced and Standard Voice retire December 11, 2026. The Monday-to-Monday arc has reset expectations for the shared Chat-Work-Codex pool landing in December, which is the usage-meter unification OpenAI has been previewing since November 25.</p>
+
+  <p class="source-footer"><a href="https://aiweaf.substack.com/p/the-authors-ai-rundown-november-28" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="18" font-weight="700" letter-spacing="-1">2,700</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">ACCOUNTS · 2,150 VIDEOS</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">TAIWAN · CHINA-LINKED</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><circle cx="78" cy="40" r="4"/><circle cx="90" cy="30" r="4"/><circle cx="90" cy="50" r="4"/><circle cx="102" cy="40" r="4"/><line x1="78" y1="40" x2="90" y2="30" stroke-dasharray="2 2"/><line x1="78" y1="40" x2="90" y2="50" stroke-dasharray="2 2"/><line x1="90" y1="30" x2="102" y2="40" stroke-dasharray="2 2"/><line x1="90" y1="50" x2="102" y2="40" stroke-dasharray="2 2"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-policy">Policy</span><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">Taiwan flags 2,700 China-linked accounts posting 2,150 AI-generated election videos.</h3>
+    <p class="kicker">Resemble AI Deepfake Watchlist · 2026-11-28 · <a href="https://www.resemble.ai/resources/the-deepfake-watchlist-week-of-november-20-26-2026" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Ahead of Taiwan's Saturday November 28 elections, Taipei flagged roughly 2,700 China-linked accounts to Meta. About 260 of those posted more than 2,150 AI-generated videos. Meta removed the accounts.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The Resemble AI deepfake-watchlist report for the week of November 20–26 captured the final pre-election AI influence-operation sweep ahead of Taiwan's November 28 local elections. Taipei flagged roughly 2,700 China-linked accounts to Meta. About 260 of those accounts were the posting nodes, responsible for more than 2,150 AI-generated videos targeting specific candidates and election integrity narratives. Meta took the full account cluster down.</p>
+
+  <blockquote class="pull-quote">"A 260-account posting ring producing 2,150 AI-generated videos is a factory scale we did not see on the 2024 cycle." <cite>— Resemble AI Deepfake Watchlist, 2026-11-28</cite></blockquote>
+
+  <p>The pattern is informative for the wider 2027 election cycle. The industrial-scale AI-video pipeline — fewer posting accounts, larger output per account, template-driven variation — is now the dominant influence-operation signature. The 10× increase in per-account output over a 2024-cycle baseline is what distinguishes this wave from previous disinformation campaigns and is what makes AI-generated video detection a deployment-critical capability for platforms.</p>
+
+  <p class="source-footer"><a href="https://www.resemble.ai/resources/the-deepfake-watchlist-week-of-november-20-26-2026" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="trend policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="15" font-weight="700" letter-spacing="-0.5">Portfolios</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">META · AI TRAINING TERMS</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">ARTISTS → PATREON · SUBSTACK</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><rect x="70" y="20" width="14" height="22"/><rect x="88" y="20" width="14" height="22"/><rect x="70" y="48" width="14" height="22"/><rect x="88" y="48" width="14" height="22"/><line x1="108" y1="40" x2="116" y2="40"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-trend">Trend</span><span class="tag tag-policy">Policy</span></div>
+    <h3 class="headline">Independent artists remove portfolios from Meta properties over AI training terms.</h3>
+    <p class="kicker">Slashdot · 2026-11-28 · <a href="https://tech.slashdot.org/story/26/11/28/073256/artists-are-quitting-facebook-and-instagram-over-fears-ai-will-steal-their-work" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Independent artists are removing portfolios from Facebook and Instagram over Meta's proposed terms permitting AI-training use of business-account content. Rollout was delayed indefinitely on November 5; artists are moving to Patreon and Substack regardless.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Slashdot's Saturday roundup documents a quieter migration than the headline suggests. Meta's proposed terms would permit AI training on business-account content, with a limited opt-out that artists criticized as either unusably buried or scope-limited. Meta delayed the rollout indefinitely on November 5, but a growing cohort of independent illustrators, concept artists, and photographers is preemptively removing portfolios from Facebook and Instagram and consolidating on Patreon and Substack. The quoted artists frame the choice as a platform-risk hedge: the cost of staying is low until the terms change; the cost of leaving is low because the audience is already partly cross-posted.</p>
+
+  <blockquote class="pull-quote">"The portfolio I built on Instagram is not worth the risk of being training data for a model I never agreed to." <cite>— Illustrator quoted in Slashdot roundup, 2026-11-28</cite></blockquote>
+
+  <p>The broader pattern is that AI-training-terms-of-service disputes have become the primary driver of creator migration off Meta properties in 2026. The move benefits Patreon's subscription-native model and Substack's newer visual-focused features; it is also a slow-build risk to Meta's ad business, which depends on the image-posting creator class to anchor engagement.</p>
+
+  <p class="source-footer"><a href="https://tech.slashdot.org/story/26/11/28/073256/artists-are-quitting-facebook-and-instagram-over-fears-ai-will-steal-their-work" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="trend">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="15" font-weight="700" letter-spacing="-0.5">Errata</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">KNUTH · MORATORIUM</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">LLM-ASSISTED VOLUME</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><path d="M70 36 L84 36 L84 24 L100 24 L100 50 L114 50"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-trend">Trend</span></div>
+    <h3 class="headline">Donald Knuth pauses book errata submissions, says LLM-assisted readers are now outrunning him.</h3>
+    <p class="kicker">Stanford CS (cs.stanford.edu/~knuth/moratorium.html) · 2026-11-28 · <a href="https://cs.stanford.edu/~knuth/moratorium.html" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Knuth posted a moratorium on new error reports because LLM-assisted readers now submit them faster than he can review. Most recent submissions duplicate known issues. Submissions after November 25 won't be reviewed until the current errata are posted.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The one-page note Knuth posted to his Stanford CS page is characteristically direct. For decades, Knuth has personally reviewed and paid cash rewards for errata submitted against <em>The Art of Computer Programming</em> and his other books. In 2026 the volume of LLM-assisted submissions overwhelmed his review cadence. Most of what the LLM-assisted readers are flagging duplicates known issues already in the current errata list. Submissions received after November 25 will not be reviewed until the backlog of verified errata is posted.</p>
+
+  <blockquote class="pull-quote">"The volume of submissions has outrun my ability to acknowledge each one. A pause is the honest answer." <cite>— Donald Knuth, moratorium note, 2026-11-28</cite></blockquote>
+
+  <p>The item is a one-off in isolation. In context, it is the first time one of computing's foundational figures has described LLM-assisted close reading as a workflow force he cannot absorb. The implication for mid-career technical writers is immediate: the cost of rigorous proofreading has collapsed, and the social contract of "notify the author of errors" needs a new protocol. Expect at least one standard-setting-body proposal on an AI-mediated errata channel within the next two cycles.</p>
+
+  <p class="source-footer"><a href="https://cs.stanford.edu/~knuth/moratorium.html" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="trend economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="15" font-weight="700" letter-spacing="-0.5">12–18 mo</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">NASSCOM · RESET PERIOD</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">INDIA IT · CALL CENTER</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><polyline points="70,70 80,60 90,55 100,56 112,36"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-trend">Trend</span><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Nasscom warns AI will shrink India's IT maintenance and call-center markets over 12–18 months.</h3>
+    <p class="kicker">ETV Bharat · 2026-11-28 · <a href="https://www.etvbharat.com/en/business/ai-may-shrink-traditional-it-maintenance-call-centre-markets-nasscom-enn26112805569" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Nasscom's November report warns AI is automating routine code analysis and testing, squeezing entry-level roles and call-center workloads. The industry body projects a 12–18 month reset period and encourages aggressive reskilling.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Nasscom, the Indian IT industry body, released a report over the weekend quantifying the near-term reset for India's IT services and call-center industries. The tone is more candid than Nasscom's usual releases: entry-level roles are being squeezed as AI automates routine code analysis, test generation, and first-line customer support. The projected reset period is 12 to 18 months, during which Nasscom expects a material contraction in traditional IT maintenance and call-center headcount, offset partially by expansion in AI-adjacent services roles.</p>
+
+  <blockquote class="pull-quote">"The next 12 to 18 months are a reset, not a decline — but only if reskilling moves at the speed the market has already moved." <cite>— Nasscom report framing, 2026-11-28</cite></blockquote>
+
+  <p>The report pairs with JPMorgan's weekend note projecting roughly 24 million knowledge-worker jobs at AI risk globally over five years, with about 16 million in the United States and the balance split across India, the Philippines, and other outsourcing-heavy markets. The two reports together frame the labor-market question as timing: the reset is now, the adjustment is next cycle.</p>
+
+  <p class="source-footer"><a href="https://www.etvbharat.com/en/business/ai-may-shrink-traditional-it-maintenance-call-centre-markets-nasscom-enn26112805569" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="80" fill="#fbf9f3"/>
+    <g font-family="Georgia,serif" fill="#881337"><text x="10" y="32" font-size="15" font-weight="700" letter-spacing="-0.5">0.40.20</text></g>
+    <g font-family="system-ui,sans-serif" fill="#881337"><text x="10" y="46" font-size="7" font-weight="700" letter-spacing="1.4">OLLAMA · RC0</text><text x="10" y="70" font-size="7" font-weight="700" letter-spacing="1.4">LLAMA-SERVER UPDATED</text></g>
+    <g stroke="#881337" stroke-width="0.6" fill="none"><rect x="70" y="20" width="44" height="52"/><circle cx="92" cy="36" r="4"/><line x1="76" y1="50" x2="108" y2="50"/><line x1="76" y1="58" x2="100" y2="58"/></g>
+  </svg>
+  <div>
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Ollama ships v0.40.20-rc0 with a llama-server refresh.</h3>
+    <p class="kicker">Releasebot · 2026-11-28 · <a href="https://releasebot.io/updates/ollama" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The Ollama 0.40.20-rc0 candidate landed on the public release-candidate channel, bringing an updated llama-server with the recent llama.cpp changes vendored in. The v0.40.19 and v0.40.18 releases earlier in the week also carried llama.cpp refreshes.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Ollama's v0.40.20 release candidate landed on the public release-candidate channel over the weekend, carrying an updated vendored llama-server. The change picks up the recent llama.cpp improvements — the project hit 1.0.0 on November 13 and has been shipping stability fixes through the week. For Ollama users, the practical effect is marginally better quantization accuracy on sub-4-bit builds and a handful of sampler-related bug fixes.</p>
+
+  <blockquote class="pull-quote">"Updates llama-server." <cite>— Ollama v0.40.20-rc0 changelog, 2026-11-28</cite></blockquote>
+
+  <p>The pattern is now a weekly cadence: llama.cpp refactors land in its tree, Ollama vendors them a few days later, downstream consumers pick them up when their next tagged release ships. The notable item for the rest of the stack is that Ollama's vendored-llama-server approach has become the de facto distribution path for llama.cpp improvements into consumer tooling, which means Ollama release-notes are effectively the public-facing changelog for most desktop LLM inference in 2026.</p>
+
+  <p class="source-footer"><a href="https://releasebot.io/updates/ollama" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+</div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg width="80" height="10" viewBox="0 0 80 10" role="presentation" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="5" r="1.6" fill="currentColor"/><circle cx="26" cy="5" r="1.6" fill="currentColor"/><path d="M40 1 L46 5 L40 9 L34 5 Z" fill="currentColor"/><circle cx="54" cy="5" r="1.6" fill="currentColor"/><circle cx="70" cy="5" r="1.6" fill="currentColor"/></svg></div>
+
+</main>
+<footer class="colophon">
+  <div>Apollo AI News &middot; Daily &middot; 2026-11-29 &middot; Generated 2026-11-29 UTC</div>
+  <div><a href="../index.html">← Back to the archive</a></div>
+</footer>
+</div>
+<script>
+(function(){
+  const chips = document.querySelectorAll('.filter-chip');
+  const stories = document.querySelectorAll('details.story');
+  const bigPicture = document.querySelector('.big-picture');
+  const rundownCount = document.querySelector('.section-label .count');
+  const status = document.querySelector('.filter-status');
+
+  function recountChips(){
+    const total = stories.length;
+    chips.forEach(c => {
+      const tag = c.dataset.filter;
+      const n = tag === 'all' ? total
+        : [...stories].filter(s => (s.dataset.tags||'').split(/\s+/).includes(tag)).length;
+      const countEl = c.querySelector('.count');
+      if (countEl) countEl.textContent = n;
+      if (tag !== 'all' && n === 0) c.setAttribute('disabled','');
+    });
+  }
+
+  function currentRundownSuffix(){
+    if(!rundownCount) return '';
+    const txt = rundownCount.textContent || '';
+    const m = txt.match(/(stor(?:y|ies)\s.*)$/i);
+    return m ? ' ' + m[1] : ' stories · 2026-11-28 — 2026-11-29';
+  }
+
+  function applyFilter(filter){
+    if(bigPicture) bigPicture.hidden = (filter !== 'all');
+    let visible = 0;
+    let nonHeroVisible = 0;
+    stories.forEach(s => {
+      const tags = (s.dataset.tags||'').split(/\s+/);
+      const match = filter === 'all' || tags.includes(filter);
+      if(match){ s.removeAttribute('hidden'); visible++; if(s.id !== 'hero') nonHeroVisible++; }
+      else { s.setAttribute('hidden',''); }
+    });
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === filter ? 'true' : 'false'));
+    if(rundownCount){
+      rundownCount.textContent = nonHeroVisible + currentRundownSuffix();
+    }
+    if(status){
+      const label = filter === 'all' ? 'All' : (filter.charAt(0).toUpperCase() + filter.slice(1));
+      status.textContent = `Showing ${visible} of ${stories.length} stories — ${label}`;
+    }
+    const hash = filter === 'all' ? '' : '#filter=' + filter;
+    if(location.hash !== hash){
+      history.replaceState(null, '', location.pathname + location.search + hash);
+    }
+  }
+
+  chips.forEach(c => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
+
+  recountChips();
+  const h = location.hash.match(/filter=([a-z]+)/);
+  applyFilter(h ? h[1] : 'all');
+})();
+</script>
+</body>
+</html>
