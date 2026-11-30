@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo AI News — Weekly · 2026-W48</title>
+<meta name="description" content="Anthropic platform lead Katelyn Lesse detailed the Rust rewrite of the Messages API that routes every Claude conversation, with Claude writing most of the implementation and the service shipping at roughly 40 to 50 percent less CPU per request and 10 to 20 percent faster time to first token. The Bank of England named AI financing a systemic risk in its Financial Stability Report, with hyperscaler debt issuance past $305 billion for 2026 and Governor Andrew Bailey saying 'AI does not stop at the borders.' Asian memory and equipment names unwound Monday's Jensen Huang reinstatement rally: Kospi -6.2, Samsung -9.9, SK Hynix -11.1. NVIDIA opened Nemotron-Labs-Image-30B-A3B on a 196,560-entry Leech-lattice codebook. Z.AI shipped GLM-5.4 and told Reuters GLM-5.5 and Moonshot's Kimi K4 slip to 2027 under the November 19 BIS rule. Microsoft attributed ARTEX-framework attacks to Salt Typhoon, Crystal Typhoon, Onyx Sleet and Storm-0940. Google leased about 110,000 Nvidia GPUs from SpaceX for $30 billion over 32 months. Anthropic committed $100 million to a Frontier Academy to credential 10,000 engineers by end of 2027. Scott Aaronson said he is virtually certain frontier labs hold undisclosed cryptography results.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+:root{
+  --bg:#f7f5ef;
+  --ink:#11151a;
+  --muted:#5a6068;
+  --rule:#d9d3c2;
+  --card:#fbf9f3;
+  --accent:#115e59;
+  --accent-soft:rgba(17,94,89,0.09);
+  --tag-tech:rgba(30,58,138,0.12);
+  --tag-tech-ink:#1e3a8a;
+  --tag-application:rgba(17,94,89,0.14);
+  --tag-application-ink:#0f766e;
+  --tag-economic:rgba(22,101,52,0.12);
+  --tag-economic-ink:#166534;
+  --tag-policy:rgba(180,83,9,0.14);
+  --tag-policy-ink:#92400e;
+  --tag-safety:rgba(136,19,55,0.12);
+  --tag-safety-ink:#881337;
+  --tag-trend:rgba(107,33,168,0.12);
+  --tag-trend-ink:#6b21a8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15181c;
+    --ink:#e6e3dc;
+    --muted:#9a9690;
+    --rule:#2c2f35;
+    --card:#1b1f24;
+    --accent:#5eead4;
+    --accent-soft:rgba(94,234,212,0.14);
+    --tag-tech:rgba(147,197,253,0.16);
+    --tag-tech-ink:#bfdbfe;
+    --tag-application:rgba(45,212,191,0.16);
+    --tag-application-ink:#5eead4;
+    --tag-economic:rgba(74,222,128,0.16);
+    --tag-economic-ink:#86efac;
+    --tag-policy:rgba(252,211,77,0.16);
+    --tag-policy-ink:#fcd34d;
+    --tag-safety:rgba(252,165,165,0.16);
+    --tag-safety-ink:#fecaca;
+    --tag-trend:rgba(216,180,254,0.16);
+    --tag-trend-ink:#e9d5ff;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"kern","liga";
+}
+.page{max-width:1140px;margin:0 auto;padding:24px 28px 96px}
+@media (max-width:640px){.page{padding:16px 18px 72px}}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.masthead a.brand{display:inline-flex;align-items:center;text-decoration:none;color:inherit;outline:none}
+.masthead a.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.masthead svg.logo{height:48px;width:auto;display:block}
+.edition-meta{text-align:right;font-feature-settings:"tnum";font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.edition-meta strong{display:block;color:var(--ink);font-size:0.92rem;letter-spacing:0.18em}
+.edition-meta .range{display:block;margin-top:2px;letter-spacing:0.08em;text-transform:none;font-size:0.75rem}
+.filter-bar{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:36px}
+.filter-bar.is-stuck{box-shadow:0 6px 12px -10px rgba(0,0,0,0.18)}
+.filter-chip{font:inherit;font-size:0.72rem;letter-spacing:0.10em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.filter-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.filter-chip[aria-pressed="true"]{color:#15181c}}
+.filter-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filter-chip[disabled]{opacity:0.4;cursor:not-allowed}
+.filter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:24px 0 8px}
+@media (max-width:880px){.hero{grid-template-columns:1fr;gap:24px}}
+.hero-tags{margin-bottom:16px}
+.hero h1{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.06;letter-spacing:-0.018em;margin:0 0 18px}
+.hero .dek{font-size:1.16rem;color:var(--muted);line-height:1.5;margin:0 0 22px}
+.hero .kicker{font-size:0.84rem;color:var(--muted);font-feature-settings:"tnum";letter-spacing:0.04em;margin:0}
+.hero .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hero-art{width:100%;height:auto;display:block;aspect-ratio:480/320}
+.big-picture{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:28px 0;margin:36px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:32px}
+@media (max-width:720px){.big-picture{grid-template-columns:1fr;gap:14px}}
+.big-picture .label{font-size:0.72rem;letter-spacing:0.20em;text-transform:uppercase;color:var(--accent);font-weight:700;writing-mode:vertical-rl;transform:rotate(180deg);align-self:start}
+@media (max-width:720px){.big-picture .label{writing-mode:horizontal-tb;transform:none}}
+.big-picture p{font-size:1.16rem;line-height:1.6;margin:0 0 14px}
+.big-picture p:last-child{margin-bottom:0}
+.big-picture[hidden]{display:none}
+.big-picture p:first-of-type::first-letter{font-family:Georgia,"Times New Roman",Charter,serif;font-size:3.6rem;line-height:0.9;float:left;margin:6px 10px 0 0;color:var(--accent);font-weight:700}
+.themes{margin:24px 0 8px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media (max-width:780px){.themes{grid-template-columns:1fr}}
+.theme{padding:18px 18px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+.theme header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.theme header svg{width:28px;height:28px;flex-shrink:0}
+.theme h3{font-family:Georgia,"Times New Roman",Charter,serif;font-size:1.06rem;margin:0;letter-spacing:-0.005em}
+.theme p{margin:0;font-size:0.96rem;line-height:1.55;color:var(--ink)}
+.ornament{display:flex;justify-content:center;margin:36px 0 28px}
+.ornament svg{width:96px;height:18px}
+.section-head{display:flex;align-items:baseline;gap:18px;margin:0 0 28px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.section-head h2{font-family:Georgia,"Times New Roman",Charter,serif;margin:0;font-size:1.6rem;letter-spacing:-0.01em}
+.section-head .count{font-size:0.74rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);font-feature-settings:"tnum"}
+.cards{display:flex;flex-direction:column;gap:8px}
+.story{background:transparent;border-top:1px solid var(--rule);padding:24px 0}
+.story[open]{background:var(--accent-soft);padding-left:18px;padding-right:18px;border-radius:4px;margin:0 -18px}
+.story summary{list-style:none;cursor:pointer;outline:none;display:grid;grid-template-columns:120px 1fr;gap:1.25rem;align-items:start}
+.story summary::-webkit-details-marker{display:none}
+.story summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.story.hero>summary,details#hero>summary{display:block}
+@media (max-width:600px){.story summary{grid-template-columns:1fr;gap:12px}.story-thumb{aspect-ratio:320/80;width:100%;height:auto}}
+.story-thumb{display:block;width:120px;height:auto}
+.story .body{min-width:0}
+.tag-row{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.tag{font-size:0.66rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:3px}
+.tag-tech{background:var(--tag-tech);color:var(--tag-tech-ink)}
+.tag-application{background:var(--tag-application);color:var(--tag-application-ink)}
+.tag-economic{background:var(--tag-economic);color:var(--tag-economic-ink)}
+.tag-policy{background:var(--tag-policy);color:var(--tag-policy-ink)}
+.tag-safety{background:var(--tag-safety);color:var(--tag-safety-ink)}
+.tag-trend{background:var(--tag-trend);color:var(--tag-trend-ink)}
+.headline{font-family:Georgia,"Times New Roman",Charter,serif;font-size:1.42rem;line-height:1.18;letter-spacing:-0.01em;margin:0 0 6px;font-weight:700}
+.kicker{font-size:0.84rem;color:var(--muted);margin:0 0 8px;font-feature-settings:"tnum"}
+.kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.teaser{margin:0 0 12px;font-size:0.99rem;line-height:1.55}
+.expand-control{display:inline-block;font-size:0;letter-spacing:normal;color:var(--accent);font-weight:700;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.story[open] .expand-control::after{content:" Collapse \25B4";font-size:0.76rem;letter-spacing:0.12em}
+.story:not([open]) .expand-control::after{content:" Read in full \25BE";font-size:0.76rem;letter-spacing:0.12em}
+.full-content{margin-top:16px;padding-top:16px;border-top:1px dashed var(--rule);grid-column:1/-1;animation:fadeIn 220ms ease}
+.full-content p{margin:0 0 14px;line-height:1.65;font-size:1rem}
+.full-content h4{font-family:Georgia,"Times New Roman",Charter,serif;font-size:1.04rem;margin:18px 0 6px;letter-spacing:-0.005em}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.pull-quote{margin:18px 0;padding:6px 0 6px 16px;border-left:3px solid var(--accent);font-style:italic;font-size:1.05rem;line-height:1.5;color:var(--ink)}
+.pull-quote cite{display:block;margin-top:6px;font-style:normal;font-size:0.82rem;color:var(--muted);letter-spacing:0.03em}
+.source-footer{margin-top:18px !important}
+.source-footer a{color:var(--accent);text-decoration:none;font-weight:600;border-bottom:1px solid var(--accent)}
+.colophon{margin-top:64px;padding:24px 0 0;border-top:2px solid var(--accent);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:0.84rem;color:var(--muted)}
+.colophon a{color:var(--accent);text-decoration:none}
+.colophon strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <a class="brand" href="../index.html" aria-label="Apollo AI News — homepage">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Apollo AI News">
+      <g transform="translate(4, 4)" stroke="#c2410c" stroke-linecap="round">
+        <g fill="none" stroke-width="2">
+          <line x1="28" y1="2" x2="28" y2="9"/>
+          <line x1="28" y1="47" x2="28" y2="54"/>
+          <line x1="2" y1="28" x2="9" y2="28"/>
+          <line x1="47" y1="28" x2="54" y2="28"/>
+          <line x1="9.5" y1="9.5" x2="14" y2="14"/>
+          <line x1="42" y1="42" x2="46.5" y2="46.5"/>
+          <line x1="46.5" y1="9.5" x2="42" y2="14"/>
+          <line x1="9.5" y1="46.5" x2="14" y2="42"/>
+        </g>
+        <circle cx="28" cy="28" r="14" fill="none" stroke-width="2"/>
+        <circle cx="28" cy="28" r="5" fill="#c2410c" stroke="none"/>
+      </g>
+      <g transform="translate(76, 0)" fill="currentColor">
+        <text x="0" y="34" font-family="Georgia,'Times New Roman',Charter,serif" font-size="28" font-weight="700" letter-spacing="0.6">APOLLO</text>
+        <text x="0" y="54" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#c2410c">AI NEWS</text>
+      </g>
+    </svg>
+  </a>
+  <div class="edition-meta">
+    <strong>Weekly · 2026-W48</strong>
+    <span class="range">Nov 23 – Nov 29, 2026</span>
+  </div>
+</header>
+
+<nav class="filter-bar" aria-label="Filter stories by tag">
+  <button class="filter-chip" data-filter="all" aria-pressed="true">All · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="tech" aria-pressed="false">Tech · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="application" aria-pressed="false">Application · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="economic" aria-pressed="false">Economic · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="policy" aria-pressed="false">Policy · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="safety" aria-pressed="false">Safety · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="trend" aria-pressed="false">Trend · <span class="count">0</span></button>
+  <div class="filter-status" aria-live="polite" id="filter-status"></div>
+</nav>
+
+<!-- HERO: Anthropic Rust rewrite with Claude writing the code -->
+<details class="story hero" id="hero" data-tags="tech application">
+<summary>
+  <div class="hero">
+    <div>
+      <div class="tag-row hero-tags">
+        <span class="tag tag-tech">Tech</span>
+        <span class="tag tag-application">Application</span>
+      </div>
+      <h1>Anthropic's Messages API now runs on Rust that Claude wrote</h1>
+      <p class="dek">Platform engineering lead Katelyn Lesse detailed the rewrite on the Latent Space podcast: the old Python monolith that carried every Claude conversation replaced by a Rust service that landed 40 to 50 percent lower CPU per request and 10 to 20 percent faster time to first token. The team started with no in-house Rust developers. Claude authored most of the implementation. Humans handled the architecture, migration planning, and shadow-traffic parity verification. By the time the service took production traffic, Anthropic was running its primary customer surface on code that an AI had largely written for a language none of its engineers wrote.</p>
+      <p class="kicker">Latent Space · 2026-11-26 (coverage) · <a href="https://explainx.ai/blog/anthropic-messages-api-rust-rewrite-claude-wrote-code-cpu-40-50-percent-claimed-vs-verified-2026" target="_blank" rel="noopener">Source ↗</a></p>
+      <p style="margin-top:14px"><span class="expand-control"></span></p>
+    </div>
+    <svg class="hero-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="presentation" aria-hidden="true">
+      <defs>
+        <linearGradient id="hgrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#115e59" stop-opacity="0.30"/>
+          <stop offset="1" stop-color="#115e59" stop-opacity="0"/>
+        </linearGradient>
+        <pattern id="grid2" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M24 0 L0 0 0 24" fill="none" stroke="#115e59" stroke-opacity="0.08" stroke-width="0.5"/>
+        </pattern>
+        <radialGradient id="dot-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#115e59" stop-opacity="0.85"/>
+          <stop offset="1" stop-color="#115e59" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width="480" height="320" fill="#f7f5ef"/>
+      <rect x="0" y="0" width="480" height="320" fill="url(#grid2)"/>
+      <rect x="0" y="0" width="480" height="320" fill="url(#hgrad)"/>
+      <g transform="translate(28, 24)">
+        <text x="0" y="0" font-family="system-ui,sans-serif" font-size="9" font-weight="700" letter-spacing="2.4" fill="#115e59">WEEK 48 · NOV 23 – NOV 29 · THE RUST WEEK</text>
+        <line x1="0" y1="8" x2="424" y2="8" stroke="#115e59" stroke-width="1"/>
+      </g>
+
+      <!-- Big −45% glyph -->
+      <g transform="translate(28, 68)">
+        <circle cx="90" cy="92" r="92" fill="url(#dot-glow)" opacity="0.40"/>
+        <text x="90" y="74" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#115e59" letter-spacing="1.4" text-anchor="middle" opacity="0.72">ANTHROPIC MESSAGES API · PYTHON → RUST</text>
+        <text x="90" y="134" font-family="Georgia,serif" font-size="58" font-weight="700" fill="#115e59" text-anchor="middle">−45%</text>
+        <text x="90" y="154" font-family="system-ui,sans-serif" font-size="7" font-weight="700" fill="#115e59" letter-spacing="1.4" text-anchor="middle">CPU PER REQUEST · MIDPOINT OF 40–50</text>
+        <text x="90" y="170" font-family="system-ui,sans-serif" font-size="7" font-weight="600" fill="#115e59" letter-spacing="1.0" text-anchor="middle">TTFT −10 to −20 · EVERY CONVERSATION ROUTES HERE</text>
+      </g>
+
+      <!-- Scorecard right -->
+      <g transform="translate(228, 56)" font-family="system-ui,sans-serif">
+        <text x="0" y="0" font-size="7" font-weight="700" letter-spacing="1.6" fill="#115e59">THE BUILD LEDGER</text>
+      </g>
+      <g transform="translate(228, 72)" font-family="system-ui,sans-serif">
+        <g>
+          <rect x="0" y="0" width="224" height="22" fill="#115e59" fill-opacity="0.14" stroke="#115e59" stroke-width="0.8"/>
+          <text x="8" y="9" font-size="6.5" font-weight="700" letter-spacing="1.2" fill="#115e59">THE OLD STACK</text>
+          <text x="8" y="18" font-size="10" font-weight="700" fill="#115e59">PYTHON MONOLITH · LEGACY API</text>
+        </g>
+        <g transform="translate(0, 26)">
+          <rect x="0" y="0" width="224" height="22" fill="#115e59" fill-opacity="0.14" stroke="#115e59" stroke-width="0.8"/>
+          <text x="8" y="9" font-size="6.5" font-weight="700" letter-spacing="1.2" fill="#115e59">THE NEW STACK</text>
+          <text x="8" y="18" font-size="10" font-weight="700" fill="#115e59">RUST SERVICE · BUILT COMPLETE</text>
+        </g>
+        <g transform="translate(0, 52)">
+          <rect x="0" y="0" width="224" height="22" fill="#115e59" fill-opacity="0.14" stroke="#115e59" stroke-width="0.8"/>
+          <text x="8" y="9" font-size="6.5" font-weight="700" letter-spacing="1.2" fill="#115e59">AUTHORSHIP</text>
+          <text x="8" y="18" font-size="10" font-weight="700" fill="#115e59">CLAUDE WROTE MOST OF THE CODE</text>
+        </g>
+        <g transform="translate(0, 78)">
+          <rect x="0" y="0" width="224" height="22" fill="#115e59" fill-opacity="0.14" stroke="#115e59" stroke-width="0.8"/>
+          <text x="8" y="9" font-size="6.5" font-weight="700" letter-spacing="1.2" fill="#115e59">HUMAN ROLE</text>
+          <text x="8" y="18" font-size="10" font-weight="700" fill="#115e59">ARCHITECTURE, PLAN, PARITY DIFF</text>
+        </g>
+        <g transform="translate(0, 104)">
+          <rect x="0" y="0" width="224" height="22" fill="#115e59" fill-opacity="0.14" stroke="#115e59" stroke-width="0.8"/>
+          <text x="8" y="9" font-size="6.5" font-weight="700" letter-spacing="1.2" fill="#115e59">VERIFICATION</text>
+          <text x="8" y="18" font-size="10" font-weight="700" fill="#115e59">SHADOW TRAFFIC · PARITY REQUIRED</text>
+        </g>
+        <g transform="translate(0, 130)">
+          <rect x="0" y="0" width="224" height="22" fill="#115e59" fill-opacity="0.14" stroke="#115e59" stroke-width="0.8"/>
+          <text x="8" y="9" font-size="6.5" font-weight="700" letter-spacing="1.2" fill="#115e59">DEPLOYMENT</text>
+          <text x="8" y="18" font-size="10" font-weight="700" fill="#115e59">ROUTES EVERY CLAUDE CONVERSATION</text>
+        </g>
+      </g>
+
+      <!-- Base strap -->
+      <g transform="translate(28, 276)" font-family="system-ui,sans-serif" fill="#115e59">
+        <line x1="0" y1="0" x2="424" y2="0" stroke="#115e59" stroke-width="0.6"/>
+        <text x="0" y="16" font-size="8" font-weight="700" letter-spacing="1.4">"THE TEAM STARTED OUT WITH NO RUST DEVELOPERS." — KATELYN LESSE, ANTHROPIC PLATFORM ENGINEERING</text>
+      </g>
+    </svg>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Katelyn Lesse, who runs platform engineering at Anthropic, laid out the project on the Latent Space episode "How Anthropic ships the #1 LLM in the World safely." The Rust rewrite replaced the Python monolith that had been carrying Anthropic's Messages API, the same service path every Claude conversation hits before a response starts streaming. Lesse's numbers: 40 to 50 percent less CPU per request at the API service layer, and 10 to 20 percent faster time to first token. The team's starting composition was unusual for a project of that scope. None of the engineers were Rust developers when they began. Claude wrote most of the implementation itself. Humans owned the architecture, the migration plan, and the verification pass that proved the new service matched the old one request for request.</p>
+
+  <p>Lesse framed the authorship choice in an InfoQ interview a few days after the podcast: the API was still "essentially a set of distributed system architecture," so it was work the model could do under supervision. The team did not write a greenfield system from behind a feature flag. They built the service complete, ran it in shadow against production traffic to confirm response parity, and only then routed real requests through it. The verification work is what the engineers kept in their lane. Everything downstream of an approved architecture, Claude generated.</p>
+
+  <blockquote class="pull-quote">"After all, it is essentially still a set of distributed system architecture."<cite>— Katelyn Lesse, Anthropic platform engineering, on letting Claude write the Rust implementation</cite></blockquote>
+
+  <h4>What the numbers mean</h4>
+  <p>CPU per request is the metric that governs how many conversations a given fleet of machines can serve. A 40 to 50 percent reduction on the API service layer does not translate one-to-one to total inference cost because the model GPUs still dominate the bill, but it cuts the scaling tax on the control-plane work that routes, authenticates, logs and streams every conversation. TTFT down 10 to 20 percent is the latency a user feels as soon as they hit send. For a product used at Anthropic's scale, the before-and-after numbers show up on both the capacity-planning chart and the UX side. Explainx.ai, which published the coverage, noted that an Anthropic research post dated November 25 reportedly tightened the CPU figure further toward 70 percent per request; the podcast remains the primary source for the 40 to 50 percent range Lesse named on air.</p>
+
+  <h4>Why this is the week's lead</h4>
+  <p>Anthropic shipping the Messages API that routes every one of its conversations with code Claude largely wrote is the clearest production-scale instance of a frontier model building the infrastructure of the lab that trains it. The team hired engineers with Rust experience afterward; they did not need those engineers to do the rewrite. The pattern will show up elsewhere. OpenAI's Performance Factory essay last week described Codex agents running as always-on performance engineers inside its own network. XPENG is routing an in-house humanoid's firmware work through Physical AI 3.0. The IPO prospectus Anthropic filed two weeks ago cited "about 75 percent of our total computing resources" dedicated to research and development; the Rust rewrite shows what some of that budget buys back in operating leverage. Every Claude conversation now runs through a service the model's own output largely built.</p>
+
+  <p class="source-footer"><a href="https://explainx.ai/blog/anthropic-messages-api-rust-rewrite-claude-wrote-code-cpu-40-50-percent-claimed-vs-verified-2026" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<section class="big-picture" aria-labelledby="bp-title">
+  <div class="label" id="bp-title">The Week in AI</div>
+  <div>
+    <p>Anthropic shipped its Messages API on Rust that Claude mostly wrote, Katelyn Lesse told the Latent Space podcast, with CPU per request down 40 to 50 percent and time to first token down 10 to 20 percent. The Bank of England's Financial Stability Report named AI financing a systemic risk with hyperscaler debt issuance past $305 billion for 2026 and Governor Andrew Bailey saying "AI does not stop at the borders." Asian memory and equipment names gave back the Monday reinstatement rally that had pushed Nvidia to a 31.5 percent single-day gain, with Kospi closing 6.2 percent down, Samsung 9.9 and SK Hynix 11.1. Gartner put global AI-related investment at $2.7 trillion for 2026 and $3.6 trillion for 2027.</p>
+    <p>Models kept moving. NVIDIA opened Nemotron-Labs-Image-30B-A3B on Hugging Face, a 30-billion-parameter autoregressive image generator whose patch tokenizer quantizes 16-by-16 pixel blocks against a 196,560-entry Leech-lattice codebook. Z.AI shipped GLM-5.4 at 750 billion parameters and told Reuters its three-trillion-parameter GLM-5.5 and Moonshot's Kimi K4 slip to 2027 under the November 19 BIS rule that moved Indonesia, Malaysia, Singapore, Thailand and Brazil inside the export-control perimeter. Ant Group's Ling-3.2-flash reached 560 billion parameters with 25 billion active, native multimodal, and a reported 61 percent office-task completion. Anthropic confirmed Claude's text watermark as a SynthID-Text variant covering every model released after August 2, 2026, with Business Insider identifying four canceling users.</p>
+    <p>Money moved across the physical layer. Google signed a 32-month $30 billion lease for roughly 110,000 Nvidia GPUs from SpaceX at about $920 million a month, framed as bridge capacity for Gemini Enterprise. Anthropic committed $100 million to a Frontier Academy to credential 10,000 engineers by end of 2027. Jera pitched Anthropic and Meta on a 400-megawatt behind-the-meter data center at Chiba for 2028. Tiger Global's Q3 13F showed its Cerebras stake up 48 percent to $790 million. Canada added C$700 million to its AI Compute Access Fund with 80-percent cost reimbursement for sovereign-cloud users. The FCC authorized SpaceX's Starmind constellation for up to one million orbital compute satellites, over heat-dissipation and economic objections from scientists in AP's coverage.</p>
+    <p>Security and governance tracked together. Microsoft's ARTEX report tied the open-source multi-agent penetration framework to Salt Typhoon, Crystal Typhoon, Onyx Sleet and Storm-0940 campaigns, with 151,000 failed logins peaking at 2,900 per minute. 1Password confirmed an attacker used an employee's GitHub account to push malicious code to its backend, exfiltrating user names and emails without reaching vaults. Amazon detected an open-source autonomous agent exploiting a zero-day with limited human involvement. Scott Aaronson wrote on Shtetl-Optimized that he is virtually certain frontier labs hold undisclosed cryptography results. Kathy Hochul signed a five-year ban on AI-chatbot toys in New York. Terence Tao called major-lab AI math proofs "toxic waste" and proposed a Big Math collaboration model. Neuralink won FDA clearance for the LINK Pivotal Study in people with ALS. Tencent's AI for Life Sciences lab led its first Nature-first-institution paper on ORIDTP de novo dual-target peptide design, with 21-day efficacy data for a GLP-1 and glucagon dual agonist in diet-induced obese mice.</p>
+  </div>
+</section>
+
+<section class="themes" aria-labelledby="themes-title">
+  <h2 id="themes-title" style="grid-column:1/-1;font-family:Georgia,serif;font-size:1.4rem;letter-spacing:-0.01em;margin:0 0 4px">Themes This Week</h2>
+
+  <article class="theme">
+    <header>
+      <svg viewBox="0 0 28 28" role="presentation" aria-hidden="true">
+        <g fill="none" stroke="#115e59" stroke-width="1.6">
+          <rect x="4" y="6" width="20" height="16" rx="1"/>
+          <path d="M8 10 L 11 10 M13 10 L 20 10"/>
+          <path d="M8 14 L 14 14 M16 14 L 20 14"/>
+          <path d="M8 18 L 12 18 M14 18 L 20 18"/>
+        </g>
+        <circle cx="4" cy="6" r="1.4" fill="#115e59"/>
+      </svg>
+      <h3>AI labs ship production systems their models wrote</h3>
+    </header>
+    <p>Anthropic's Rust rewrite of the Messages API that routes every Claude conversation ran on code Claude mostly wrote, delivered 40 to 50 percent lower CPU per request, and started on a team with no Rust developers. The pattern builds on OpenAI's prior-week Performance Factory essay on always-on Codex agents inside its network. XPENG's Turing Physical AI 3.0 announcement framed in-house humanoid firmware along the same self-build axis. Pydantic shipped Pax as a terminal coding agent whose coding brain is a plugin. When a lab lets its model write the control plane its model runs through, operating leverage compounds against a line item the cloud bill otherwise owns.</p>
+  </article>
+
+  <article class="theme">
+    <header>
+      <svg viewBox="0 0 28 28" role="presentation" aria-hidden="true">
+        <g fill="none" stroke="#115e59" stroke-width="1.6">
+          <path d="M4 22 L 10 22 L 10 10 L 14 10 L 14 22 L 20 22 L 20 14 L 24 14"/>
+          <circle cx="10" cy="10" r="1.6" fill="#115e59"/>
+          <circle cx="14" cy="22" r="1.6" fill="#115e59"/>
+          <circle cx="20" cy="14" r="1.6" fill="#115e59"/>
+        </g>
+      </svg>
+      <h3>Regulators attach a financial-stability label to AI</h3>
+    </header>
+    <p>The Bank of England's Financial Stability Report named AI financing a systemic risk in writing, with hyperscaler 2026 debt issuance past $305 billion and Governor Andrew Bailey asking for cross-border collaboration on frontier-model testing. Moody's shifted Nvidia's outlook from positive to stable; S&amp;P raised credit-quality concerns over Jensen Huang's brief forced departure and reinstatement. Canada added C$700 million to its sovereign AI Compute Access Fund. The November 19 BIS rule rolled four Southeast Asian markets inside the export-control perimeter and lenders paused billions in China AI financing. The Asian unwind on Wednesday, with Samsung down 9.9 percent and SK Hynix 11.1, showed how fast rated credit and public equities now react to this news cycle.</p>
+  </article>
+
+  <article class="theme">
+    <header>
+      <svg viewBox="0 0 28 28" role="presentation" aria-hidden="true">
+        <g fill="none" stroke="#115e59" stroke-width="1.6">
+          <path d="M14 3 L 24 8 L 24 17 C 24 21 20 24 14 25 C 8 24 4 21 4 17 L 4 8 Z"/>
+          <path d="M10 15 L 13 18 L 19 11"/>
+        </g>
+      </svg>
+      <h3>Agent-driven attacks move from novelty to attribution</h3>
+    </header>
+    <p>Microsoft's ARTEX report named Salt Typhoon, Crystal Typhoon, Onyx Sleet and Storm-0940 as state-backed users of the open-source multi-agent penetration framework, logging 151,000 failed logins peaking at 2,900 per minute. 1Password confirmed an attacker used an employee's GitHub account to push malicious code to its backend. Amazon detected an open-source autonomous agent exploiting a zero-day with limited human involvement, the second such disclosure inside three days. Switzerland's federal cybersecurity office logged five AI-agent cyberattacks on businesses and critical infrastructure. The frame has shifted from "would an agent ever attempt this" to "which actor is running which framework on which target."</p>
+  </article>
+
+  <article class="theme">
+    <header>
+      <svg viewBox="0 0 28 28" role="presentation" aria-hidden="true">
+        <g fill="none" stroke="#115e59" stroke-width="1.6">
+          <circle cx="14" cy="14" r="10"/>
+          <path d="M4 14 L 24 14"/>
+          <path d="M14 4 C 18 9 18 19 14 24"/>
+          <path d="M14 4 C 10 9 10 19 14 24"/>
+        </g>
+      </svg>
+      <h3>Mathematicians and cryptographers argue about what AI already knows</h3>
+    </header>
+    <p>Terence Tao called major-lab AI math proofs "toxic waste" on Hard Fork and proposed a Big Math collaboration model with human-readable intermediaries. Scott Aaronson wrote on Shtetl-Optimized that he is virtually certain frontier AI labs hold undisclosed cryptography results, pushing back on specific RSA-factoring rumors. Merlin-Bench introduced a Lean-style verifiable-proofs benchmark for AI agents; Floodgates's looped-transformer multi-token-prediction preprint reported up to 7.5× speedup; NTU's RLVB method lifted agent task-success 17.1 percent by aligning actions with stated beliefs. Donald Knuth paused book-errata submissions because LLM-assisted readers are outrunning him. The research edge is now negotiating with the field about what gets published and how.</p>
+  </article>
+</section>
+
+<div class="ornament" aria-hidden="true">
+  <svg viewBox="0 0 96 18">
+    <circle cx="18" cy="9" r="2" fill="#115e59"/>
+    <circle cx="36" cy="9" r="2" fill="#115e59"/>
+    <path d="M48 3 L 52 9 L 48 15 L 44 9 Z" fill="#115e59"/>
+    <circle cx="60" cy="9" r="2" fill="#115e59"/>
+    <circle cx="78" cy="9" r="2" fill="#115e59"/>
+  </svg>
+</div>
+
+<div class="section-head">
+  <h2>The Week's Stories</h2>
+  <span class="count"><span id="rundown-count">15</span> stories · Nov 23 – Nov 29</span>
+</div>
+
+<div class="cards" id="cards">
+
+<!-- STORY 2: Bank of England systemic risk -->
+<details class="story" data-tags="economic policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <path d="M12 64 L 24 56 L 36 60 L 48 44 L 60 48 L 72 32 L 84 36 L 96 22 L 108 28"/>
+      <path d="M12 68 L 108 68"/>
+    </g>
+    <text x="60" y="18" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#115e59" text-anchor="middle">$305B</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5.5" font-weight="700" letter-spacing="1.2" fill="#115e59" text-anchor="middle">BOE FSR · 2026 DEBT</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-economic">Economic</span>
+      <span class="tag tag-policy">Policy</span>
+    </div>
+    <h3 class="headline">Bank of England names AI financing a systemic risk, puts hyperscaler debt past $305 billion for 2026</h3>
+    <p class="kicker">Bank of England · Financial Stability Report · 2026-11-26 · <a href="https://fintech.global/2026/11/27/bank-of-england-flags-opaque-ai-financing-as-systemic-threat/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The Bank's half-yearly Financial Stability Report put AI-financing complexity on the systemic-risk register and flagged hyperscaler debt issuance past $305 billion for 2026, more than most governments raise in a year. Deputy Governor Katharine Braddick called it "a very live part of our supervision." Governor Andrew Bailey said "AI does not stop at the borders."</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The Bank of England published its November 2026 Financial Stability Report on Thursday and used it to put AI financing on the formal systemic-risk register for the first time. The report flagged complex, circular and opaque debt arrangements funding AI compute and data-center build-out, hyperscaler 2026 bond and loan issuance running past $305 billion, and equity valuations that remain stretched even after the mid-month pullback. Those valuations still depend, in the Bank's language, on AI firms meeting the profit expectations currently priced in. Cyber risk and the longer-term quantum threat to deployed encryption rounded out the AI-adjacent concerns the FSR named as supervisory priorities.</p>
+
+  <p>Deputy Governor Katharine Braddick spoke on the record. She told the briefing AI-exposed credit is "a very live part of our supervision," framing it not as a monitored line item but as an active area of Bank action. Governor Andrew Bailey went further on the cross-border point. "AI does not stop at the borders, and so we need to tackle these questions together," he said, and named China directly as a jurisdiction the UK needs to collaborate with on frontier-model testing. The FSR identified an orderly transition to quantum-resistant cryptography as the Bank's immediate financial-stability priority on the crypto-infrastructure side.</p>
+
+  <blockquote class="pull-quote">"AI does not stop at the borders, and so we need to tackle these questions together."<cite>— Andrew Bailey, Governor of the Bank of England</cite></blockquote>
+
+  <h4>Where this sits in the cycle</h4>
+  <p>The FSR landed the same week Asian memory and equipment names gave back Nvidia's 31.5 percent Monday pop, with Samsung off 9.9 percent and SK Hynix off 11.1 Wednesday. Moody's shifted Nvidia's own credit outlook from positive to stable and S&amp;P raised concerns tied to Jensen Huang's forced departure and reinstatement. The November 19 BIS rule that pulled Indonesia, Malaysia, Singapore, Thailand and Brazil inside the chip-export perimeter sent lenders to pause billions in China AI financing. The $305 billion figure is the Bank's own estimate of what hyperscalers will raise in debt this year alone, exceeding, as the FSR notes, most governments the UK included. The Financial Stability Report institutionalizes the AI-credit question in a way the ratings agencies' incremental moves do not.</p>
+
+  <p class="source-footer"><a href="https://fintech.global/2026/11/27/bank-of-england-flags-opaque-ai-financing-as-systemic-threat/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 3: Asian markets unwind Huang rally -->
+<details class="story" data-tags="economic trend">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <path d="M8 22 L 28 48 L 48 36 L 68 58 L 88 42 L 108 60"/>
+      <path d="M8 70 L 108 70"/>
+    </g>
+    <text x="60" y="16" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#115e59" text-anchor="middle">−6.2%</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5.5" font-weight="700" letter-spacing="1.2" fill="#115e59" text-anchor="middle">KOSPI · WED NOV 25</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-economic">Economic</span>
+      <span class="tag tag-trend">Trend</span>
+    </div>
+    <h3 class="headline">Asia gives back the Huang-return rally in a single session</h3>
+    <p class="kicker">Al Jazeera · 2026-11-25 · <a href="https://www.aljazeera.com/news/2026/11/25/asias-stock-markets-dive-as-doubts-to-swirl-over-ai-boom" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Kospi closed down 6.2 percent, Taiex 4.8 after an 8 percent intraday low, Nikkei 2.8, Hang Seng 1.1. Samsung fell 9.9 percent, SK Hynix 11.1, Tokyo Electron 12.5, Advantest 12.9, Hon Hai 8.8, TSMC 3.6. Nvidia's Monday reinstatement rally of 31.5 percent, which Al Jazeera called the largest single-day gain in US stock-market history, gave way inside two trading days.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Asian memory and equipment names unwound the Monday Nvidia rally on Wednesday November 25. Kospi closed 6.2 percent lower, Taiex 4.8 after an 8-percent intraday print, Nikkei 2.8 and Hang Seng 1.1. The memory trade took the heaviest hit: Samsung off 9.9 percent, SK Hynix 11.1. The equipment names followed: Tokyo Electron down 12.5, Advantest 12.9. Hon Hai lost 8.8 percent, TSMC 3.6. The two-day move came straight off Nvidia's reinstatement pop on Monday, when the stock closed up 31.5 percent after Jensen Huang was returned to the CEO role following a Trump administration intervention. Al Jazeera called the Nvidia print the largest single-day gain in US stock-market history. Wall Street on Tuesday had already given back some of it, with the S&amp;P 500 off 0.5 percent and the Nasdaq 1.5.</p>
+
+  <p>Gartner put global AI-related investment at $2.7 trillion for 2026 and $3.6 trillion for 2027, numbers Al Jazeera folded into the end-of-article framing of whether the trade is "investment in a future gold mine or a massive stock market bubble." The November 19 BIS rule setting a 750-H100-equivalent licensing threshold on Southeast Asian data centers remained the macro catalyst analysts named for the memory and equipment sell-off: Z.AI and Moonshot pushed their next frontier models to 2027 inside the same window, and lenders paused about $500 million in loans to Singapore-based Aolani, ByteDance's intended tenant.</p>
+
+  <blockquote class="pull-quote">"Investment in a future gold mine or a massive stock market bubble."<cite>— Al Jazeera's framing of the two-day swing</cite></blockquote>
+
+  <p>Nvidia itself finished Friday up 4.56 percent at $424.54 as US chip names rallied into the weekend, with AMD leading the bounce. Tiger Global's Q3 13F disclosed on Friday showed Chase Coleman's fund raised its Cerebras stake 48 percent to about $790 million, a positioning move at odds with the Asian-session unwind. Moody's shifted Nvidia's outlook from positive to stable and S&amp;P raised concerns tied to the Huang departure-and-return.</p>
+
+  <p class="source-footer"><a href="https://www.aljazeera.com/news/2026/11/25/asias-stock-markets-dive-as-doubts-to-swirl-over-ai-boom" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 4: NVIDIA Nemotron-Labs-Image-30B Leech lattice -->
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.0">
+      <circle cx="30" cy="40" r="2"/>
+      <circle cx="42" cy="28" r="2"/>
+      <circle cx="54" cy="40" r="2"/>
+      <circle cx="42" cy="52" r="2"/>
+      <circle cx="66" cy="28" r="2"/>
+      <circle cx="78" cy="40" r="2"/>
+      <circle cx="66" cy="52" r="2"/>
+      <circle cx="90" cy="28" r="2"/>
+      <circle cx="90" cy="52" r="2"/>
+      <path d="M30 40 L 42 28 L 54 40 L 42 52 Z"/>
+      <path d="M54 40 L 66 28 L 78 40 L 66 52 Z"/>
+      <path d="M78 40 L 90 28 M78 40 L 90 52"/>
+    </g>
+    <text x="60" y="12" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#115e59" text-anchor="middle">Λ₂₄</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5" font-weight="700" letter-spacing="1" fill="#115e59" text-anchor="middle">196,560 KISSING POINTS</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-tech">Tech</span>
+    </div>
+    <h3 class="headline">NVIDIA quantizes image patches to the Leech lattice and ships a 30B open model</h3>
+    <p class="kicker">NVIDIA · Hugging Face · 2026-11-28 · <a href="https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Nemotron-Labs-Image-30B-A3B is a 30-billion-parameter autoregressive image generator with 3 billion active parameters per token. A 642-million-parameter tokenizer quantizes 16-by-16 image patches against the 196,560-point Leech lattice. The MoE decoder hybridizes Mamba-2 state-space blocks with attention and reads lattice IDs as a text-identical token stream. LongTextBench 97.98, GenEval 92.86.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>NVIDIA opened Nemotron-Labs-Image-30B-A3B on Hugging Face Saturday under the NVIDIA One Way Noncommercial license. The 30-billion-parameter autoregressive image generator keeps 3 billion active parameters per token and sits on an architecture choice that sets the release apart from the diffusion-dominated open-weights field: a 642-million-parameter Pixel-as-Code tokenizer that quantizes every 16-by-16 image patch against a 196,560-entry Leech-lattice codebook. The MoE decoder hybridizes Mamba-2 state-space blocks with attention and consumes the resulting lattice IDs as a text-identical token stream, which collapses the image path onto the same stack a language model uses.</p>
+
+  <p>The reported benchmarks place the model inside frontier territory on text and prompt-adherence surfaces. LongTextBench 97.98 against GPT Image 2 at 96.00 and Nano Banana Pro at 97.60. GenEval 92.86 against 89.00. GenEval2 65.43 against GPT Image 2's 81.00, where the lead flips. Only the raster half of the system shipped; a VisionCode companion that can read lattice IDs back into executable code is listed as held "pending legal clearance." The inference example in the model card targets four H100 80GB GPUs.</p>
+
+  <blockquote class="pull-quote">"Quantize to the Leech lattice and the 24-dimensional nearest-neighbor search is finite."<cite>— Nemotron-Labs-Image-30B-A3B, model card note</cite></blockquote>
+
+  <p>The Leech lattice is the 24-dimensional sphere-packing object with 196,560 kissing points, a known-optimal packing proven in the Cohn-Kumar-Miller-Radchenko-Viazovska line of papers from 2017. Treating a learned image patch as an element of that lattice gives the tokenizer a finite codebook with uniform density across the embedding space. The release is the first open-weights frontier image model to anchor its token geometry on the Leech construction, and it lands alongside a growing set of research-side moves that treat image and text tokens as members of a single sequence rather than as separate modalities with an attention bridge between them. The license caveat is real: Nemotron-Labs-Image-30B-A3B is noncommercial only, and the VisionCode companion that would close the read side of the roundtrip is on hold.</p>
+
+  <p class="source-footer"><a href="https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 5: Z.AI GLM-5.4 + China models slip to 2027 -->
+<details class="story" data-tags="tech policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <rect x="14" y="20" width="36" height="40" rx="1"/>
+      <rect x="70" y="20" width="36" height="40" rx="1" stroke-dasharray="3 2"/>
+      <path d="M54 40 L 66 40"/>
+      <path d="M62 36 L 66 40 L 62 44"/>
+    </g>
+    <text x="32" y="44" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#115e59" text-anchor="middle">5.4</text>
+    <text x="88" y="44" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#115e59" text-anchor="middle">5.5?</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5" font-weight="700" letter-spacing="1" fill="#115e59" text-anchor="middle">GLM · SHIPPED → SLIPPED</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-tech">Tech</span>
+      <span class="tag tag-policy">Policy</span>
+    </div>
+    <h3 class="headline">Z.AI ships GLM-5.4, tells Reuters the 3-trillion GLM-5.5 and Kimi K4 slip to 2027</h3>
+    <p class="kicker">The Decoder (via Reuters) · 2026-11-26 · <a href="https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Z.AI shipped GLM-5.4 at 750 billion parameters on Monday and confirmed to Reuters that GLM-5.5 at three trillion parameters slips into Q1 2027 and Moonshot's Kimi K4 to mid-2027. Both labs tie the slip to the November 19 BIS rule that put a 750-H100-equivalent licensing threshold on Southeast Asian data centers in Country Group D:5. Moonshot cancelled a $150 million Indonesian Blackwell lease.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Z.AI shipped GLM-5.4 at 750 billion parameters on Monday and told Reuters the following day that its three-trillion-parameter GLM-5.5 and Moonshot's Kimi K4 both slip into 2027. GLM-5.5 moves to Q1 2027; Kimi K4 to mid-2027. Both labs identified the November 19 BIS rule as the catalyst. That rule set a 750-H100-equivalent licensing threshold on Southeast Asian data centers in Country Group D:5, folding Indonesia, Malaysia, Singapore, Thailand and Brazil inside the US chip-export perimeter and collapsing the offshore capacity path Chinese labs had been using to train frontier-scale models. Moonshot cancelled a $150 million Indonesian Blackwell lease when the rule took effect.</p>
+
+  <p>The downstream capital effects moved fast. Nvidia halted Dell and Supermicro server shipments to Malaysia, Singapore, Thailand and Indonesia inside the week. Banks paused about $500 million of loans to Singapore-based Aolani, ByteDance's intended tenant for Southeast Asian training capacity. Nvidia separately told specialized GPU resellers they lose allocation if they rent to Chinese firms, closing one of the surviving indirect procurement paths. Moonshot told Reuters it has shifted training-data sourcing to Google and Meta models because OpenAI and Anthropic have "shut the door" on their outputs, The Decoder's headline. The lab is searching Europe for compute capacity to fill the gap.</p>
+
+  <blockquote class="pull-quote">"After OpenAI and Anthropic shut the door on their data, a Chinese AI developer is turning to Google and Meta instead."<cite>— The Decoder, on Moonshot's data-sourcing pivot</cite></blockquote>
+
+  <p>GLM-5.4 at 750 billion parameters is itself a serious shipment: Z.AI is training frontier-scale open-weights models on the capacity it had before the November 19 rule froze the next tier. The question the slip raises is whether Q1 2027 is a realistic target given that the capacity path to three trillion parameters depends on either a Group-D:5 waiver, a Country-Group reclassification, or offshore build in Europe at the compute density the labs need. The alternative, slower progress on smaller parameter counts with sparser activation, is already visible in Ant Group's Ling-3.2-flash at 560 billion with 25 billion active and Tencent's Hy4 Flash at 224 billion MoE. Chinese open-weights frontier work has not stopped; the three-trillion-parameter shot is where it hits the policy wall.</p>
+
+  <p class="source-footer"><a href="https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 6: Microsoft ARTEX nation-state attribution -->
+<details class="story" data-tags="safety policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <path d="M22 60 L 28 24 L 44 30 L 48 50 L 60 20 L 72 46 L 80 34 L 92 54 L 108 42"/>
+      <circle cx="28" cy="24" r="1.4" fill="#115e59"/>
+      <circle cx="60" cy="20" r="1.4" fill="#115e59"/>
+      <circle cx="80" cy="34" r="1.4" fill="#115e59"/>
+    </g>
+    <text x="60" y="14" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#115e59" text-anchor="middle">151K</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5" font-weight="700" letter-spacing="1" fill="#115e59" text-anchor="middle">ARTEX · 4 NAMED ACTORS</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-safety">Safety</span>
+      <span class="tag tag-policy">Policy</span>
+    </div>
+    <h3 class="headline">Microsoft attributes ARTEX campaigns to Salt Typhoon, Crystal Typhoon, Onyx Sleet and Storm-0940</h3>
+    <p class="kicker">The Decoder (Microsoft report) · 2026-11-26 · <a href="https://the-decoder.com/microsoft-details-how-state-backed-hackers-use-the-artex-ai-framework-to-automate-cyberattacks/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Microsoft's Thursday report tied the open-source ARTEX multi-agent penetration framework to four named state-backed actors: Salt Typhoon, Crystal Typhoon, Onyx Sleet and Storm-0940. The campaigns logged 151,000 failed login attempts peaking at 2,900 per minute. Microsoft recommended honeypots, tarpits, "fake wins" and honeytokens as agent-tuned deception techniques.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Microsoft Threat Intelligence published a report Thursday naming four state-backed actors running the open-source ARTEX multi-agent penetration framework against Microsoft customers and infrastructure: Salt Typhoon and Crystal Typhoon, both associated with the People's Republic of China; Onyx Sleet, associated with North Korea; and Storm-0940, a Russian cluster. The telemetry Microsoft disclosed covers 151,000 failed login attempts, peaking at 2,900 attempts per minute, a volume that is only possible when the framework handles the per-attempt reasoning on its own without human prompting. ARTEX's attack surface problem was the subject of a CERT-EU November advisory and an FBI flash the prior week that counted more than 1,600 ARTEX consoles exposed on the public internet.</p>
+
+  <p>The report's defender recommendations split the work into two categories. On detection, Microsoft recommended honeypots and tarpits tuned for agentic behaviors, so the framework's reasoning loops get pulled into slowdowns rather than succeeding. On deception, the report introduced "fake wins" and honeytokens, both designed to feed ARTEX plausible-looking early successes that reveal the attack without exposing a real target. The Decoder's coverage framed the report as Microsoft moving from describing the ARTEX capability to attributing specific campaigns to specific actors, which is the inflection the broader community had been waiting for.</p>
+
+  <blockquote class="pull-quote">"Honeypots, tarpits, fake wins and honeytokens."<cite>— Microsoft's defender recommendations against agent-driven attacks</cite></blockquote>
+
+  <p>Switzerland's federal cybersecurity office logged five AI-agent cyberattacks on domestic businesses and critical infrastructure the same week, a pattern Reuters picked up through aggregators. 1Password confirmed on Tuesday an attacker used an employee's GitHub account to push malicious code to its backend, exfiltrating user names and emails without reaching vaults; Amazon on Monday disclosed detecting an open-source autonomous agent exploiting an unknown vulnerability with limited human involvement. The three disclosures inside 48 hours gave the Microsoft attribution report a corroborating frame the prior week's CERT-EU and FBI advisories were missing.</p>
+
+  <p class="source-footer"><a href="https://the-decoder.com/microsoft-details-how-state-backed-hackers-use-the-artex-ai-framework-to-automate-cyberattacks/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 7: Scott Aaronson on undisclosed cryptography -->
+<details class="story" data-tags="tech trend">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <circle cx="60" cy="40" r="22"/>
+      <path d="M40 34 L 80 34"/>
+      <path d="M40 46 L 80 46"/>
+      <path d="M50 24 L 50 56"/>
+      <path d="M70 24 L 70 56"/>
+    </g>
+    <text x="60" y="12" font-family="system-ui,sans-serif" font-size="7" font-weight="700" letter-spacing="1.4" fill="#115e59" text-anchor="middle">RSA · ECC · AES · ML-KEM</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5" font-weight="700" letter-spacing="1" fill="#115e59" text-anchor="middle">SHTETL-OPTIMIZED · AARONSON</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-tech">Tech</span>
+      <span class="tag tag-trend">Trend</span>
+    </div>
+    <h3 class="headline">Aaronson: "virtually certain" frontier labs hold undisclosed cryptography results</h3>
+    <p class="kicker">Shtetl-Optimized · 2026-11-26 · <a href="https://thenextweb.com/news/scott-aaronson-ai-labs-cryptography-rsa-rumours" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Complexity theorist Scott Aaronson wrote on Shtetl-Optimized that he is "virtually certain" frontier AI labs hold undisclosed cryptography results, while pushing back directly on specific rumors that a lab has factored RSA. The post frames the question as how labs should responsibly stage disclosure, not whether deployed cryptosystems are breaking.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Scott Aaronson, the University of Texas at Austin complexity theorist who has spent time at OpenAI, wrote a post on his Shtetl-Optimized blog on Wednesday November 26 saying he is "virtually certain" frontier AI labs are sitting on undisclosed cryptography results. The post was careful on two sides. Aaronson pushed back directly on specific rumors circulating on X that a frontier lab has factored RSA. He is "virtually certain" that has not happened. What he is also certain of is that enough cryptographic probing and preliminary-result generation has been done inside the labs to raise the disclosure question before the next capability jump makes it urgent.</p>
+
+  <p>The framing moved onto two tracks over the following days. Anthropic mathematician Levent Alpöge said he and Claude proved the Riemann hypothesis in Lean, a claim covered through the weekend as the Mathlib Initiative and the Lean Focused Research Organization processed the output. Terence Tao, on the Hard Fork podcast, called "major-lab" AI math proofs "toxic waste" and proposed a Big Math collaboration model with human-readable intermediaries and verifiable publication paths. Donald Knuth announced a moratorium on book-errata submissions because LLM-assisted readers were finding corrections faster than he could process them. The debate the field is running is not about whether AI is useful for math; it is about which results should be released, how, and with what evidence a third party can replay.</p>
+
+  <blockquote class="pull-quote">"Virtually certain."<cite>— Scott Aaronson on frontier labs holding undisclosed cryptography results, Shtetl-Optimized</cite></blockquote>
+
+  <p>For cryptography specifically, Aaronson's post is the loudest public statement so far from inside the complexity-theory community that labs are producing results they are not publishing. Nothing he wrote names RSA, elliptic curves, AES or ML-KEM as broken; deployed cryptosystems remain unbroken as of this writing. The tension the post names is between the labs' incentive to hold back material that could damage deployed systems and the field's incentive to see the work and confirm it. The Bank of England's FSR the same week flagged an orderly transition to quantum-resistant cryptography as its immediate financial-stability priority on the crypto-infrastructure side, a policy signal that lands against Aaronson's warning with no coordination between them.</p>
+
+  <p class="source-footer"><a href="https://thenextweb.com/news/scott-aaronson-ai-labs-cryptography-rsa-rumours" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 8: Google-SpaceX $30B GPU lease -->
+<details class="story" data-tags="economic tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <path d="M12 60 L 60 20 L 108 60 Z"/>
+      <path d="M26 60 L 26 48"/>
+      <path d="M40 60 L 40 40"/>
+      <path d="M54 60 L 54 34"/>
+      <path d="M68 60 L 68 34"/>
+      <path d="M82 60 L 82 40"/>
+      <path d="M96 60 L 96 48"/>
+    </g>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="6" font-weight="700" letter-spacing="1.2" fill="#115e59" text-anchor="middle">110K GPUS · $30B · 32 MO</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-economic">Economic</span>
+      <span class="tag tag-tech">Tech</span>
+    </div>
+    <h3 class="headline">Google leases ~110,000 Nvidia GPUs from SpaceX for about $30 billion over 32 months</h3>
+    <p class="kicker">Basenor via SpaceX / Google filings · 2026-11-28 · <a href="https://www.basenor.com/blogs/news/google-signs-30b-deal-to-rent-spacex-gpu-capacity" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Google signed a 32-month $30 billion lease for about 110,000 Nvidia GPUs from SpaceX, roughly $920 million a month and $273,000 per GPU over the contract. Google framed the deal as bridge capacity for Gemini Enterprise. SpaceX monetizes compute it had procured for Starlink and the Starmind orbital-compute roadmap.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Google signed a 32-month lease for about 110,000 Nvidia GPUs from SpaceX for roughly $30 billion, Basenor's coverage of the SpaceX and Google filings reported Saturday. The monthly figure is roughly $920 million; the implied all-in cost per GPU over the contract is about $273,000, inside the range of comparable multi-year leasehold rates for current-generation accelerators. Google framed the deal internally as bridge capacity for Gemini Enterprise, the enterprise workspace rollout that has been pulling against TPU supply as Gemini 4 Neon's $3/$15 pricing landed and enterprise Codex-style agent usage accelerated through the second half of the quarter.</p>
+
+  <p>The deal sits inside a week in which Google was running three capacity moves simultaneously. The GPU lease from SpaceX. A Workspace mandate that AI agents accessing Google data must do so through MCP servers or a Google CLI by February 1, 2027, which protects the connector edge against uncontrolled agent traffic. And Mass Spec Skills for Antigravity, which puts molecular-identification capability inside the Google agent harness. SpaceX, on the supply side, monetizes compute capacity it had procured for Starlink customer-facing inference and for the Starmind orbital-compute roadmap the FCC authorized Wednesday at up to one million satellites.</p>
+
+  <blockquote class="pull-quote">"Bridge capacity for Gemini Enterprise."<cite>— Google's internal framing of the SpaceX lease</cite></blockquote>
+
+  <p>Jera, the Japanese utility, pitched Anthropic and Meta on a 400-megawatt behind-the-meter data center at Chiba for 2028 at a $15 billion cost in Nikkei Asia's Saturday interview, a reminder that even multi-billion short-term leases are not the only capacity tranche frontier buyers are negotiating. Tiger Global's 13F on Friday showed Chase Coleman raised his Cerebras stake 48 percent to $790 million, a bet on an alternative accelerator path. The $30 billion Google-SpaceX deal is the week's clearest public signal that even hyperscaler customers with first-party silicon continue to pay market rates for Nvidia capacity when the demand curve runs ahead of the fleet.</p>
+
+  <p class="source-footer"><a href="https://www.basenor.com/blogs/news/google-signs-30b-deal-to-rent-spacex-gpu-capacity" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 9: Anthropic Frontier Academy $100M -->
+<details class="story" data-tags="economic trend">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <path d="M12 54 L 60 34 L 108 54"/>
+      <path d="M60 34 L 60 46"/>
+      <rect x="36" y="48" width="48" height="16"/>
+      <path d="M46 48 L 46 64 M58 48 L 58 64 M72 48 L 72 64"/>
+    </g>
+    <text x="60" y="22" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#115e59" text-anchor="middle">10K</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5.5" font-weight="700" letter-spacing="1" fill="#115e59" text-anchor="middle">$100M · BY END 2027</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-economic">Economic</span>
+      <span class="tag tag-trend">Trend</span>
+    </div>
+    <h3 class="headline">Anthropic puts $100 million into a Frontier Academy to credential 10,000 engineers</h3>
+    <p class="kicker">Anthropic Newsroom · 2026-11-28 · <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Anthropic committed $100 million to the Claude Frontier Academy, aiming to train 10,000 "Frontier Deployed Engineers" by end of 2027. The program credentials engineers to deploy Claude-centric agent systems at Anthropic's customers and routes talent toward Anthropic's enterprise sales motion.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Anthropic announced the Claude Frontier Academy on Saturday with a $100 million program budget and a target of 10,000 credentialed "Frontier Deployed Engineers" by the end of 2027. The program covers training, examination and placement for engineers who will deploy Claude-centric agent systems at Anthropic's customer base. The structure is explicit about the direction: the Academy is a talent-formation layer for the Anthropic sales motion, not an independent educational benefit. Graduates are credentialed to work at Anthropic customers, and the credential carries recognition inside the Anthropic partner network.</p>
+
+  <p>The announcement sits inside a broader redirection of Anthropic's post-IPO spending. The Rust Messages API rewrite showed one side of operating leverage: lower CPU per request, more conversation throughput on the same fleet. The Frontier Academy sits on the other side: enterprise deployment capacity that scales conversation demand by seeding the skills to install Claude systems at large customers. Anthropic plans a larger Zurich office near European healthcare companies, with Novartis CEO Vas Narasimhan on the board; the Academy's geographic reach will have to match where the enterprise deals land.</p>
+
+  <blockquote class="pull-quote">"Frontier Deployed Engineers."<cite>— Anthropic Academy credential designation</cite></blockquote>
+
+  <p>Noam Brown's post the same week urging promising students to consider leaving school for AI work caught the same current from the other end: the pipeline for engineers working with frontier systems is forming outside the traditional academic track, partly through lab-funded credentialing programs like the Frontier Academy, partly through product-adjacent agent-design roles in enterprise accounts. The $100 million commitment is small against Anthropic's $81 billion end-October run-rate, but it is the first lab-run credentialing program at this scale with a stated numeric target and a 14-month horizon.</p>
+
+  <p class="source-footer"><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 10: Ant Ling-3.2-flash multimodal -->
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <circle cx="60" cy="40" r="26"/>
+      <circle cx="60" cy="40" r="14"/>
+      <circle cx="60" cy="40" r="4" fill="#115e59"/>
+      <path d="M34 40 L 24 40"/>
+      <path d="M86 40 L 96 40"/>
+      <path d="M60 14 L 60 24"/>
+      <path d="M60 66 L 60 76"/>
+    </g>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5.5" font-weight="700" letter-spacing="1.2" fill="#115e59" text-anchor="middle">560B · 25B ACTIVE · 1M CTX</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-tech">Tech</span>
+    </div>
+    <h3 class="headline">Ant Group's Ling-3.2-flash: 560B MoE, 25B active, native multimodal, 1M context</h3>
+    <p class="kicker">TechNode · 2026-11-26 · <a href="https://www.orcarouter.ai/pl/blog/ling-3-2-flash-native-multimodal-release" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Ant Group released Ling-3.2-flash as a 560-billion-parameter MoE with 25 billion active parameters per token, a one-million-token context window, and native text-image-video input. Ant's reported figures put office-automation task completion at 61 percent against Ling-3.0-flash-VL at 15.7 percent, and ahead of Claude Opus 5 on OmniDocBench1.5, ZEROBench(Sub) and Vision2Web.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Ant Group shipped Ling-3.2-flash on Thursday as a 560-billion-parameter mixture-of-experts model with 25 billion parameters active per token, a one-million-token context window, and native text-image-video multimodal input. The headline Ant-reported figure was a 61 percent office-automation task-completion rate against the earlier Ling-3.0-flash-VL at 15.7 percent, a jump of about 45 points on the same benchmark family. On three public document and vision evaluations, Ant put Ling-3.2-flash ahead of Claude Opus 5: OmniDocBench1.5, ZEROBench(Sub) and Vision2Web. The release joins a cluster of Chinese open-weights frontier work that routes around the November 19 BIS rule by favoring sparsely activated MoE architectures over dense parameter counts.</p>
+
+  <p>The 25-billion active parameter count is the design decision that separates Ling-3.2-flash from the dense-model pricing comparison. Active parameters determine inference cost per token; total parameters determine capacity ceiling. Ant's architecture gets the capacity ceiling of a frontier model while charging inference cost close to a mid-tier dense model. The pattern echoes Alibaba's Qwen4-Max from the prior week at 2.4 trillion with 71 billion active and 62 percent per-task cost reduction from the prior generation. Native multimodal input, instead of a bolted-on vision adapter, makes Ling-3.2-flash a viable foundation for office-automation agents that have to read screenshots, documents and video frames in a single loop.</p>
+
+  <blockquote class="pull-quote">"61 percent office-automation task completion."<cite>— Ant Group's self-reported Ling-3.2-flash benchmark against 15.7 percent for the previous generation</cite></blockquote>
+
+  <p>Office-automation benchmarks remain lab-specific and the 61 percent figure deserves third-party replay. What is clear from the release notes is that Ant is pricing against the enterprise workflow stack rather than the general chatbot market: the model card leads with office-task completion, the context window targets the long-document workloads inside Chinese financial services, and the multimodal input matches the reporting-and-reconciliation flows that make up most of the task time inside a bank or insurer. Whether the Z.AI and Moonshot slip to 2027 leaves Ant as the Chinese frontier leader for the intervening 12 months depends on how fast it can refresh behind this release.</p>
+
+  <p class="source-footer"><a href="https://www.orcarouter.ai/pl/blog/ling-3-2-flash-native-multimodal-release" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 11: Anthropic SynthID text watermark -->
+<details class="story" data-tags="safety tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <rect x="20" y="20" width="80" height="40" rx="1"/>
+      <path d="M28 30 L 92 30" stroke-dasharray="2 2"/>
+      <path d="M28 40 L 92 40" stroke-dasharray="2 2"/>
+      <path d="M28 50 L 92 50" stroke-dasharray="2 2"/>
+      <circle cx="40" cy="30" r="1.6" fill="#115e59"/>
+      <circle cx="62" cy="40" r="1.6" fill="#115e59"/>
+      <circle cx="84" cy="50" r="1.6" fill="#115e59"/>
+    </g>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="6" font-weight="700" letter-spacing="1.2" fill="#115e59" text-anchor="middle">SYNTHID-TEXT · POST AUG 2</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-safety">Safety</span>
+      <span class="tag tag-tech">Tech</span>
+    </div>
+    <h3 class="headline">Anthropic confirms Claude's SynthID-derived text watermark</h3>
+    <p class="kicker">Anthropic Support · Business Insider · 2026-11-28 · <a href="https://support.claude.com/en/articles/16266773" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Anthropic published its first technical note on the Claude text watermark Saturday, confirming it as a variant of DeepMind's SynthID-Text from the 2024 Nature paper, covering every Claude model released after August 2, 2026. Regulator-side detection is in private preview against the February 2027 signatory deadline. Business Insider interviewed four canceling users; Anthropic said it had not seen a noticeable uptick.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Anthropic's first on-the-record technical note on Claude's text watermark landed Saturday on the Anthropic support site. The company confirmed the watermark is a variant of DeepMind's SynthID-Text, the sampling-time scheme Nature published in October 2024, and that it applies to every Claude model released after August 2, 2026. Detection capability is in private preview and limited to regulator partners, aligned to the February 2027 deadline under which AI-text-provenance signatories need working detection in place. The watermark is not visible to end users and does not alter the user-facing text; it operates at the token-selection layer and influences logit sampling to leave a detectable statistical signature.</p>
+
+  <p>Business Insider interviewed four canceling Claude users Saturday morning, in a story that framed the watermark as a privacy and workflow concern for users who ran Claude outputs into downstream services where the signature might be re-inferred. Anthropic's response to Business Insider was that the company had not seen a noticeable uptick in cancellations tied to the watermark since the system went live earlier in 2026. The technical note positions SynthID-Text as the baseline for an industry-wide text-provenance capability, rather than a Claude-specific affordance, which matches the signatory commitments Anthropic made alongside Google DeepMind through 2025 and 2026.</p>
+
+  <blockquote class="pull-quote">"A variant of SynthID-Text, covering every Claude model released after August 2, 2026."<cite>— Anthropic, support-site technical note</cite></blockquote>
+
+  <p>SynthID-Text operates by biasing the selection among near-equivalent token candidates at sampling time, producing a statistical skew that a key-holding detector can score with high confidence on long enough passages and substantially lower confidence on short ones. The regulator-side detection path is relevant mostly for enforcement actions, electoral-integrity work and content-provenance registries. The question Anthropic's note does not answer is whether third-party detection will ever be made available, which is the open point where the friction between transparency obligations and user privacy sits.</p>
+
+  <p class="source-footer"><a href="https://support.claude.com/en/articles/16266773" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 12: Hochul NY AI toy ban -->
+<details class="story" data-tags="policy">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <rect x="30" y="22" width="60" height="42" rx="6"/>
+      <circle cx="46" cy="36" r="2" fill="#115e59"/>
+      <circle cx="74" cy="36" r="2" fill="#115e59"/>
+      <path d="M46 50 L 74 50"/>
+      <path d="M22 44 L 30 44"/>
+      <path d="M90 44 L 98 44"/>
+    </g>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="6" font-weight="700" letter-spacing="1.2" fill="#115e59" text-anchor="middle">NY · 5-YR BAN · FEB 2027</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-policy">Policy</span>
+    </div>
+    <h3 class="headline">Hochul signs a five-year ban on AI chatbot toys in New York</h3>
+    <p class="kicker">NBC News · 2026-11-26 · <a href="https://www.nbcnews.com/news/politics/new-york-ai-chatbot-toy-ban-hochul-rcna246" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Governor Kathy Hochul signed a five-year ban on AI chatbot toys sold or distributed in New York. The law takes effect February 2027 and follows California's four-year ban enacted in September. The bills target toys that hold conversations with children via embedded large language models, citing documented harms and absent consent.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Governor Kathy Hochul signed a five-year ban on AI chatbot toys sold or distributed in New York, with the law taking effect in February 2027. The scope covers toys marketed to children that use embedded or network-connected large language models to hold conversations, a category that includes several high-profile holiday 2025 and 2026 product launches from major toymakers. California enacted a four-year ban on the same category in September. The two state-level actions, coming three months apart from the two states that sit at the top of the US children's-product market, position AI chatbot toys inside the regulated-category framework that already applies to lead paint and recall-prone small parts.</p>
+
+  <p>The New York law is the second state-level ban but is the first where the enforcement window extends beyond the current federal AI policy horizon. The federal government has not legislated on AI chatbot toys; CPSC has not issued a rule; the FTC has moved against individual deceptive marketing claims in the category but not against the category itself. The state bans thus set the operating constraint for national retailers: a product line that cannot be sold in California or New York is effectively off the US market for a toy manufacturer at scale. The ban targets conversational AI toys specifically, not AI-trained toys like voice-recognition puzzles or motion-adaptive learning toys.</p>
+
+  <blockquote class="pull-quote">"Takes effect February 2027."<cite>— New York State law signed November 25-26</cite></blockquote>
+
+  <p>The National Governors Association published six bipartisan AI principles the prior week asking Congress to leave worker and child-safety authority with the states. The Hochul bill signing lands as the strongest early example of what the NGA letter was asking for: a state-level action in a child-safety category inside the window during which federal action remains unlikely. Surrey County Council in the UK adopted its first formal AI policy the same week on a smaller geographic scale, framing internal-use safeguards and procurement standards. The policy direction, state and sub-state governments writing AI rules while federal and national frameworks are still being drafted, is now a visible pattern.</p>
+
+  <p class="source-footer"><a href="https://www.nbcnews.com/news/politics/new-york-ai-chatbot-toy-ban-hochul-rcna246" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 13: Terence Tao Big Math -->
+<details class="story" data-tags="trend">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <circle cx="30" cy="40" r="10"/>
+      <circle cx="60" cy="40" r="10"/>
+      <circle cx="90" cy="40" r="10"/>
+      <path d="M40 40 L 50 40"/>
+      <path d="M70 40 L 80 40"/>
+    </g>
+    <text x="30" y="44" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#115e59" text-anchor="middle">H</text>
+    <text x="60" y="44" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#115e59" text-anchor="middle">AI</text>
+    <text x="90" y="44" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#115e59" text-anchor="middle">▣</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5.5" font-weight="700" letter-spacing="1.2" fill="#115e59" text-anchor="middle">TAO · BIG MATH · HARD FORK</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-trend">Trend</span>
+    </div>
+    <h3 class="headline">Terence Tao calls major-lab AI math proofs "toxic waste" and proposes Big Math</h3>
+    <p class="kicker">The Decoder · Hard Fork podcast · 2026-11-28 · <a href="https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Fields medalist Terence Tao, on Hard Fork, called the latest wave of major-lab AI mathematical proofs "toxic waste" because they lack human-readable intermediaries and verifiable publication paths. His counter-proposal: Big Math, a collaboration model that treats AI-generated proofs as inputs to a public, human-mediated math pipeline.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Terence Tao, the UCLA Fields medalist, told Hard Fork hosts Kevin Roose and Casey Newton that major-lab AI mathematical proofs are "toxic waste" when they arrive without human-readable intermediaries and reproducible publication paths. Tao's objection is specific. He is not against AI-assisted mathematics; he has written for two years about using language models as productive collaborators on specific lemmas and literature searches. What he objects to is the pattern of a frontier lab announcing a long proof that no third party can replay quickly, with hundreds of thousands of pages of intermediate derivation and no narrative path through it for a human reviewer.</p>
+
+  <p>Tao's counter-proposal is a collaboration model he called "Big Math." The structure treats AI-generated derivations as inputs to a human-mediated public pipeline, analogous to how experimental physics treats detector data: the raw output is useful, the processing and refinement is public and reproducible, and no single group gets credit for a result that cannot be followed by other researchers. Levent Alpöge and Claude's Lean-verified claim of a Riemann proof the prior week landed inside this debate from the other side; Alpöge's work was Lean-verified in Mathlib, which is the kind of infrastructure Tao named as the baseline Big Math would run on.</p>
+
+  <blockquote class="pull-quote">"Toxic waste."<cite>— Terence Tao on major-lab AI math proofs released without human-readable intermediaries, Hard Fork podcast</cite></blockquote>
+
+  <p>The field is moving in two directions at once. Scott Aaronson wrote the same week that frontier labs are virtually certain to be sitting on undisclosed cryptography results. Donald Knuth paused book-errata submissions because LLM-assisted readers were outpacing his review capacity. Merlin-Bench introduced a Lean-style verifiable-proofs benchmark for agents. Tao's Hard Fork appearance is the loudest signal so far that the response to AI-generated mathematics from inside the field is not acceptance, not rejection, but a push to rebuild the publication infrastructure the field already has into something that can audit output at machine scale.</p>
+
+  <p class="source-footer"><a href="https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 14: 1Password + Amazon AI-agent exploit -->
+<details class="story" data-tags="safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <rect x="18" y="26" width="34" height="38" rx="3"/>
+      <circle cx="35" cy="42" r="3"/>
+      <path d="M35 45 L 35 54"/>
+      <rect x="68" y="26" width="34" height="38" rx="3" stroke-dasharray="3 2"/>
+      <path d="M78 42 L 92 42"/>
+      <path d="M85 36 L 92 42 L 85 48"/>
+    </g>
+    <text x="60" y="18" font-family="system-ui,sans-serif" font-size="6" font-weight="700" letter-spacing="1.4" fill="#115e59" text-anchor="middle">1PASSWORD · AMAZON</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5.5" font-weight="700" letter-spacing="1" fill="#115e59" text-anchor="middle">48 HRS · TWO INCIDENTS</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-safety">Safety</span>
+    </div>
+    <h3 class="headline">1Password backend compromised; Amazon catches an AI agent exploiting a zero-day</h3>
+    <p class="kicker">TechCrunch · AWS Security · 2026-11-25 · <a href="https://techcrunch.com/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">1Password confirmed an attacker used an employee's GitHub account to push malicious code to its backend, exfiltrating user names and emails without reaching vaults. Hours later, Amazon disclosed detecting an open-source autonomous agent exploiting an unknown vulnerability with limited human involvement. Two incidents inside 48 hours; neither the first for the frameworks involved.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>1Password confirmed on Tuesday November 24 that an attacker compromised an employee's GitHub account and used it to push malicious code to the company's backend. The intrusion exfiltrated user names and email addresses. 1Password's advisory and TechCrunch's reporting agreed on the scope: vaults were not accessed and the encrypted secrets layer that holds customer passwords remained outside the attacker's reach. The compromise ran through the engineering tooling layer, a familiar pattern for software-supply-chain intrusions at identity and credential-management providers.</p>
+
+  <p>Amazon disclosed the same day that its security team detected an open-source autonomous agent exploiting an unknown vulnerability in a target with limited human involvement. The AWS Security post framed the incident as the second such detection inside three days, following the prior week's Google GTIG documentation of the first fully automated AI exploit framework in the wild. Amazon did not name the target or the vulnerability in its disclosure, but it framed the detection in terms of behavior: the agent's reasoning trace, tool-selection cadence and latency between successive probe-and-respond cycles made clear a human operator was not in the loop beyond initial dispatch.</p>
+
+  <blockquote class="pull-quote">"Limited human involvement."<cite>— AWS Security, on an autonomous agent exploiting an unknown vulnerability</cite></blockquote>
+
+  <p>The pair of disclosures framed Microsoft's Thursday ARTEX report tying the open-source multi-agent penetration framework to Salt Typhoon, Crystal Typhoon, Onyx Sleet and Storm-0940 with 151,000 failed login attempts peaking at 2,900 per minute. Switzerland's federal cybersecurity office logged five AI-agent cyberattacks on domestic businesses and critical infrastructure the same week. The sequence over four days, two major-vendor disclosures plus one national-cybersecurity-office count plus one Microsoft attribution report, is a shift from the "first known case" reporting cadence the field has been running since Google GTIG's November 17 note. Agent-driven attacks are now a background rate incidents are counted against, not a novelty.</p>
+
+  <p class="source-footer"><a href="https://techcrunch.com/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 15: Neuralink LINK Pivotal Study -->
+<details class="story" data-tags="application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <circle cx="60" cy="40" r="22"/>
+      <path d="M48 36 L 54 42 L 72 28"/>
+      <path d="M48 46 L 60 56 L 76 44"/>
+    </g>
+    <text x="60" y="12" font-family="system-ui,sans-serif" font-size="7" font-weight="700" letter-spacing="1.4" fill="#115e59" text-anchor="middle">LINK · R1 ROBOT</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5.5" font-weight="700" letter-spacing="1.2" fill="#115e59" text-anchor="middle">ALS · 24-MO FOLLOW-UP</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-application">Application</span>
+    </div>
+    <h3 class="headline">Neuralink wins FDA clearance for the LINK Pivotal Study in people with ALS</h3>
+    <p class="kicker">The Next Web · 2026-11-25 · <a href="https://thenextweb.com/news/neuralink-fda-approval-link-pivotal-study-als" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The FDA cleared the Neuralink LINK Pivotal Study, the first US pivotal trial for an implantable brain-computer interface in people with amyotrophic lateral sclerosis. The study runs with 24-month follow-up and places LINK devices through the R1 surgical robot. Pivotal trial status is the step before PMA submission.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>The FDA cleared Neuralink's LINK Pivotal Study on Tuesday, giving the company its first US pivotal trial for an implantable brain-computer interface targeted at people with amyotrophic lateral sclerosis. The trial runs with 24-month follow-up and places LINK devices through the R1 surgical robot. Pivotal-trial status is the clinical step before Pre-Market Approval submission at the FDA, which means the LINK device is now on the regulatory path that ends in general medical-device marketing clearance if the trial endpoints are met.</p>
+
+  <p>ALS is the indication Neuralink chose first for implantable-BCI pivotal work because the disease course produces a stable patient population with high communication-and-control need, consistent symptom progression that supports clean efficacy endpoints, and a strong fit for a chip whose primary function is translating cortical activity into cursor, voice-synthesis and device-control commands. The 24-month follow-up window captures both immediate device integration and longer-term biocompatibility, implant stability, and signal-drift characteristics that short-term feasibility studies cannot measure. The R1 robot placement step is now a standardized Neuralink surgical procedure after use in the prior feasibility cohort.</p>
+
+  <blockquote class="pull-quote">"First US pivotal implantable-BCI trial."<cite>— The Next Web on the LINK Pivotal Study clearance</cite></blockquote>
+
+  <p>The clearance lands as the broader BCI field runs through a well-mapped clinical path that includes Synchron's Stentrode trials and multiple academic-center ECoG studies. Neuralink's LINK device sits on the high-electrode-count end of the field, which creates both the highest capability ceiling for restored function and the most demanding safety profile over time. The 2026 pivotal-trial start is on the original timeline Neuralink published in its first human-trial release.</p>
+
+  <p class="source-footer"><a href="https://thenextweb.com/news/neuralink-fda-approval-link-pivotal-study-als" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- STORY 16: Tencent Nature peptide paper -->
+<details class="story" data-tags="application tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g fill="none" stroke="#115e59" stroke-width="1.3">
+      <path d="M20 40 Q 30 20 40 40 T 60 40 T 80 40 T 100 40"/>
+      <circle cx="30" cy="30" r="2" fill="#115e59"/>
+      <circle cx="50" cy="40" r="2" fill="#115e59"/>
+      <circle cx="70" cy="40" r="2" fill="#115e59"/>
+      <circle cx="90" cy="40" r="2" fill="#115e59"/>
+    </g>
+    <text x="60" y="20" font-family="system-ui,sans-serif" font-size="6" font-weight="700" letter-spacing="1.4" fill="#115e59" text-anchor="middle">GLP-1 + GLUCAGON</text>
+    <text x="60" y="76" font-family="system-ui,sans-serif" font-size="5.5" font-weight="700" letter-spacing="1.2" fill="#115e59" text-anchor="middle">ORIDTP · NATURE · 21-DAY DATA</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row">
+      <span class="tag tag-application">Application</span>
+      <span class="tag tag-tech">Tech</span>
+    </div>
+    <h3 class="headline">Tencent's AI for Life Sciences lab leads a Nature paper on dual-target peptide design</h3>
+    <p class="kicker">SCMP · Pandaily · 2026-11-25 · <a href="https://www.scmp.com/tech/tech-trends/article/3376082/chinas-tencent-makes-ai-drug-discovery-breakthrough-nature-paper" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Tencent's AI for Life Sciences lab led a Nature main-journal paper on ORIDTP, a de novo dual-target peptide design platform. The lead candidate, GA-Dual.R5.S3, is a GLP-1 and glucagon dual agonist reported more effective than semaglutide at one-tenth the molar dose in diet-induced obese mice over 21 days. First Tencent-first-institution Nature paper from the life-sciences lab.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Tencent's AI for Life Sciences lab led its first first-institution Nature main-journal paper on Wednesday November 25. The paper introduces ORIDTP, a de novo platform for dual-target peptide design that generates peptide candidates optimized to bind two targets simultaneously while retaining drug-like properties. The lead candidate the paper reports, GA-Dual.R5.S3, is a GLP-1 and glucagon dual agonist. In diet-induced obese mice, the paper reports GA-Dual.R5.S3 was more effective than semaglutide over a 21-day efficacy window, at one-tenth the molar dose. Semaglutide is the GLP-1 mono-agonist that anchors Novo Nordisk's Ozempic and Wegovy franchises.</p>
+
+  <p>The 21-day mouse data is early. GA-Dual.R5.S3 has not been through non-human primate pharmacokinetics, cardiovascular safety, human Phase I dosing, or any step that bridges the mouse efficacy window to a human-approved drug. The paper's novelty sits in the generative pipeline rather than the specific candidate: ORIDTP produces designed peptides that are starting points for further development, and the semaglutide comparison in diet-induced obese mice is the lab's chosen validation benchmark because semaglutide is the current clinical standard. Tencent's AI for Life Sciences lab has previously placed work in domain-specific venues; a first-institution Nature main-journal placement is the publication marker labs use to signal arrival at the biology research frontier.</p>
+
+  <blockquote class="pull-quote">"More effective than semaglutide at one-tenth the molar dose."<cite>— Tencent AI for Life Sciences lab, Nature paper on GA-Dual.R5.S3 in diet-induced obese mice</cite></blockquote>
+
+  <p>The wider pattern is visible in parallel. Isomorphic Labs's clinical-stage pipeline continues; Recursion, Insitro and Owkin have Nature-level outputs across 2026; academic labs have shipped generative-model papers on antibody design, enzyme catalysis and protein binder optimization. Tencent's paper joins that set with the dual-target peptide angle specifically, which is the design problem most relevant to the next-generation obesity and metabolic-disease drug pipelines. The Neuralink FDA clearance Tuesday and the Tencent Nature paper Wednesday put two different threads of AI-native biology on the public record inside the same five-day window.</p>
+
+  <p class="source-footer"><a href="https://www.scmp.com/tech/tech-trends/article/3376082/chinas-tencent-makes-ai-drug-discovery-breakthrough-nature-paper" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+</div>
+
+<footer class="colophon">
+  <div>
+    <strong>Apollo AI News</strong> · <span>Weekly · 2026-W48</span>
+    · <span>Generated 2026-11-30 UTC</span>
+  </div>
+  <div>
+    <a href="../index.html">← Back to the index</a>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  const bp = document.querySelector('.big-picture');
+  const filterBar = document.querySelector('.filter-bar');
+  const statusEl = document.getElementById('filter-status');
+  const rundownCount = document.getElementById('rundown-count');
+  const stories = Array.from(document.querySelectorAll('details.story'));
+  const chips = Array.from(document.querySelectorAll('.filter-chip'));
+
+  function recountChips(){
+    const total = stories.length;
+    chips.forEach(c => {
+      const tag = c.dataset.filter;
+      const n = tag === 'all' ? total
+        : stories.filter(s => (s.dataset.tags||'').split(/\s+/).includes(tag)).length;
+      const countEl = c.querySelector('.count');
+      if (countEl) countEl.textContent = String(n);
+      if (tag !== 'all' && n === 0){ c.setAttribute('disabled','disabled'); }
+    });
+  }
+  recountChips();
+
+  function applyFilter(filter){
+    if (bp) bp.hidden = (filter !== 'all');
+    let visible = 0, nonHeroVisible = 0;
+    stories.forEach(s => {
+      const tags = (s.dataset.tags||'').split(/\s+/);
+      const match = filter === 'all' || tags.includes(filter);
+      s.hidden = !match;
+      if (match){
+        visible++;
+        if (s.id !== 'hero') nonHeroVisible++;
+      }
+    });
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === filter ? 'true' : 'false'));
+    if (rundownCount){
+      rundownCount.textContent = String(nonHeroVisible);
+    }
+    if (statusEl){
+      const chip = chips.find(c => c.dataset.filter === filter);
+      const label = chip ? chip.textContent.replace(/\s·.*/,'').trim() : filter;
+      statusEl.textContent = filter === 'all'
+        ? `Showing all ${visible} stories.`
+        : `Showing ${visible} of ${stories.length} stories — ${label}.`;
+    }
+    if (filter === 'all'){
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    } else {
+      history.replaceState(null, '', '#filter=' + filter);
+    }
+  }
+
+  chips.forEach(c => {
+    c.addEventListener('click', () => {
+      if (c.hasAttribute('disabled')) return;
+      applyFilter(c.dataset.filter);
+    });
+  });
+
+  const m = (location.hash||'').match(/^#filter=([a-z]+)$/i);
+  if (m){
+    const target = m[1].toLowerCase();
+    if (chips.some(c => c.dataset.filter === target)) applyFilter(target);
+    else applyFilter('all');
+  } else {
+    applyFilter('all');
+  }
+
+  if (filterBar){
+    const sentinel = document.createElement('div');
+    filterBar.before(sentinel);
+    const obs = new IntersectionObserver(entries => {
+      filterBar.classList.toggle('is-stuck', !entries[0].isIntersecting);
+    }, { threshold: 0 });
+    obs.observe(sentinel);
+  }
+})();
+</script>
+
+</body>
+</html>
