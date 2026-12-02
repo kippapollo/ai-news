@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo AI News — Daily · 2026-12-02</title>
+<meta name="description" content="Amazon introduced Ergo, a 1.1-trillion-parameter sparse mixture-of-experts open-weights model with 55 billion active parameters per token and a 1-million-token context, at AWS re:Invent on Tuesday, pricing it at $1 input and $3 output per million tokens on Bedrock and running the Turbo tier at 2,200 output tokens per second on a new SRAM-based inference chip called Trainium3SR. AWS Greenlight entered preview the same day as an automated-reasoning service that converts plain-language policies into mathematical rules checked by solver against every possible agent action. AWS and Anthropic opened Claude for on-premises deployment through AWS AI Factories isolated with Nitro v7. Nvidia used GTC Washington to show the Vera Rubin NVL72 Kyber Galaxy orbital rack codesigned with SpaceX, the air-cooled Vera RTX PRO Server from Cisco, Dell, HPE and Lenovo for first-half 2027, and a prefill-plus-decode reference architecture with Cerebras CS-3; Nemotron 4 Super ships early 2027. Jensen Huang testified for more than eight hours in a closed-door House interview and testifies publicly before Senate Banking Thursday. KERNEL closed $60 million at $600 million for AI agent browsers. Astral's ty 1.0 Python type checker is now OpenAI's default with a median 24x speedup. Hugging Face's Fall 2026 State of Open Source report puts open coding models months behind frontier labs, and open science models well behind.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+:root{
+  --bg:#f7f5ef;--ink:#11151a;--muted:#5a6068;--rule:#d9d3c2;--card:#fbf9f3;
+  --accent:#1e3a8a;--accent-soft:rgba(30,58,138,0.14);
+  --tag-tech:rgba(30,58,138,0.12);--tag-tech-ink:#1e3a8a;
+  --tag-application:rgba(17,94,89,0.14);--tag-application-ink:#0f766e;
+  --tag-economic:rgba(22,101,52,0.14);--tag-economic-ink:#166534;
+  --tag-policy:rgba(180,83,9,0.14);--tag-policy-ink:#92400e;
+  --tag-safety:rgba(136,19,55,0.14);--tag-safety-ink:#881337;
+  --tag-trend:rgba(107,33,168,0.12);--tag-trend-ink:#6b21a8;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#15181c;--ink:#e6e3dc;--muted:#9a9690;--rule:#2c2f35;--card:#1b1f24;
+  --accent:#93c5fd;--accent-soft:rgba(147,197,253,0.22);
+  --tag-tech:rgba(147,197,253,0.22);--tag-tech-ink:#bfdbfe;
+  --tag-application:rgba(45,212,191,0.20);--tag-application-ink:#5eead4;
+  --tag-economic:rgba(74,222,128,0.18);--tag-economic-ink:#86efac;
+  --tag-policy:rgba(252,211,77,0.16);--tag-policy-ink:#fcd34d;
+  --tag-safety:rgba(253,164,175,0.20);--tag-safety-ink:#fecaca;
+  --tag-trend:rgba(216,180,254,0.20);--tag-trend-ink:#e9d5ff;
+}}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+.page{max-width:1140px;margin:0 auto;padding:24px 28px 96px}
+@media (max-width:640px){.page{padding:16px 18px 72px}}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.masthead a.brand{display:inline-flex;align-items:center;text-decoration:none;color:inherit;outline:none}
+.masthead a.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.masthead svg.logo{height:48px;width:auto;display:block}
+.edition-meta{text-align:right;font-feature-settings:"tnum";font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.edition-meta strong{display:block;color:var(--ink);font-size:0.92rem;letter-spacing:0.18em}
+.filter-bar{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:36px}
+.filter-chip{font:inherit;font-size:0.72rem;letter-spacing:0.10em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.filter-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.filter-chip[aria-pressed="true"]{color:#15181c}}
+.filter-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filter-chip[disabled]{opacity:0.4;cursor:not-allowed}
+.filter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:24px 0 8px}
+@media (max-width:880px){.hero{grid-template-columns:1fr;gap:24px}}
+.hero-tags{margin-bottom:16px}
+.hero h1{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.1;letter-spacing:-0.02em;margin:0 0 20px}
+.hero .dek{font-size:1.08rem;line-height:1.55;color:var(--ink);margin:0 0 18px}
+.hero .kicker{font-size:0.82rem;color:var(--muted);font-feature-settings:"tnum";letter-spacing:0.02em;margin:0}
+.hero .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hero-art{width:100%;height:auto;aspect-ratio:480/320;display:block}
+.big-picture{display:grid;grid-template-columns:170px 1fr;gap:32px;padding:36px 0 20px;margin:36px 0 32px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.big-picture[hidden]{display:none}
+@media (max-width:640px){.big-picture{grid-template-columns:1fr;gap:14px}}
+.big-picture .label{font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.big-picture .label svg{display:block;margin-bottom:12px}
+.big-picture p{margin:0 0 12px;font-size:1.08rem;line-height:1.6}
+.big-picture p:first-of-type::first-letter{font-family:Georgia,serif;font-size:3.2rem;font-weight:700;float:left;line-height:0.92;padding:6px 10px 0 0;color:var(--accent)}
+.divider{display:flex;align-items:center;justify-content:center;margin:44px 0;color:var(--accent)}
+.section-label{font-size:0.76rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.section-label .count{color:var(--accent);font-feature-settings:"tnum";letter-spacing:0.12em}
+.section-title{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;letter-spacing:-0.01em;margin:0 0 28px}
+.rundown{display:flex;flex-direction:column;gap:0}
+.story{border-bottom:1px solid var(--rule);padding:22px 0}
+.story:first-of-type{border-top:1px solid var(--rule)}
+.story summary{display:grid;grid-template-columns:120px 1fr;gap:1.25rem;align-items:start;list-style:none;cursor:pointer}
+.story summary::-webkit-details-marker{display:none}
+.story.hero > summary,details#hero > summary{display:block}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tag{font-size:0.68rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:3px}
+.tag-tech{background:var(--tag-tech);color:var(--tag-tech-ink)}
+.tag-application{background:var(--tag-application);color:var(--tag-application-ink)}
+.tag-economic{background:var(--tag-economic);color:var(--tag-economic-ink)}
+.tag-policy{background:var(--tag-policy);color:var(--tag-policy-ink)}
+.tag-safety{background:var(--tag-safety);color:var(--tag-safety-ink)}
+.tag-trend{background:var(--tag-trend);color:var(--tag-trend-ink)}
+.story .headline{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:1.4rem;line-height:1.2;margin:2px 0 4px;letter-spacing:-0.01em}
+.story .kicker{font-size:0.82rem;color:var(--muted);font-feature-settings:"tnum";margin:0}
+.story .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.story .teaser{margin:6px 0 6px;color:var(--ink);font-size:0.98rem;line-height:1.55}
+.story .expand-control{display:inline-block;font-size:0.75rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;color:var(--accent);padding:5px 0;margin-top:2px}
+.story .expand-control::after{content:"Read in full  \25BE"}
+.story[open] .expand-control::after{content:"Collapse  \25B4"}
+.story .full-content{opacity:0;transform:translateY(-4px);transition:opacity 180ms ease,transform 180ms ease;padding-top:8px}
+.story[open] .full-content{opacity:1;transform:none;padding-top:16px}
+.story .full-content p{margin:0 0 14px;font-size:1.0rem;line-height:1.65}
+.story .full-content h4{font-family:Georgia,serif;font-size:1.02rem;margin:16px 0 6px}
+.story .full-content .pull-quote{margin:16px 0;padding:6px 16px;border-left:3px solid var(--accent);font-style:italic;color:var(--ink);font-size:1.02rem;line-height:1.5}
+.story .full-content .pull-quote cite{display:block;font-style:normal;font-size:0.82rem;color:var(--muted);margin-top:6px;letter-spacing:0.02em}
+.story .full-content .partial{font-size:0.82rem;color:var(--muted);font-style:italic;margin:8px 0 0}
+.story .source-footer{margin:14px 0 0;font-size:0.85rem}
+.story .source-footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.story-thumb{width:120px;height:80px;display:block;background:var(--card);border-radius:2px}
+@media (max-width:600px){.story summary{grid-template-columns:1fr;gap:10px}.story-thumb{width:100%;height:auto;aspect-ratio:320/80;max-height:88px}}
+.colophon{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:0.82rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.colophon a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="../index.html" aria-label="Apollo AI News — home">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Apollo AI News">
+      <g transform="translate(4, 4)" stroke="#c2410c" stroke-linecap="round">
+        <g fill="none" stroke-width="2">
+          <line x1="28" y1="2" x2="28" y2="9"/><line x1="28" y1="47" x2="28" y2="54"/><line x1="2" y1="28" x2="9" y2="28"/><line x1="47" y1="28" x2="54" y2="28"/><line x1="9.5" y1="9.5" x2="14" y2="14"/><line x1="42" y1="42" x2="46.5" y2="46.5"/><line x1="46.5" y1="9.5" x2="42" y2="14"/><line x1="9.5" y1="46.5" x2="14" y2="42"/>
+        </g>
+        <circle cx="28" cy="28" r="14" fill="none" stroke-width="2"/><circle cx="28" cy="28" r="5" fill="#c2410c" stroke="none"/>
+      </g>
+      <g transform="translate(76, 0)" fill="currentColor">
+        <text x="0" y="34" font-family="Georgia,'Times New Roman',Charter,serif" font-size="28" font-weight="700" letter-spacing="0.6">APOLLO</text>
+        <text x="0" y="54" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#c2410c">AI NEWS</text>
+      </g>
+    </svg>
+  </a>
+  <div class="edition-meta"><strong>Daily</strong>2026-12-02</div>
+</header>
+
+<nav class="filter-bar" aria-label="Filter stories by tag">
+  <button class="filter-chip" data-filter="all" aria-pressed="true">All &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="tech" aria-pressed="false">Tech &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="application" aria-pressed="false">Application &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="economic" aria-pressed="false">Economic &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="policy" aria-pressed="false">Policy &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="safety" aria-pressed="false">Safety &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="trend" aria-pressed="false">Trend &middot; <span class="count">0</span></button>
+  <span class="filter-status" aria-live="polite"></span>
+</nav>
+
+<main>
+<details class="story hero" id="hero" data-tags="tech application" open>
+<summary>
+  <div class="hero">
+    <div>
+      <div class="tag-row hero-tags"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+      <h1>Amazon opens Ergo, a 1.1-trillion-parameter sparse MoE, and pairs it with an SRAM inference chip hitting 2,200 tokens per second.</h1>
+      <p class="dek">AWS re:Invent Tuesday opened with a sparse mixture-of-experts open-weights model called Ergo, 1.1 trillion total parameters with 55 billion active per token, a 1-million-token context, downloadable from Hugging Face under a license that charges nobody except model-as-a-service resellers crossing $20 million in revenue. Bedrock prices Ergo at $1 input and $3 output per million tokens, which undercuts closed-source competitors across the top brackets, and the standard tier runs over 400 output tokens per second on Trainium3. A limited-preview Turbo tier pairs Trainium3 for prefill with a new SRAM-based decode chip called Trainium3SR to reach 2,200 output tokens per second, a figure that is roughly 19 times Claude Opus 5.5's 115 tok/s and 45 times GPT-6 Astra's 49 tok/s in Artificial Analysis's max-effort pass. Ergo trails Kimi K3.1 Pro on eight of twelve benchmarks and leads it on four, with a benchmarked 14.3-minute, $1.41 average on Amazon's internal AI SWE suite, against Kimi's 21.7 minutes and $1.58.</p>
+      <p class="kicker">VentureBeat / CNBC · 2026-12-01 &middot; <a href="https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips" target="_blank" rel="noopener">Source ↗</a></p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 480 320" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hgnavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.34"/><stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.04"/></linearGradient>
+        <pattern id="hgmeshn" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 11 L22 11 M11 0 L11 22" stroke="#1e3a8a" stroke-width="0.4" stroke-opacity="0.18"/></pattern>
+      </defs>
+      <rect width="480" height="320" fill="url(#hgnavy)"/>
+      <rect width="480" height="320" fill="url(#hgmeshn)"/>
+      <g font-family="Georgia,serif" fill="#1e3a8a">
+        <text x="30" y="212" font-size="210" font-weight="700" letter-spacing="-12">2,200</text>
+      </g>
+      <g font-family="system-ui,sans-serif" fill="#1e3a8a">
+        <text x="30" y="242" font-size="13" font-weight="700" letter-spacing="2">OUTPUT TOKENS PER SECOND · TURBO · TRAINIUM3SR</text>
+      </g>
+      <g stroke="#1e3a8a" fill="none" stroke-width="1.3" opacity="0.72">
+        <path d="M300 48 L452 48 L452 92 L300 92 Z"/>
+        <text x="312" y="68" font-family="system-ui,sans-serif" font-size="10" letter-spacing="2" font-weight="700" fill="#1e3a8a">ERGO 1.1T · 55B ACTIVE</text>
+        <text x="312" y="82" font-family="system-ui,sans-serif" font-size="9" letter-spacing="1" fill="#1e3a8a" opacity="0.74">256 routed experts + 1 shared</text>
+        <path d="M300 104 L452 104 L452 148 L300 148 Z"/>
+        <text x="312" y="124" font-family="system-ui,sans-serif" font-size="10" letter-spacing="2" font-weight="700" fill="#1e3a8a">BEDROCK PRICE</text>
+        <text x="312" y="138" font-family="system-ui,sans-serif" font-size="9" letter-spacing="1" fill="#1e3a8a" opacity="0.74">$1 in · $3 out · $0.03 cached</text>
+        <path d="M300 160 L452 160 L452 204 L300 204 Z"/>
+        <text x="312" y="180" font-family="system-ui,sans-serif" font-size="10" letter-spacing="2" font-weight="700" fill="#1e3a8a">CONTEXT · CUTOFF</text>
+        <text x="312" y="194" font-family="system-ui,sans-serif" font-size="9" letter-spacing="1" fill="#1e3a8a" opacity="0.74">1M input · 128K out · June 2026</text>
+      </g>
+      <g font-family="system-ui,sans-serif" fill="#1e3a8a">
+        <text x="30" y="278" font-size="11" letter-spacing="3" font-weight="700">AWS RE:INVENT 2026 · DAY 2 KEYNOTE · LAS VEGAS</text>
+        <text x="30" y="296" font-size="10" letter-spacing="2" opacity="0.72">TRAINIUM3SR SRAM DECODE · TRAINIUM4 H2 2027 · $20M MaaS CAP</text>
+      </g>
+    </svg>
+  </div>
+</summary>
+<div class="full-content">
+<p>Carl Franzen's VentureBeat piece dropped at the Las Vegas re:Invent keynote Tuesday morning. Amazon introduced Ergo, a 1.1-trillion-parameter sparse mixture-of-experts transformer with 256 routed experts plus one shared expert per layer; eight routed experts plus the shared expert fire per token, for 55 billion active parameters. The context window is 1 million input tokens with a 128,000-token maximum output, and the base model holds a June 2026 knowledge cutoff. The Amazon Frontier Model Research team, now led by Pieter Abbeel after Rohit Prasad's December 2025 exit and David Luan's February 2026 departure, trained the base through an 11-month infrastructure effort. Amazon's own numbers claim 19.6x higher compute efficiency against Kimi K2 Base on held-out code and 5.9x on documents, not independently verified.</p>
+
+<p>The headline speed numbers come in two tiers. On Trainium3, Bedrock serves Ergo at over 400 output tokens per second. Turbo mode, in limited preview and still unpriced, pairs Trainium3 for prefill with a new SRAM-based decode chip called Trainium3SR to reach 2,200 output tokens per second. Artificial Analysis's current max-effort reading puts Claude Opus 5.5 at 115 tok/s, Gemini 4 Argon at 78, and GPT-6 Astra at 49. Standard Ergo therefore sits above 3x Opus 5.5, 5x Argon, and 8x Astra. Turbo multiplies the ratios past 19x Opus 5.5 and roughly 45x Astra.</p>
+
+<h4>Benchmarks: a half-win on open, a loss on closed</h4>
+
+<p>Ergo leads Kimi K3.1 Pro on four of twelve benchmarks: DeepSWE at 74.2 against Kimi 77.9 (Ergo also beats Opus 5.5 at 71.3 and GPT-6 Astra at 71.2), AutomationBench-AA at 70.0, FMR-Bench AI SWE at 65.4 against Kimi's 58.6, and FrontierSWE v2 at 31.5 against 29.3. Kimi wins the other eight, including Terminal-Bench 4.0 (Kimi 63.3, Ergo 46.2) and GDPval-AA (Kimi 89.0, Ergo 86.2). Closed models lead on the hard long-horizon tracks: Opus 5.5 takes FMR-Bench Ultra Long Horizon at 60.1 against Ergo 20.5, Terminal-Bench Science 0.1 at 61.2, Briefcase-AA 1.1 Elo at 1,797, and ProgramBench at 68.8. Amazon's internal AI SWE benchmark shows 14.3 minutes and $1.41 per task on average, which Amazon says is about 50 percent faster and 10 percent cheaper than Kimi K3.1 Pro at 21.7 minutes and $1.58.</p>
+
+<blockquote class="pull-quote">"We've designed Ergo to excel at enterprise agent and software development work." <cite>— Amazon Frontier Model Research, launch post</cite></blockquote>
+
+<p>Peter DeSantis, Senior VP leading AWS's unified foundational AI models, custom silicon and quantum computing group, framed the pitch for CNBC's Jordan Novet around enterprise access. Customers, he said, have "angst" about uncertainty on whether rules may block Chinese open-weight models or require disclosure of their use. "Will I even have access if I use a non-U.S. open-weight model in three months, six months?" Ergo, in that framing, is Bedrock's answer: a US-controlled open-weight option sold on Amazon's own silicon.</p>
+
+<h4>Downloads, license and the $20 million cap</h4>
+
+<p>Weights ship on Hugging Face in three precisions: MXFP4 at 626 GB, MXFP8 at 1.17 TB and BF16 at 2.22 TB. Day-one support covers SGLang, vLLM, Claude Code, Codex, OpenCode and Amazon's own Kiro. The license, the Amazon Ergo Open-Weights License, is free to run, fine-tune, modify, redistribute and embed in commercial products. The exception is Section 3: companies offering a model-as-a-service business with combined gross revenue over $20 million in any consecutive 12-month window must negotiate a separate written agreement with Amazon before offering Ergo. Internal deployments, academic research and SaaS vendors that embed Ergo in their own non-MaaS products are carved out. Exhibit A, the Acceptable Use Policy, bars illegal conduct, deception, spam, bypassing alignment and EU AI Act Article 6 high-risk deployments without human oversight. Section 4 bars using Ergo to reconstruct its training corpus.</p>
+
+<blockquote class="pull-quote">"People are a little sleeping on our silicon business. Think they'll be surprised." <cite>— Jeff Bezos, on X</cite></blockquote>
+
+<p>Bezos's X post the same morning marked the first time he has commented on an Amazon AI release in public since Anthropic's IPO in November. He also wrote that "Trainium4 on track for 10x the compute, 5x the memory bandwidth, and 2x the memory capacity of Trainium3." AWS CEO Matt Garman put a number on the manufacturing cadence: AWS installs an AI chip in its data centers every 14 seconds, with plans to deploy 2 million additional Nvidia GPUs over the next two years and Trainium4 available in the second half of 2027.</p>
+
+<h4>Trainium3SR: the decode chip Cerebras once owned</h4>
+
+<p>Peter DeSantis spoke to Data Center Knowledge about what Trainium3SR actually is. "This allows us to speed up token generation significantly. All of it runs on one fully integrated inference stack." Analyst Matt Kimball of Moor Insights & Strategy was blunter: "They were gapped in having an all-AWS solution, so it's significant from that perspective." AWS had previously relied on Cerebras for the decode side of disaggregated inference. Trainium3SR closes that gap in-house. Trainium3 handles prefill, the attention-heavy prompt processing step. Trainium3SR handles decode, the autoregressive output generation that benefits from SRAM bandwidth. Amazon plans to add capacity over the next few months and open Trainium3SR to other Bedrock models over time.</p>
+
+<p>The commercial frame CNBC drew is the China crackdown. Bedrock currently offers DeepSeek, MiniMax and Z.AI's open models from China, alongside proprietary Anthropic, OpenAI and SpaceX offerings. The Commerce Department's Nov 19 rule on remote access to advanced semiconductors and its Nov 25 Entity List additions of seven firms in Singapore, Malaysia and Thailand have left customers uncertain about Chinese model access through US clouds. An American open-weight option, sold on American chips, is Amazon's hedge on that question. Hugging Face CEO Clement Delangue, on X, called it "at the frontier for software engineering."</p>
+
+<p class="source-footer"><a href="https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<section class="big-picture" aria-label="Today's big picture">
+  <div>
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" role="presentation"><circle cx="20" cy="20" r="10" fill="none" stroke="#1e3a8a" stroke-width="1.6"/><circle cx="20" cy="20" r="3" fill="#1e3a8a"/></svg>
+    <div class="label">Big Picture</div>
+    <div style="font-size:0.82rem;color:var(--muted);margin-top:8px;letter-spacing:0.02em">Tuesday, 2026-12-01 UTC</div>
+  </div>
+  <div>
+    <p>Amazon opened Ergo, a 1.1-trillion-parameter sparse MoE with downloadable weights and a $20 million model-as-a-service cap, on Bedrock at $1 input and $3 output per million tokens, and ran its Turbo tier at 2,200 output tokens per second on a new SRAM-based decode chip called Trainium3SR. AWS Greenlight entered preview the same morning as an automated-reasoning service that converts plain-language policies into mathematical rules a solver checks against every possible agent action. AWS and Anthropic opened on-premises Claude via AWS AI Factories isolated by Nitro v7. AWS Context went generally available. Trainium4 arrives in the second half of 2027.</p>
+
+    <p>Nvidia used GTC Washington to show the Vera Rubin NVL72 Kyber Galaxy orbital rack codesigned with SpaceX at 72 Rubin GPUs and 36 Vera CPUs over NVLink in one-third the terrestrial footprint, the air-cooled Vera RTX PRO Server from Cisco, Dell, HPE and Lenovo for first-half 2027, and a prefill-plus-decode reference architecture with Cerebras CS-3. Groq 3 LPX hit full production at 256 LPUs and 128 GB SRAM per rack. Nemotron 4 Super ships early 2027. Nvidia and partners committed up to $500 billion in US advanced computing infrastructure, with Micron past $250 billion and Texas Instruments past $60 billion. Nvidia and AWS marked Vera Rubin's general availability on Amazon EC2.</p>
+
+    <p>Jensen Huang testified for more than eight hours in a closed-door House interview and told members he had not given sensitive information to Alice Huang; he testifies publicly before Senate Banking Thursday. On November 26 Nvidia had told Dell and Supermicro to stop shipping servers with its AI chips to Malaysia, Singapore, Thailand and Indonesia; Washington added seven Singapore, Malaysia and Thailand firms to the Entity List November 25. KERNEL raised $60 million at $600 million for AI agent browsers. NeuralGarage, out of Bengaluru, raised $3 million for a video-dubbing platform used by Yash Raj Films and Dharma Productions. Mistral Managed Agents, Perplexity's Code Quality Auditor and Claude Code v2.1.333 all shipped the same day. Astral's ty 1.0 is now OpenAI's default type checker with a median 24x speedup and a 73 percent peak-memory reduction. Hugging Face's Fall 2026 State of Open Source report put open coding models months behind Fable 5, and open science models well behind. Google began letting users keep Search history on while opting out of AI training. Act released an agentic messaging app called IO in limited English beta. The EU AI Act's Article 50 marking duty landed on the generative installed base Wednesday.</p>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <svg width="120" height="16" viewBox="0 0 120 16" role="presentation"><circle cx="30" cy="8" r="3" fill="#1e3a8a"/><circle cx="60" cy="8" r="3" fill="#1e3a8a"/><circle cx="90" cy="8" r="3" fill="#1e3a8a"/></svg>
+</div>
+
+<h2 class="section-label"><span>More Today</span><span class="count">28 stories · 2026-12-01 — 2026-12-02</span></h2>
+<h3 class="section-title">The rundown</h3>
+
+<div class="rundown">
+
+<details class="story" data-tags="tech safety">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.08)"/><rect x="18" y="18" width="84" height="12" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><rect x="18" y="34" width="84" height="12" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><rect x="18" y="50" width="84" height="12" fill="#1e3a8a" fill-opacity="0.22"/><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">RULES · PROOF · ENFORCE</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-safety">Safety</span></div>
+<h3 class="headline">AWS Greenlight brings automated reasoning to agent governance as a Kiro power and a plugin for Claude Code and Codex.</h3>
+<p class="kicker">The Register / Fortune · 2026-12-01 &middot; <a href="https://fortune.com/2026/12/01/aws-greenlight-automated-reasoning-ai-agents-shawn-bice-doctor-strange/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The service turns plain-language policies into mathematical rules checked by a solver against every possible sequence of agent actions. Approved rules execute in Strands Box outside the agent. Delta, ServiceNow, PwC, F5 and LoanLogics are named as prospective users; AWS says Delta serves 200 million customers a year.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Shawn Bice, AWS VP of AI services who rejoined AWS in May to lead its Automated Reasoning Group, opened Fortune's interview with the design claim. "So we know LLMs are probabilistic. Automated reasoning is deterministic." Greenlight pairs the two. Language models draft rules from plain English and from past agent traces. Automated reasoning then searches every possible call sequence in a session for one that breaks a rule, and if any exists, it surfaces as a counterexample; if none does, the rule holds.</p>
+
+<p>The architectural separation matters. Approved rules run outside the agent, in Strands Box, an open-source sandbox AWS maintains. The agent cannot see, modify or route around them. Greenlight integrates as a power for Amazon's Kiro coding tool and as a plugin for Claude Code and Codex. The official preview notice lists US East (N. Virginia, Ohio), US West (Oregon), Europe (Frankfurt, Ireland, Stockholm) and Asia Pacific (Sydney) as initial regions, and deploys policies to Amazon Bedrock AgentCore Gateway and Strands Box.</p>
+
+<blockquote class="pull-quote">"I think automated reasoning will be to AI what compute and storage were to cloud." <cite>— Shawn Bice, AWS VP</cite></blockquote>
+
+<p>Delta Air Lines frames the practical pitch. AWS cites Delta's 200-million-customer-per-year scale and a scenario where a refund agent can cancel, refund or change a ticket, and an airline-written rule says no passenger is ever left stranded. ServiceNow, PwC, F5 and LoanLogics are named alongside as interested parties. Randy Julian, CEO of Indigo BioAutomation, added a scoping warning. Automated reasoning works best "where specifications are well-posed"; science and healthcare problems, where specifications are "extremely hard to write," are weaker fits. Bice himself: "there is no silver bullet." Greenlight covers only the "bounds" layer of AWS's "trust in depth" framework; scoping, identity and monitoring are separate layers.</p>
+
+<p class="source-footer"><a href="https://fortune.com/2026/12/01/aws-greenlight-automated-reasoning-ai-agents-shawn-bice-doctor-strange/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><rect x="14" y="20" width="36" height="40" fill="none" stroke="#1e3a8a" stroke-width="1.3"/><rect x="70" y="20" width="36" height="40" fill="none" stroke="#1e3a8a" stroke-width="1.3"/><text x="32" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a">AWS</text><text x="88" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a">DC</text><line x1="50" y1="40" x2="70" y2="40" stroke="#1e3a8a" stroke-width="1.6"/><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">NITRO V7 · CLAUDE · AI FACTORIES</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-application">Application</span><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">AWS and Anthropic open Claude for on-premises deployment through AWS AI Factories, isolated by Nitro v7.</h3>
+<p class="kicker">Emergent / mad robot · 2026-12-01 &middot; <a href="https://madrobot.blog/2026/12/01/claude-on-premises-aws-ai-factories/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Enterprises can run Claude inside their own data centers via AWS AI Factories, AWS's prefabricated managed-system product on Trainium chips or Nvidia GPUs. Nitro v7 is credited with isolating workloads so neither model provider nor AWS can read prompts, outputs or uploads. The pair also opens Claude Managed Agents for Amazon Bedrock inside customer infrastructure.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>AWS and Anthropic announced on Tuesday that Claude will run on customer-controlled hardware through AWS AI Factories, the managed on-premises product AWS introduced at re:Invent 2025. Amazon ships a prefabricated system into a customer's facility, including Trainium chips, Nvidia GPUs or a mix, and operates it through AWS tooling. The new piece is that Anthropic has agreed to deploy Claude through that channel.</p>
+
+<p>Amazon attributes Anthropic's assent to Nitro v7, the new generation of its hypervisor hardware. Nitro v7 is credited with isolating workloads so that neither the model provider (Anthropic) nor AWS itself can access the enterprise's prompts, outputs or uploaded files. The guarantee is a cryptographic hardware boundary rather than a policy promise, which is the point Amazon markets to regulated buyers in finance, healthcare and government. For Anthropic, this is the first time Claude has been available outside AWS's own data centers.</p>
+
+<blockquote class="pull-quote">"AWS will for the first time allow Claude to run in customers' data centers." <cite>— tafs.uz headline, paraphrasing the joint announcement</cite></blockquote>
+
+<p>Alongside on-premises Claude, the two companies opened Claude Managed Agents for Amazon Bedrock, letting enterprises run Claude-backed agents inside their own AWS infrastructure. Availability dates, regional rollout and pricing are not yet public. The announcement is described as a forthcoming offering, with customer pilot engagements beginning near-term. For AWS the move pairs cleanly with the day's Ergo and Greenlight launches: a US-controlled open-weight model, a formal-methods governance layer and the top closed-source frontier model, all on Amazon silicon, all runnable in a customer's building.</p>
+
+<p class="source-footer"><a href="https://madrobot.blog/2026/12/01/claude-on-premises-aws-ai-factories/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><circle cx="60" cy="40" r="26" fill="none" stroke="#1e3a8a" stroke-width="1.2" stroke-dasharray="2 2"/><g fill="#1e3a8a"><circle cx="60" cy="14" r="2.4"/><circle cx="86" cy="40" r="2.4"/><circle cx="60" cy="66" r="2.4"/><circle cx="34" cy="40" r="2.4"/><circle cx="78" cy="22" r="1.8"/><circle cx="78" cy="58" r="1.8"/><circle cx="42" cy="22" r="1.8"/><circle cx="42" cy="58" r="1.8"/></g><text x="60" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1e3a8a">72</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">ORBITAL VERA RUBIN NVL72</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Nvidia Kyber Galaxy puts a Vera Rubin NVL72 in orbit with SpaceX at 72 Rubin GPUs and 36 Vera CPUs over NVLink.</h3>
+<p class="kicker">StorageReview · 2026-12-01 &middot; <a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The orbital rack, codesigned with SpaceX for an on-orbit data center, matches the terrestrial NVL72 GPU and CPU counts in one-third the volume, with single-event-upset recovery, radiation tolerance, low-outgassing materials and a cableless design. Workloads are inference and satellite data processing. No launch date; SpaceXAI's first Starmind satellite uses an optimized NVL72.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Harold Fritts filed the StorageReview piece from GTC Washington. Kyber Galaxy is Nvidia's name for an orbital rack design codesigned with SpaceX, part of a broader Nvidia Space Computing effort. The design connects 72 Rubin GPUs and 36 Vera CPUs over NVLink, the same count as the terrestrial Vera Rubin NVL72 rack, in roughly one-third the volume. Engineering specifics listed: radiation tolerance, single-event-upset recovery, low-outgassing materials and a cableless design. Operationally, the rack would integrate with SpaceX solar-powered satellites, using liquid-cooling loops and deployable radiators.</p>
+
+<p>Target workloads are two: inference and satellite data processing. Doing inference in orbit skips the earth-to-orbit round trip for satellite-collected imagery, climate and reconnaissance workloads. Nvidia has not announced a launch date or availability for Kyber Galaxy. SpaceXAI separately said earlier this quarter that its first Starmind AI satellite would be based on an optimized Vera Rubin NVL72 system, which this new design appears to formalize.</p>
+
+<blockquote class="pull-quote">"The system delivers the compute density of its terrestrial counterpart in one-third the size." <cite>— Nvidia statement, per StorageReview</cite></blockquote>
+
+<p>The announcement lands against physicist pushback on space-compute proposals over heat dissipation and the FCC's November authorization of up to one million SpaceX Starmind satellites, which drew immediate concern from astronomers. Nvidia's Kyber Galaxy is a design, not an on-pad asset. A paired item at the same event matters more for near-term customers: Amazon announced Vera Rubin's general availability on Amazon EC2 the same morning, which puts the terrestrial version in revenue production ahead of Google Cloud and Oracle Cloud Infrastructure.</p>
+
+<p class="source-footer"><a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><rect x="14" y="26" width="92" height="28" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><g fill="#1e3a8a"><rect x="22" y="34" width="12" height="12"/><rect x="38" y="34" width="12" height="12"/><rect x="54" y="34" width="12" height="12"/><rect x="70" y="34" width="12" height="12"/><rect x="86" y="34" width="12" height="12"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">RTX PRO · MGX · H1 2027</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Nvidia Vera RTX PRO Server for agent workloads arrives in H1 2027 from Cisco, Dell, HPE and Lenovo.</h3>
+<p class="kicker">StorageReview · 2026-12-01 &middot; <a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The air-cooled MGX system pairs Vera CPUs with RTX PRO 6000 Blackwell Server Edition GPUs, ConnectX-9 SuperNICs and BlueField-4 DPUs in 2U and 4U form factors with two or eight GPUs. Nvidia claims up to 200x the performance of CPU-only x86 servers on CUDA-X agent workloads. Dell says cuDF-accelerated Spark ran TPC-DS up to 5.84x faster.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>The Vera RTX PRO Server is a new line of MGX systems aimed at enterprise agent workloads, due from Cisco, Dell Technologies, HPE and Lenovo starting in the first half of 2027. The spec sheet pairs Vera CPUs, RTX PRO 6000 Blackwell Server Edition GPUs, ConnectX-9 SuperNICs and BlueField-4 DPUs, available in 2U and 4U form factors with two or eight GPUs, paired with Spectrum-X Ethernet and high-performance storage inside Nvidia's Reference Architecture for Data Processing.</p>
+
+<p>Nvidia's performance claim is up to 200x faster than x86 CPU-only servers for agents running CUDA-X applications, with a separate claim of up to 100x more queries than traditional workflows. The company did not name the specific systems or workloads used for the comparison, which StorageReview flagged. Dell published a related datapoint from its own testing: cuDF-accelerated Spark ran TPC-DS up to 5.84x faster, a number that is both larger than the typical GPU-accelerated analytics result and specific enough to audit later.</p>
+
+<p>The frame is agentic workloads at enterprise scale. An air-cooled MGX box that pencils out against x86 on serial-heavy agent code and then connects over Spectrum-X is Nvidia's hedge against the rise of Arm-native CPUs targeting the same workload, which Nuvacore (Coatue-led $200 million-plus round, closed Monday) is the clearest case of. The Vera RTX PRO Server argument is that Vera sits ahead of the Arm-based alternatives on the single-thread axis today and ships from four OEMs on an announced H1 2027 cadence.</p>
+
+<p class="source-footer"><a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><rect x="14" y="22" width="40" height="36" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><rect x="66" y="22" width="40" height="36" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><text x="34" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#1e3a8a">GB300</text><text x="86" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#1e3a8a">CS-3</text><line x1="54" y1="40" x2="66" y2="40" stroke="#1e3a8a" stroke-width="1.6"/><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">PREFILL ↔ DECODE · RDMA</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Nvidia and Cerebras publish a disaggregated inference reference design: GB300 for prefill, CS-3 for decode.</h3>
+<p class="kicker">StorageReview · 2026-12-01 &middot; <a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Nvidia Dynamo routes requests across the split. Cerebras KVPortal, running on Nvidia GPUs, moves KV cache between systems over RDMA on RoCE. The first version ships in Cerebras Cloud before year-end; customer data-center deployments have begun under a multi-year collaboration. Nvidia has a similar 2028 arrangement with Rebellions.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>The second Cerebras result of the day is a formal reference design for disaggregated inference: Nvidia GB300 NVL72 runs prefill, the attention-heavy prompt-processing phase; Cerebras CS-3 runs decode, where single-token latency dominates. The split is coordinated by Nvidia Dynamo for cache-aware routing, cache tiering and request scheduling. Cerebras KVPortal, which runs on Nvidia GPUs, moves KV cache between systems over RDMA on RoCE. The first version is slated to ship in Cerebras Cloud before the end of 2026, with customer data-center deployments already underway under a multi-year collaboration.</p>
+
+<p>The 2027 roadmap adds Nvidia Vera Rubin NVL72 and Cerebras CS-4 and CS-5, with NVLink Fusion, MGX integration and a finer per-layer split between attention and feed-forward stages under exploration. Nvidia has disclosed a similar planned arrangement with Rebellions, whose R200 NPU racks will handle decode starting in 2028. The pattern is clear: Nvidia is systematizing disaggregated inference as the default serving topology for frontier models, with three decode partners on named cadences, and AWS Trainium3SR providing the fourth (in-house) option.</p>
+
+<p>That matters for cost. Prefill and decode have different arithmetic intensity. Prefill is matrix-matrix compute-bound, suited to Nvidia's compute density. Decode is memory-bandwidth-bound and sees large gains from SRAM-based silicon like Cerebras or Trainium3SR. Splitting the two workloads across purpose-built silicon raises throughput per dollar and per watt enough that hyperscalers and frontier labs are standardizing on it. The Nvidia-Cerebras reference design lets any GB300 customer buy into the pattern without spinning the integration themselves.</p>
+
+<p class="source-footer"><a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><text x="60" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1e3a8a">5×</text><line x1="30" y1="56" x2="90" y2="56" stroke="#1e3a8a" stroke-width="1.4"/><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">NEMOTRON 4 SUPER · EARLY 2027</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Nvidia announces the Nemotron 4 open family; Super lands early 2027 with a claimed 5x throughput lift.</h3>
+<p class="kicker">Sulat / NVIDIA Investor · 2026-12-01 &middot; <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/default.aspx" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Nemotron 4 Super ships first, early 2027. Nvidia claims up to 5x higher throughput on coding, math and multilingual benchmarks without naming a baseline; parameter count, license and benchmark scores are unpublished. Ultra and Lightning versions follow. Separate 8-billion-parameter Nemotron 3.5 Decision for bounded-choice work launches mid-December.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Nvidia's open-model announcement at GTC Washington is, by design, light on spec. The Nemotron 4 family is named with three tiers: Super (first, early 2027), Ultra and Lightning, with no dates for the second and third. The only performance claim is that Super delivers "up to 5x higher throughput across coding, math and multilingual benchmarks," without a named baseline. Parameter counts, licenses and benchmark scores are not yet public. The Orca Router analysis the Sulat writeup cites notes that no public benchmark table exists for Nemotron 4.</p>
+
+<p>A separate model, Nemotron 3.5 Decision, is also set to land mid-December. It is an 8-billion-parameter model designed for choosing among defined options, an increasingly common agent subroutine (routing, tool-selection, policy-gated action-taking). Published scores from Nemotron 3.5 Super — SWE-bench Pro 51.78, Terminal-Bench 2.1 71.9, RULER-1M 81.0, all vendor-run — belong to that model, not Nemotron 4. CodonFM 5B (biology) and Alpamayo 2 Edge (autonomous-driving) are already available. A robotics variant of Alpamayo 2 Edge follows within days; GR00T 2 early access is coming soon. Nvidia also introduced Model Risk Bench for evaluating cybersecurity, data-protection, content, human-AI-interaction and bias properties.</p>
+
+<p>The strategic position is open-weights tiered below frontier closed-source models, serving enterprise and industry customers that need control over weights, fine-tuning and deployment. Compared to the Chinese open-weight stack (Qwen, Kimi, DeepSeek, GLM) and to Amazon's Ergo released the same morning, Nvidia's offering is less about raw capability on the open-model leaderboards and more about being the default open option for customers already running Nvidia's silicon stack end to end. The 5x throughput claim, when Nemotron 4 Super ships, will be audited on CUDA-hardware comparisons, which is where it is designed to look best.</p>
+
+<p class="source-footer"><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/default.aspx" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><g transform="translate(14, 22)"><rect x="0" y="0" width="92" height="36" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><g fill="#1e3a8a"><rect x="4" y="6" width="4" height="24"/><rect x="10" y="6" width="4" height="24"/><rect x="16" y="6" width="4" height="24"/><rect x="22" y="6" width="4" height="24"/><rect x="28" y="6" width="4" height="24"/><rect x="34" y="6" width="4" height="24"/><rect x="40" y="6" width="4" height="24"/><rect x="46" y="6" width="4" height="24"/><rect x="52" y="6" width="4" height="24"/><rect x="58" y="6" width="4" height="24"/><rect x="64" y="6" width="4" height="24"/><rect x="70" y="6" width="4" height="24"/><rect x="76" y="6" width="4" height="24"/><rect x="82" y="6" width="4" height="24"/></g></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">GROQ 3 LPX · 256 LPU · 128GB SRAM</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Nvidia Groq 3 LPX hits production at 256 LPUs and 128 GB of on-chip SRAM per rack.</h3>
+<p class="kicker">StorageReview · 2026-12-01 &middot; <a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">CrowdStrike, Cisco, Cloudflare, Fortinet, Palo Alto Networks and TrendAI are named deployers, reportedly running agent safety and security models up to 20x faster. Nvidia researchers used Groq 3 LPX to decode quantum error-correction codes 14x faster at 5x higher accuracy, a result that could reduce qubit requirements by about 20 percent.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Groq 3 LPX is the production version of the language-processing-unit rack Nvidia and Groq announced in March, now in full production at 256 LPUs and 128 GB of on-chip SRAM per rack. The customer list ships with the announcement: CrowdStrike, Cisco, Cloudflare, Fortinet, Palo Alto Networks and TrendAI, all running agent safety and security models — the pattern of inference deployment where decode latency determines service responsiveness.</p>
+
+<p>Nvidia's claim is up to 20x faster across these workloads. The CrowdStrike Falcon Guardian comparison, where decision models processed input up to 20x faster, is Nvidia's test. The comparison baseline is not named, which StorageReview flagged as the standard caveat on cross-architecture performance claims. That said, the LPU design's bandwidth advantage over GPUs on decode is widely replicated at this point, including through Cerebras CS-3 and Trainium3SR — Groq 3 LPX is Nvidia's own entry in the same category.</p>
+
+<p>The quantum result is the more surprising datapoint. Nvidia researchers applied Groq 3 LPX to quantum error-correction decoding, reporting up to 5x higher accuracy and 14x faster decoding. If that holds up in peer review, Nvidia estimates it could let quantum computers use roughly 20 percent fewer physical qubits per logical qubit, a meaningful reduction given that current fault-tolerant proposals need thousands of physical qubits per logical one. SC26 announcements included a related quantum-codesign platform with IBM and Fermilab. The Groq 3 LPX result is early, Nvidia-internal and not peer-reviewed, and belongs in that frame.</p>
+
+<p class="source-footer"><a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech safety">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><g stroke="#1e3a8a" fill="none" stroke-width="1.1"><circle cx="30" cy="40" r="8"/><circle cx="60" cy="24" r="8"/><circle cx="60" cy="56" r="8"/><circle cx="90" cy="40" r="8"/><line x1="37" y1="36" x2="53" y2="28"/><line x1="37" y1="44" x2="53" y2="52"/><line x1="67" y1="28" x2="83" y2="36"/><line x1="67" y1="52" x2="83" y2="44"/></g><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">OPENSHELL · CNCF · AGENT RUNTIME</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-safety">Safety</span></div>
+<h3 class="headline">Nvidia OpenShell adds Cisco, Databricks, IBM, Oracle, Palantir and Anthropic self-hosted Claude as the CNCF agent runtime.</h3>
+<p class="kicker">StorageReview · 2026-12-01 &middot; <a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">OpenShell is a CNCF-hosted agent runtime that controls agents from outside their runtime environment. Hundreds of organizations use it; named integrations include IBM Agent Identity with HashiCorp Vault, Oracle AI Agent Memory, Databricks Lakewatch and Unity Catalog, and Anthropic self-hosted Claude Managed Agents. VAST announced an Agent Sandbox Foundation Stack built on OpenShell.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>OpenShell started as an internal Nvidia tool and moved into the CNCF foundation as an open-source agent runtime. The GTC Washington update expands who runs on it and who has integrated it. Named deployments: Cisco, Databricks, EY, IBM, Nous Research, Palantir, Perplexity, Rockwell Automation, ServiceNow and Skild AI. New open-source extensions let organizations customize agent permissions for inference, tool use and system access from a central location outside the agent runtime.</p>
+
+<p>The integration list matters. IBM Agent Identity with HashiCorp Vault links agent-identity systems to enterprise secrets management. Oracle AI Agent Memory ties persistent agent memory into Oracle's identity and audit frameworks. Databricks Lakewatch and Unity Catalog bring agent-action logging into the lakehouse governance plane. Anthropic has committed to supporting self-hosted Claude Managed Agents through OpenShell, which is the complement to the AWS announcement earlier in the day: on-premises Claude via AWS AI Factories and open-standard governance via OpenShell. VAST announced its Agent Sandbox Foundation Stack built on OpenShell as a hardware-plus-governance bundle.</p>
+
+<p>Agent governance in late 2026 splits across three architectural levels: identity and auth at the top (IAM-for-agents and OpenShell), bounded action at the middle (AWS Greenlight, Model Risk Bench), and isolation at the bottom (Nitro v7, Strands Box). OpenShell occupies the middle level on the CNCF side. The strategic move is Nvidia donating a project that works across non-Nvidia stacks while keeping its best monitoring and attestation features connected to the Nvidia infrastructure and Fleet Intelligence tool it announced this week.</p>
+
+<p class="source-footer"><a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><text x="60" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1e3a8a">8h+</text><line x1="30" y1="56" x2="90" y2="56" stroke="#1e3a8a" stroke-width="1.4"/><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">HOUSE CLOSED-DOOR · SENATE THU</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-policy">Policy</span></div>
+<h3 class="headline">Huang testifies more than eight hours in closed-door House sessions and denies giving Alice Huang sensitive information.</h3>
+<p class="kicker">NBC News · 2026-12-01 &middot; <a href="https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Tuesday's closed-door, transcribed interview covered House Foreign Affairs, House Intelligence and the China select committee, with four members questioning Huang. Rep. Hakeem Jeffries said Huang "has not been as forthcoming as I think we would have liked." Nvidia general counsel Tim Teter follows Wednesday; Huang testifies publicly at Senate Banking Thursday, December 3.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Jensen Huang arrived at Capitol Hill in a Maybach with Paul, Weiss attorneys Melinda Haag and Walter Brown and sat for a closed-door, transcribed interview with three House committees on Tuesday. Only four members questioned him: the top Republican and top Democrat from each of the House Foreign Affairs Committee and the China Select Committee. By 5 p.m. ET, Foreign Affairs Chair Brian Mast told reporters he expected the session to continue for two more hours, putting the total over eight hours. Nvidia general counsel Tim Teter is scheduled to appear before the two committees Wednesday. Huang testifies publicly before the Senate Banking Committee on Thursday, December 3.</p>
+
+<blockquote class="pull-quote">"I do not believe that I ever provided sensitive or confidential information about Nvidia or anything else to Alice Huang." <cite>— Jensen Huang, Dec. 1 closed-door testimony</cite></blockquote>
+
+<p>Alice Huang, no relation to Jensen Huang, is a former Megaspeed executive US intelligence agencies suspect of acting as a Chinese spy. Huang said he never received a defensive intelligence briefing about her, acknowledged "serious mistakes in my personal life" and said he was unfaithful to his wife. He said Nvidia "has complied with all applicable export control and national security laws" and that he does not believe he or the company compromised national security.</p>
+
+<p>Rep. Hakeem Jeffries, who is expected to become House Speaker on January 3 when the new Congress convenes, said Huang "has not been as forthcoming as I think we would have liked" and told reporters the House would take a more aggressive approach starting then. Rep. Gregory Meeks reportedly told Huang he would need to reappear before the House in some form. Mast predicted Huang would likely invoke "executive privilege" to avoid some questions; a White House official denied the administration had directed him to do so. Speaker Johnson said Huang "has a lot to answer for." Trump credited his November 22 reinstatement of Huang with having "stop a market collapse."</p>
+
+<p class="source-footer"><a href="https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><g stroke="#1e3a8a" fill="none" stroke-width="1.1"><path d="M12 68 L36 44 L60 60 L84 36 L108 54"/><circle cx="36" cy="44" r="2" fill="#1e3a8a"/><circle cx="60" cy="60" r="2" fill="#1e3a8a"/><circle cx="84" cy="36" r="2" fill="#1e3a8a"/></g><text x="60" y="20" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" letter-spacing="2" fill="#1e3a8a" font-weight="700">MY · SG · TH · ID</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">NOV 26 · DELL · SUPERMICRO · STOP</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-policy">Policy</span><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Nvidia told Dell and Supermicro to stop shipping AI-chip servers to Malaysia, Singapore, Thailand and Indonesia on November 26.</h3>
+<p class="kicker">Asia Times · 2026-12-01 &middot; <a href="https://asiatimes.com/2026/12/smuggled-nvidia-chips-spur-us-curbs-fueling-chinas-ai-crunch" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The Financial Times reported the Nov 26 instruction, following a Nov 19 Commerce Department rule on remote access to advanced semiconductors that required export licenses for Malaysia, Singapore, Thailand, Indonesia and Brazil. Washington added seven Singapore, Malaysia and Thailand firms to the Entity List Nov 25. TSMC reportedly suspended advanced-chip orders from some Chinese designers on Nov 19.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Jeff Pao's Asia Times piece pulled the week's chip-controls thread into a single picture. The headline datapoint comes from the Financial Times: on November 26, Nvidia told partners Dell and Supermicro to stop shipping servers containing its AI chips to Malaysia, Singapore, Thailand and Indonesia. Earlier, on November 21, at least two of Nvidia's server partners had suspended shipments to Southeast Asian clients. The chain reaction follows the Commerce Department's November 19 rule, titled "Addressing Remote Access to Advanced Semiconductors," which requires export licenses for advanced chips shipped to Malaysia, Singapore, Thailand, Indonesia and Brazil, as well as to data centers elsewhere that supply large amounts of computing power to Chinese companies.</p>
+
+<p>Washington added seven companies in Singapore, Malaysia and Thailand to its Entity List on November 25 over suspected chip diversion. White House economic adviser Kevin Hassett said the US would tighten export controls on high-end semiconductors if it is confirmed that advanced chips reached China, and that sales of next-generation chips would face stricter reviews. "Those chips are actually soon going to be outdated," he added, characterizing the diversion window as time-limited. TSMC reportedly suspended some previously permitted advanced chip orders from Chinese designers on November 19; without a license, Chinese customers are generally limited to 28nm and 40nm processes.</p>
+
+<blockquote class="pull-quote">"Computing power is turning from a commodity into a strategic resource, allocated by rules rather than by the market." <cite>— Chen Ziyang, Beijing Zhonggai Online Media</cite></blockquote>
+
+<blockquote class="pull-quote">"In the past, the problem was that China could not buy foreign chips." <cite>— Liao Guiming, Fujian Zhongxun Securities</cite></blockquote>
+
+<p>The Pao writeup frames China's AI compute shortage as about to widen under the combined weight of the November 19 remote-access rule, the November 25 Entity List additions and the Nov 26 shipment stop to Southeast Asia. That's the policy context for Huang's Tuesday closed-door testimony. The House committees Huang spoke to Tuesday cover the same policy surface; Senate Banking on Thursday likely does too.</p>
+
+<p class="source-footer"><a href="https://asiatimes.com/2026/12/smuggled-nvidia-chips-spur-us-curbs-fueling-chinas-ai-crunch" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech trend">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><g fill="#1e3a8a"><rect x="14" y="28" width="12" height="36"/><rect x="30" y="18" width="12" height="46"/><rect x="46" y="38" width="12" height="26"/><rect x="62" y="22" width="12" height="42"/><rect x="78" y="48" width="12" height="16"/><rect x="94" y="30" width="12" height="34"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">CODE NEAR · SCIENCE FAR</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-trend">Trend</span></div>
+<h3 class="headline">Hugging Face Fall 2026 State of Open Source: open coding models months behind frontier, open science models far behind.</h3>
+<p class="kicker">Chenab Times / Hugging Face · 2026-12-01 &middot; <a href="https://thechenabtimes.com/2026/12/01/hugging-face-report-open-source-ai-models-rival-proprietary-systems-in-coding-lag-in-science/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">On DeepSWE mini software-engineering, GLM-5.3 and Kimi K3 resolve 69 percent of tasks; Claude Fable 5 resolves 70 percent; the leader is 74 percent. GLM-5.3 costs about 70 percent less per task than Fable 5. On Terminal-Bench-Science (70 workflows), DeepSeek V4.1 Flash 1017 scores 13 percent; GPT-6 Astra scores 63 percent; most open models score under 10 percent. Qwen3.8-27B took over 13,000 likes in its first month.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Hugging Face published its Fall 2026 State of Open Source report on November 30; the Chenab Times pickup landed December 1 with the same numbers. The headline: open models have caught up on coding and tool use, and open science is still far from the frontier. On DeepSWE mini, a software-engineering setup, GLM-5.3 and Kimi K3 both resolve 69 percent of tasks, against Claude Fable 5 at 70 percent and the leader at 74 percent. The cost separation is wider than the capability one: GLM-5.3 costs about 70 percent less per task than Fable 5, which is the real pressure on frontier-lab pricing.</p>
+
+<p>Science is the gap. On Terminal-Bench-Science, a 70-workflow science evaluation, DeepSeek V4.1 Flash 1017 scores 13 percent against GPT-6 Astra's 63 percent. Most open models score below 10 percent. That's a five-fold gap, structurally bigger than coding's few-point gap. Hugging Face's authors argue this reflects both training data (science domain data is still private or paywalled) and post-training evaluation (few open-model teams have the specialized annotator stacks frontier labs use).</p>
+
+<p>Platform numbers for Hugging Face itself: over 3 million public models, 1 million datasets, 1.5 million Spaces. About 2 million repositories were added in the first 10 months of 2026. Robotics and evaluation datasets grew 15x over the past year. Agent-tagged repositories were roughly one in seven new repositories on the Hub in September. Chinese labs dominate the most-liked open models — Qwen, Kimi and DeepSeek — and Qwen3.8-27B took over 13,000 likes on Hugging Face in its first month, a record pace for model uptake.</p>
+
+<p class="source-footer"><a href="https://thechenabtimes.com/2026/12/01/hugging-face-report-open-source-ai-models-rival-proprietary-systems-in-coding-lag-in-science/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><text x="60" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#1e3a8a">$60M</text><text x="60" y="56" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" letter-spacing="1.5" fill="#1e3a8a">SERIES B · $600M</text><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">LIGHTSPEED · ACCEL · YC</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+<h3 class="headline">KERNEL raises $60 million at a $600 million valuation to run cloud browsers for AI agents.</h3>
+<p class="kicker">The Next Web / Semafor · 2026-12-01 &middot; <a href="https://thenextweb.com/news/kernel-60m-series-b-lightspeed-ai-agent-browsers" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Catherine Jue and Rafael Garcia's year-old San Francisco startup, which keeps agents signed in across tasks and helps them past bot blockers, closed a Lightspeed-led Series B. Accel and Y Combinator followed; Refract.vc, Relational Capital, Lenny Rachitsky and Town's Jean-Denis Greze also joined. ARR has reportedly grown 50 percent month over month since January.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>J.D. Capelouto first reported the round for Semafor; KERNEL confirmed. Cristian Dina's Next Web writeup Tuesday afternoon runs the full breakdown. KERNEL, which runs cloud browsers specifically for AI agents, closed a $60 million Series B led by Lightspeed Venture Partners at a $600 million valuation, bringing total raised to $82 million including the $22 million seed-and-Series A from a year earlier. Existing investors Accel and Y Combinator followed; new investors include Refract.vc, Relational Capital and angels Lenny Rachitsky and Town CEO Jean-Denis Greze.</p>
+
+<p>The business is cloud browsers that keep agents logged in to user accounts across tasks and help them past bot blockers. KERNEL's open-source software works with major agent frameworks and computer-use models, and it supports agent payments through Stripe, Adyen, Visa and Shopify. Reported traction: 200 million browsers created for more than 4,000 customers, including Vanta, Vercel, Framer and Town. Annual recurring revenue has reportedly grown 50 percent month over month since January. The team is 26 people across San Francisco, New York, Cincinnati and Seattle.</p>
+
+<blockquote class="pull-quote">"Every agent eventually needs to use the internet, and the internet was built for people." <cite>— Catherine Jue, KERNEL CEO</cite></blockquote>
+
+<blockquote class="pull-quote">"I just can't see a world in which agentic commerce on the web isn't massive." <cite>— Anoushka Vaswani, Lightspeed partner</cite></blockquote>
+
+<p>Jue founded KERNEL in 2025 after leading forward-deployed engineering at Cash App. Co-founder Rafael Garcia, CTO, previously co-founded the edtech company Clever. Use-of-funds: agent identity and logins, site access, monitoring, payments, and hiring in sales and engineering. Agent-browser plumbing is one of the thinnest layers of the agent stack; KERNEL's round puts a $600 million price on being the dominant one at the point where agents start to buy things from websites humans used to use.</p>
+
+<p class="source-footer"><a href="https://thenextweb.com/news/kernel-60m-series-b-lightspeed-ai-agent-browsers" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><text x="60" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#1e3a8a">$3M</text><text x="60" y="58" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.5" fill="#1e3a8a">SERIES A · BENGALURU</text><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">VISUALDUB · DRAMA · YRF · DHARMA</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-economic">Economic</span><span class="tag tag-application">Application</span></div>
+<h3 class="headline">NeuralGarage raises $3 million Series A to scale a dubbing-and-post AI used by Yash Raj and Dharma.</h3>
+<p class="kicker">Urgent News / Inc42 · 2026-12-01 &middot; <a href="https://urgent.news/2026/12/01/neuralgarage-raises-3-mn-to-take-its-ai-video-models-to-global-studios" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The Bengaluru studio closed about ₹27.5 Cr led by Navam Capital and co-led by Exfinity Ventures. VisualDub synchronizes actors' lip and jaw movements to dubbed dialogue; DRAMA lets filmmakers rewrite facial expressions and emotional delivery after shooting. 100-plus clients; more than a billion seconds of content a year; 50 to 60 percent annual growth.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>NeuralGarage, the Bengaluru-based generative-video startup, closed a $3 million Series A on December 1, about ₹27.5 Cr. Navam Capital led; Exfinity Ventures co-led. The company builds two products. VisualDub synchronizes actors' lip and jaw movements to dubbed dialogue across languages, a long-standing pain point in international film and advertising; it has been used in Yash Raj Films' War 2 and Dharma Productions' Kesari Chapter 2. DRAMA, "Director-Ready Articulation Manipulation Algorithm," lets filmmakers adjust facial expressions and emotional delivery after shooting, without reshoots.</p>
+
+<p>Traction: over 100 clients, more than a billion seconds of content processed each year, and 50 to 60 percent annual growth. Use of funds splits roughly 60 to 65 percent on technology — research, engineering, product — with the balance going to marketing, sales expansion and industry events. The pitch is global studio rollout, with India as the staging market where Bollywood's multi-language dubbing economics give the product a natural wedge.</p>
+
+<p>The deal sits inside a broader pattern of December 1 AI financings, from KERNEL's $60 million Series B at a $600 million valuation to tracked but less-confirmed deals including Eon's reported $250 million Series E at $7 billion and Reonic's reported $46 million Series B. India's startup market in particular has been in a reset after October's Rocket shutdown announcement; NeuralGarage's close is the week's second India-side AI financing, after Ripik.ai's reported $14 million for factory-AI.</p>
+
+<p class="source-footer"><a href="https://urgent.news/2026/12/01/neuralgarage-raises-3-mn-to-take-its-ai-video-models-to-global-studios" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><rect x="18" y="20" width="84" height="40" fill="none" stroke="#1e3a8a" stroke-width="1.3"/><circle cx="36" cy="40" r="4" fill="#1e3a8a"/><circle cx="60" cy="40" r="4" fill="#1e3a8a"/><circle cx="84" cy="40" r="4" fill="#1e3a8a"/><line x1="36" y1="40" x2="60" y2="40" stroke="#1e3a8a" stroke-width="1.4"/><line x1="60" y1="40" x2="84" y2="40" stroke="#1e3a8a" stroke-width="1.4"/><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">MISTRAL · MANAGED AGENTS</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Mistral Managed Agents enters public preview as a reliability layer on top of the Agents SDK.</h3>
+<p class="kicker">AI Native Foundation · 2026-12-01 &middot; <a href="https://ainativefoundation.org/global-ai-native-industry-insights-20261201-cursor-mistral-ai-perplexity-computer-more/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Built on Mistral's Agents SDK, Managed Agents targets production reliability issues like agents "crashing silently." A developer-advocate walkthrough shows building one with the SDK and running a Mistral Large 4-powered agent that handles a critical security flaw. The feature is in public preview and complements Agents SDK primitives.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Mistral AI quietly released Managed Agents on Tuesday as a public-preview feature of its Agents SDK. The pitch is operational: Mistral has watched its own and customer deployments fail quietly in production, agents stalling, drifting, or losing context mid-trajectory with no clear surface signal, and Managed Agents is the fix. It provides a reliability layer that wraps agents built with the SDK — restart semantics, observability, retry logic and bounded fallback — while leaving the agent definition itself unchanged.</p>
+
+<p>A companion video from Mistral developer advocate megaconfidence walks through the agent-components mental model, builds a sample agent with the SDK, and demonstrates a Mistral Large 4-powered agent handling a critical security flaw end to end. The example is explicit about the "crashing silently" failure mode: the agent repeatedly loops on a tool failure that isn't surfaced, Managed Agents surfaces it, and the retry/fallback chain recovers the trajectory.</p>
+
+<p>The release lands alongside AWS Greenlight (automated-reasoning policy enforcement outside the agent), Anthropic's Claude Managed Agents for on-premises and OpenShell deployment, and Perplexity's Code Quality Auditor. Mistral Managed Agents positions a European open-weights frontier lab inside the same frame, with a developer-first wrap around agent lifecycle rather than policy constraints. It is the kind of unglamorous production-reliability feature that becomes meaningful when customers start measuring agent success rate rather than demo quality.</p>
+
+<p class="source-footer"><a href="https://ainativefoundation.org/global-ai-native-industry-insights-20261201-cursor-mistral-ai-perplexity-computer-more/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><text x="60" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1e3a8a">66%</text><text x="60" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" letter-spacing="1.5" fill="#1e3a8a">COST CUT</text><text x="60" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" letter-spacing="1" fill="#1e3a8a">~$975K / YR</text><text x="60" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">PERPLEXITY · GEMINI</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+<h3 class="headline">Perplexity's Code Quality Auditor traces a 90-day Claude bill and projects a 66 percent cut.</h3>
+<p class="kicker">AI Native Foundation · 2026-12-01 &middot; <a href="https://ainativefoundation.org/global-ai-native-industry-insights-20261201-cursor-mistral-ai-perplexity-computer-more/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The Gemini-powered AI Teammate reviews AI-generated code for hidden configuration overrides, bugs and wasted tokens. In a demo, it traced three config leaks from a 90-day Claude API log to project a 66 percent annual-cost cut, about $975,000. It is now available on the web for all Perplexity Computer users.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Perplexity shipped Code Quality Auditor on Tuesday as the latest AI Teammate on Perplexity Computer, billed as a reviewer for AI-generated code repositories. The targets are hidden configuration overrides, bugs and wasted API tokens — the specific failure modes of agent-written codebases where the programmer isn't writing the mistakes, so the code review human isn't catching them either. Powering it is Google's Gemini (Perplexity has had Gemini and Claude available through its multi-provider stack since the November 17 Orchestrator launch).</p>
+
+<p>The demo is specific. The auditor traced three configuration leaks inside a 90-day Claude API spending log, each silently increasing per-call token count, and projected a 66 percent cut in annual cost, roughly $975,000. The savings estimate is the auditor's — not a measured realization — and will depend on whether the config fix survives subsequent agent writes. The quality of the demo rests on the "hidden" failures being structurally invisible to code owners who didn't write the code.</p>
+
+<p>The release is in step with Mistral Managed Agents and AWS Greenlight the same morning. All three products are responses to the operational-reliability gap in agent-generated and agent-run software. Managed Agents handles the agent's own failure modes. Greenlight bounds the agent's behavior. Code Quality Auditor reviews the agent's output. Together they put the agent's lifecycle under new layers of inspection without changing the model running underneath.</p>
+
+<p class="source-footer"><a href="https://ainativefoundation.org/global-ai-native-industry-insights-20261201-cursor-mistral-ai-perplexity-computer-more/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><rect x="14" y="20" width="92" height="40" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><text x="60" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1e3a8a">REVIEW.md</text><text x="60" y="56" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" letter-spacing="1" fill="#1e3a8a">v2.1.333</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">LOCAL · ROOT · DEFAULT BRANCH</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Claude Code v2.1.333 adds REVIEW.md-driven local reviews and lets one workflow agent stop while others continue.</h3>
+<p class="kicker">Munder &amp; Diffl'in / GitHub release · 2026-11-30 (2026-12-01 UTC) &middot; <a href="https://munderdiffl.in/blog/agent-tools-today-2026-12-01/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The release tags a change in behavior: /code-review now follows the root REVIEW.md on the repository's default branch for local reviews, Claude can stop one running agent of a workflow while others continue, and it continues after 30 seconds when git status stalls instead of waiting up to 10 minutes.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Anthropic tagged Claude Code v2.1.333 on November 30 at 22:30 UTC and the release notes landed in the December 1 UTC window. Three changes carry weight. First, /code-review in local mode now follows the root REVIEW.md on the repository's default branch, which standardizes review rules for teams running Claude Code against the same repo. The move brings local reviews in line with the AGENTS.md pattern now used by more than 1.4 million GitHub repositories and gives teams a durable surface for their own tooling and conventions.</p>
+
+<p>Second, workflow orchestration gained per-agent stop control. In the previous version, stopping a workflow stopped all running agents; now one agent can be halted while others continue. That matters for long-running multi-agent workflows where one agent has drifted or produced a bad artifact and the owner wants to swap it without restarting the whole pipeline. Third, the git status stall timeout dropped from up to 10 minutes to 30 seconds, after which Claude continues. That timeout change ships quietly but reduces an annoyance that had been pushing active-coding teams to reboot sessions.</p>
+
+<p>Taken with Tuesday's Mistral Managed Agents, Perplexity Code Quality Auditor and AWS Greenlight, the shape of the agent stack this week is clear. Models are stabilized. Agent frameworks are stabilizing. Lifecycle, policy and observability are where most new product work is landing. Claude Code v2.1.333 is the smallest release of the four and the most immediate: the two million-plus developers already paying for it get faster git handling and a documented review workflow this week.</p>
+
+<p class="source-footer"><a href="https://munderdiffl.in/blog/agent-tools-today-2026-12-01/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><g stroke="#1e3a8a" fill="none" stroke-width="1.1"><circle cx="40" cy="40" r="10"/><circle cx="80" cy="40" r="10"/><line x1="50" y1="40" x2="70" y2="40"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">AWS CONTEXT · GRAPH · GA</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+<h3 class="headline">AWS Context goes generally available with free context-graph creation for agents.</h3>
+<p class="kicker">About Amazon · 2026-12-01 &middot; <a href="https://www.aboutamazon.com/aws-reinvent-news-updates" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Context connects to a customer's data and maps what the data means so agents can read the business before they act. Creation is free; policies deploy to Bedrock AgentCore Gateway and Strands Box. Alongside Context, AWS announced Continuum (end-to-end security for AI agents), DuckDB in Amazon Athena and an OpenAI enterprise partnership.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>AWS Context is the data-side companion to Greenlight. Where Greenlight constrains what agents may do, Context is what they read in order to do it. The product graph connects to a customer's existing data stores and maps what the data means in operational terms — which table is customer data, which field is a currency, which event constitutes a cancellation. Agents built in Kiro or deployed through AgentCore use that graph to reason about the business, which is the gap that has historically crashed enterprise agents that look great in demos and stall in deployment.</p>
+
+<p>Context creation is free, with payment tied to downstream Bedrock or AgentCore usage. Policies deploy to Amazon Bedrock AgentCore Gateway and Strands Box. GA replaces the preview that had been running since AWS announced Context at re:Invent 2025. The day-one announcement list also included Continuum, framed as end-to-end security for AI agents, DuckDB in Amazon Athena for lighter analytical workloads with planned EMR and Redshift integration, and an AWS–OpenAI enterprise partnership whose terms are still rolling out.</p>
+
+<p>The combined Tuesday release — Ergo, Trainium3SR, Greenlight, Context, Continuum, DuckDB in Athena, AI Factories with Anthropic Claude — is AWS's most consolidated AI product play since Bedrock launched. It positions AWS as the only cloud that bundles an open-weight model, a formal-methods governance layer, a data-mapping layer, hardware isolation and on-premises frontier closed-source Claude, all on in-house silicon. Google Cloud and Microsoft Azure have the competing pieces but not in one re:Invent-shaped package.</p>
+
+<p class="source-footer"><a href="https://www.aboutamazon.com/aws-reinvent-news-updates" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><rect x="14" y="20" width="36" height="40" rx="6" fill="none" stroke="#1e3a8a" stroke-width="1.3"/><rect x="70" y="20" width="36" height="40" rx="6" fill="none" stroke="#1e3a8a" stroke-width="1.3"/><text x="32" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a">IO</text><text x="88" y="46" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#1e3a8a">ACT</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">WHATSAPP · iMESSAGE · DEDICATED</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-application">Application</span></div>
+<h3 class="headline">Act launches IO, a messaging app pitched as a primary interface that executes tasks instead of chatting.</h3>
+<p class="kicker">PR Newswire / MyAllies News · 2026-12-01 &middot; <a href="https://news.apps.myallies.com/story/203387/act-launches-io-an-ai-driven-messaging-application-for-task-execution" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Act, which has raised $100 million, released IO on Tuesday. The app automates travel booking, document management and group planning, and reaches users through a dedicated app plus contacts on WhatsApp and iMessage. Limited English beta today; Spanish, French and German support is planned for early 2027.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Act, a startup backed by $100 million in prior financing, announced IO at 13:00 UTC on Tuesday through PR Newswire. The pitch is stripped of chatbot language: IO is described as "a primary interface for everyday life" that completes tasks rather than conversing about them. Named task categories: travel booking, document management, group planning. Act claims these go from day-level coordination time to minute-level.</p>
+
+<p>Access is through two channels. There's a dedicated IO app, and there's a contact-based mode on WhatsApp and iMessage: users save IO as a contact and message it like they would a friend who happens to be an agent. The second channel is the interesting one, because it lets Act piggy-back on messaging-app infrastructure that already owns the user's attention, without needing to ship or acquire a new one. Both Facebook Messenger (Meta Muse) and iMessage (OpenAI-style integrations) have had similar experiments; IO is the latest to test the pattern.</p>
+
+<p>Limited English beta opens Tuesday. Spanish, French and German support is expected in early 2027. The company has not named executives or published pricing. The pitch frames IO as a direct competitor to ChatGPT, Claude and Perplexity's own consumer surfaces, which is an aggressive position without a public benchmark. IO's practical bet is that typing requests into a familiar messaging thread, rather than a dedicated AI app, is where volumetric consumer agentic usage actually lives.</p>
+
+<p class="source-footer"><a href="https://news.apps.myallies.com/story/203387/act-launches-io-an-ai-driven-messaging-application-for-task-execution" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><text x="60" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1e3a8a">24×</text><line x1="30" y1="56" x2="90" y2="56" stroke="#1e3a8a" stroke-width="1.4"/><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">OPENAI PYTHON · ty 1.0 · 73% LESS MEM</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Astral ships ty 1.0 as OpenAI's default Python type checker with a median 24x speedup and 73 percent less peak memory.</h3>
+<p class="kicker">Simon Willison / Astral · 2026-12-01 &middot; <a href="https://simonwillison.net/2026/Dec/1/ty/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Astral released its Rust-based Python type checker as ready for production use. OpenAI reports a median 24x speedup and a 73 percent reduction in peak memory after migrating. ty has built-in Django support when django-types is installed. Simon Willison linked the release via Hacker News.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Astral, the company behind the ruff linter and the uv package manager, released ty 1.0 on Tuesday as a production-ready Python type checker. The two numbers that carry the announcement come from OpenAI's internal migration: a median 24x speedup and a 73 percent reduction in peak memory on many millions of lines of Python. OpenAI uses ty as its default type checker, which Astral says makes it the most widely-deployed type checker at OpenAI. Django support ships built in, provided django-types is installed alongside.</p>
+
+<p>Simon Willison's link post on the release, published at 9:53 PM UTC on Tuesday, picked the release up from Hacker News and surfaced it as the day's Python-ecosystem event. Astral has by now built out a complete Rust-based Python toolchain — ruff for linting, uv for package management, ty for type checking — all built around the thesis that the Python ecosystem can be rewritten in Rust for an order-of-magnitude performance lift without changing the developer surface. OpenAI's adoption numbers are the first large-scale case study for ty.</p>
+
+<p>The release lands alongside several other Simon Willison posts on the same day: Datasette 1.0a45 adds many-to-many relationship display and editing on table and row pages (12:04 AM Tuesday UTC); a late-evening Datasette Advent Day 1 video demonstrates streaming CSV imports in 1.0a46; an AT Protocol Spaces public-beta note went up at 8:48 PM; and a Josh Dunsterville quote at 4:10 PM Tuesday mocks the Cursor-to-Grok-Build rename. The density of the posting day reflects the actual density of the day in the Python and infrastructure-tooling corner of the ecosystem.</p>
+
+<p class="source-footer"><a href="https://simonwillison.net/2026/Dec/1/ty/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><rect x="14" y="20" width="40" height="22" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><rect x="66" y="20" width="40" height="22" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><rect x="14" y="48" width="40" height="22" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><rect x="66" y="48" width="40" height="22" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><line x1="54" y1="31" x2="66" y2="31" stroke="#1e3a8a" stroke-width="1.2"/><line x1="54" y1="59" x2="66" y2="59" stroke="#1e3a8a" stroke-width="1.2"/><line x1="34" y1="42" x2="34" y2="48" stroke="#1e3a8a" stroke-width="1.2"/><line x1="86" y1="42" x2="86" y2="48" stroke="#1e3a8a" stroke-width="1.2"/><text x="60" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">DATASETTE 1.0a45 · M2M EDITING</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Datasette 1.0a45 adds many-to-many relationship display and editing on table and row pages.</h3>
+<p class="kicker">Simon Willison · 2026-12-01 &middot; <a href="https://simonwillison.net/2026/Dec/1/datasette/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The 1.0a45 alpha ships UI for many-to-many relationships. A later December 1 Advent Day 1 video shows the 1.0a46 CSV import streamer bringing in 26,000 iNaturalist rows in the browser. Simon Willison released both on the same day.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Simon Willison pushed Datasette 1.0a45 at 12:04 AM UTC on Tuesday, adding display and editing for many-to-many relationships on table and row pages. Many-to-many relationships are the hardest-to-navigate structure in relational data for a general-purpose read/write UI — joins hide behind foreign-key chains, and standard tabular layouts don't surface them. Datasette's new UI closes one of the longest-standing feature gaps in the 1.0 track.</p>
+
+<p>Later the same day, at 11:59 PM UTC, Willison posted a video for "Large CSV imports in Datasette (Datasette Advent Day 1)." The demo shows 1.0a46's browser-based import, which streams CSV or TSV files of any size in batches. The example brings in 26,000 iNaturalist rows and then shows faceting against the imported data plus a new column reordering UI. CSV streaming into the browser-side SQLite WASM is the architectural detail: large imports no longer need a server round-trip.</p>
+
+<p>The Datasette Advent format is a year-end sprint Willison has used before to clear long-standing issues and ship small-but-opinionated features. Day 1 lands two of them. The combination with ty 1.0 earlier the same evening is one of the heaviest single publishing days on Willison's blog in 2026; it also closes out a full set of year-end Python-ecosystem maturity milestones — the stack is in a state where tooling updates move at a different cadence than model releases.</p>
+
+<p class="source-footer"><a href="https://simonwillison.net/2026/Dec/1/datasette/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><g stroke="#1e3a8a" fill="none" stroke-width="1.1"><rect x="14" y="20" width="92" height="40"/><path d="M14 40 L106 40"/><circle cx="34" cy="30" r="2" fill="#1e3a8a"/><circle cx="34" cy="50" r="2" fill="#1e3a8a"/><rect x="42" y="27" width="56" height="6" fill="none"/><rect x="42" y="47" width="56" height="6" fill="#1e3a8a"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">HISTORY ON · AI TRAIN OFF</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-policy">Policy</span></div>
+<h3 class="headline">Google separates Search history saving from AI training opt-out.</h3>
+<p class="kicker">MacRumors · 2026-11-30 (17:47 PST, 2026-12-01 UTC) &middot; <a href="https://www.macrumors.com/2026/11/30/google-search-history-ai-opt-out" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">A new control lets users keep Search Services History on while opting out of having their search activity used to train Google's generative AI models. The change rolls out globally in the Search Services History settings page over the coming months. Coverage includes Google Search, Maps, Shopping, Translate and News, including Google Lens searches, voice-search audio and uploaded content.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Juli Clover's MacRumors piece landed at 5:47 PM PST Monday, which falls inside the December 1 UTC window. Google's policy change: Search Services History can now remain on without Google using the search activity to train generative AI models. Before the change, users had a choice between turning history off entirely (losing personalization and recommendations) or allowing AI training. The new split toggles make the distinction explicit — history, and AI training, each independently controllable.</p>
+
+<p>Scope: Google Search, Maps, Shopping, Translate and News, including Google Lens searches, voice-search audio, Translate speaking-practice audio and uploaded content. Google's framing is that the split gives users "even more control" over their data. The rollout is global, in the Search Services History settings page, over the coming months.</p>
+
+<p>The policy change reverses a July 2026 revision that had allowed Google to train on users' Search activity unless users turned Search history off entirely. That revision generated pressure from privacy groups and news coverage, which MacRumors notes was partly driven by the AI clause being placed at the bottom of notification emails. The new separation closes the loudest complaint. It does not retroactively address the training that occurred during the five months the prior policy was in effect.</p>
+
+<p class="source-footer"><a href="https://www.macrumors.com/2026/11/30/google-search-history-ai-opt-out" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><text x="60" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#1e3a8a">$500B</text><text x="60" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" letter-spacing="1" fill="#1e3a8a">US AI BUILDOUT</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">MICRON $250B · TI $60B · FOXCONN</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-economic">Economic</span><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Nvidia and partners commit up to $500 billion in US advanced computing infrastructure.</h3>
+<p class="kicker">StorageReview · 2026-12-01 &middot; <a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Micron committed more than $250 billion across Idaho, New York and Virginia, supporting over 90,000 jobs. Texas Instruments committed more than $60 billion for seven chip plants in Texas and Utah. Foxconn's Houston plant will be the first to build DSX POD containers, which Nvidia says deploy on a prepared site in as little as 14 days.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>The Washington GTC backdrop tracked administration priorities. Nvidia and partners committed up to $500 billion in US advanced computing infrastructure, framed around AI-factory build-out, chip fabrication, networking and workforce development. Micron announced more than $250 billion across Idaho, New York and Virginia, supporting more than 90,000 jobs. Texas Instruments announced more than $60 billion for seven chip plants in Texas and Utah. The ratio between the semiconductor piece and the full stack is roughly three-to-two, which is distinct from the prior pattern where total announced spending was dominated by data-center real estate rather than silicon.</p>
+
+<p>Foxconn's Houston plant will be the first to build DSX POD containers, Nvidia's prefabricated AI-factory units that the company says can be deployed on a prepared site in as little as 14 days. The first containers are expected in early 2027. Wistron's Fort Worth factory added more than 500 jobs. Two new Nvidia workforce certifications — AI Power and Cooling Associate, and AI Rack and Interconnect Professional — open to US workers in parallel with the manufacturing build-out.</p>
+
+<p>The DSX AI Factory Platform links energy management with workload controls. Nscale reportedly cut GPU power consumption by 25 percent after a grid signal in early testing. Constellation Energy, ENGIE and Silicon Valley Power are collaborating on the platform. Northeastern University and Nvidia plan Colosseum 2.0 for 6G research. The spending ladder and workforce pipeline are the on-the-record infrastructure response to the Bank of England's November Financial Stability Report that named AI financing a systemic risk and to the Trump administration's manufacturing-reshoring push. It is also Nvidia's answer, in advance, to the Senate Banking testimony Thursday.</p>
+
+<p class="source-footer"><a href="https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><g stroke="#1e3a8a" fill="none" stroke-width="1.2"><circle cx="60" cy="40" r="22"/><circle cx="60" cy="40" r="14"/><circle cx="60" cy="40" r="6" fill="#1e3a8a"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">ARTICLE 50 · GENERATIVE · DEC 2</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-policy">Policy</span></div>
+<h3 class="headline">EU AI Act Article 50 marking duties for generative systems reach the installed base on December 2.</h3>
+<p class="kicker">Europe AI Regulation tracker · 2026-12-01 &middot; <a href="https://www.theleveragedyears.com/ai-regulation-news/europe-ai-regulation" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The AI Act's machine-readable marking duty for generative AI output, in effect since August 2026 for new systems, extends to the installed base on December 2. The Commission AI Office and national authorities share enforcement. The Digital Omnibus has deferred some high-risk duties to December 2027 and August 2028, under a wording EU trackers describe as unconfirmed.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>The EU AI Act's Article 50 marking duty is the obligation to make AI-generated output machine-readable so downstream systems can identify and process it as such. For new general-purpose AI systems placed on the EU market after August 2, 2026, the duty has been in force since then. Starting Wednesday, December 2, it extends to the installed base of generative AI systems that were already in service before the August 2 cutoff. The practical effect is that systems already operating in the EU must retrofit the marking or face enforcement.</p>
+
+<p>Enforcement is shared between the European Commission's AI Office and national authorities. The Commission's November 30 midday briefing included an "AI ACT - OpenAI / Anthropic: Q&A" item, which trackers read as a signal that scrutiny of the two labs is underway rather than as an announced enforcement action. Separately, the Digital Omnibus has deferred some high-risk AI Act duties to December 2027 and August 2028, under wording that EU trackers describe as unconfirmed; the deferrals do not affect Article 50's marking obligation.</p>
+
+<p>The deadline is the second of two generative-AI-specific dates built into the Act. The first, August 2, 2026, bound new systems. The second, December 2, 2026, binds the pre-existing ones. Enforcement actions in the coming weeks will test the Commission's ability to compel non-compliant deployments to retrofit. Given the state of the EU AI Act's compliance architecture, early enforcement will likely focus on labeled-generation duties and the largest providers rather than attempting broad market sweeps.</p>
+
+<p class="source-footer"><a href="https://www.theleveragedyears.com/ai-regulation-news/europe-ai-regulation" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="safety tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><g stroke="#1e3a8a" fill="none" stroke-width="1.2"><rect x="18" y="20" width="84" height="40"/><path d="M18 30 L102 30 M18 40 L102 40 M18 50 L102 50"/></g><circle cx="60" cy="40" r="5" fill="#1e3a8a"/><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">CONTINUUM · END-TO-END · AGENT</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-safety">Safety</span><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">AWS Continuum ships as end-to-end security for AI agents.</h3>
+<p class="kicker">About Amazon · 2026-12-01 &middot; <a href="https://www.aboutamazon.com/aws-reinvent-news-updates" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Announced alongside Greenlight, Context and the on-premises Claude channel, Continuum is AWS's framing for the full-stack agent security story: identity, bounded action, data isolation and monitoring, bundled as one product line. Named in the day's news updates; detailed spec not yet published.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Amazon introduced AWS Continuum on Tuesday as a new product line for "end-to-end security for AI agents," in the same day's announcement block as Greenlight, Context, Ergo and the on-premises Claude channel through AI Factories. The published description is thin by design: Continuum is an umbrella that bundles the agent-security surface that AWS has shipped as separate services. Identity (IAM for Agents), bounded action (Greenlight), data isolation (Nitro v7, Strands Box) and monitoring and attestation (telemetry hooks and logging) sit underneath it.</p>
+
+<p>The product-marketing claim is that running agents at enterprise scale is not a single-feature problem — it's a stack. The industry has been gravitating toward a layered defense model for months, and Continuum formalizes AWS's version of it. The practical question for buyers is whether Continuum charges separately or whether the component services remain individually billed with a Continuum-branded dashboard; AWS has not published that in the launch materials.</p>
+
+<p>The release lands in the same week Anthropic's Dario Amodei published "We Must Pace the Frontier, Part 2," which calls for government-licensed third-party testing of frontier models. Continuum is framed for post-deployment enterprise security rather than pre-release lab testing, but it is the kind of production-side instrumentation that, if standardized, would make the testing architecture Amodei proposes actually implementable at scale. Whether that connection is incidental or strategic, AWS's position after Tuesday is that the operator of the largest agent-deployment surface in the cloud also owns the leading governance and security product line for it.</p>
+
+<p class="source-footer"><a href="https://www.aboutamazon.com/aws-reinvent-news-updates" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><g stroke="#1e3a8a" fill="none" stroke-width="1.2"><path d="M14 60 Q30 20 60 40 T106 32"/></g><circle cx="106" cy="32" r="3" fill="#1e3a8a"/><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">MUON &gt; SGD · PRETRAINING · PROOF</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">"When and Why Muon Wins" posts the first complexity-theoretic proof that matrix-sign optimizers beat SGD in LLM pretraining.</h3>
+<p class="kicker">arXiv cs.AI · 2026-12-01 &middot; <a href="https://arxiv.org/list/cs.AI/new" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The paper (arXiv 2611.41906), highlighted in a December 1 arXiv digest, delivers a complexity-theoretic account of why Muon consistently beats standard SGD during LLM pretraining. The finding sits above the empirical case already established at Moonshot Kimi and elsewhere and gives the open-source optimizer-research track its most-cited result of the year.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>The December 1 arXiv digests surfaced "When and Why Muon Wins" as the Tuesday paper of record. The result delivers a complexity-theoretic account of when matrix-sign optimizers like Muon beat standard SGD during LLM pretraining and why they do so by a consistent margin. The paper formalizes conditions under which Muon's update rule, which uses the matrix sign function derived from matrix-norm minimization, gives provably better convergence rates than SGD on the loss landscapes typical in large-model pretraining. The empirical case had already been made at Moonshot Kimi, in frontier labs' internal work, and in the Nemotron team's reports; the formal case had been open.</p>
+
+<p>The theoretical interest is sharper than the practical. Optimizer choice is one of the few remaining knobs that frontier labs guard closely — Adam, AdamW, Lion, Shampoo, and Muon have each had their moment, and small efficiency gains compound over hundred-million-dollar training runs. A proof-level account of why one optimizer dominates another on a specific loss-landscape class means the next generation of pretraining optimizers can be designed from the theory rather than discovered empirically. It also lowers the risk for open-source labs committing a new training run to a specific optimizer.</p>
+
+<p>Adjacent December 1 arXiv papers caught in digests include "Millie 2," which claims to run a 177B-parameter model with a 1M-token context on a smartphone (arXiv 2611.41874), and work showing that linear probes trained on one LLM cannot reliably transfer to others (arXiv 2611.41870). Also on the Tuesday listings: Agent Weaver eXtreme, a framework for coordinating multiple LLMs that reports accuracy comparable to state-of-the-art frontier models at a fraction of their cost. These are self-reported claims from preprint abstracts and belong in that frame until independent runs appear.</p>
+
+<p class="source-footer"><a href="https://arxiv.org/list/cs.AI/new" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><rect x="14" y="26" width="92" height="28" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><rect x="22" y="34" width="12" height="12" fill="#1e3a8a"/><rect x="38" y="34" width="12" height="12" fill="#1e3a8a" fill-opacity="0.6"/><rect x="54" y="34" width="12" height="12" fill="#1e3a8a" fill-opacity="0.4"/><rect x="70" y="34" width="12" height="12" fill="#1e3a8a" fill-opacity="0.3"/><rect x="86" y="34" width="12" height="12" fill="#1e3a8a" fill-opacity="0.2"/><text x="60" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">14,191 LIKES · LIGHTRICKS LTX-2.5</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Lightricks LTX-2.5 leads trending Hugging Face models at 14,191 likes on December 1.</h3>
+<p class="kicker">GitHub news-radar digest · 2026-12-01 &middot; <a href="https://github.com/datnguyenquy94/news-radar/issues/1256" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">A GitHub trending-models digest for December 1 lists Lightricks' LTX-2.5 at 14,191 likes, with Qwen3.8-27B the most-liked pure language model. Hugging Face's Fall 2026 State of Open Source report (November 30) also cites Qwen3.8-27B passing 18,000 likes as the fastest uptake of any release to date.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>The trending-models digest for December 1 placed Lightricks' LTX-2.5 at the top at 14,191 likes, with Qwen3.8-27B the most-liked pure language model. Lightricks is the Israeli AI-video company behind the LTX-Video line; LTX-2.5 is a multi-modal video-generation update that has drawn contrary coverage over the past month, both for quality jumps and for the usual licensing and takedown arguments video-model teams face.</p>
+
+<p>Qwen3.8-27B's uptake curve is the more structurally interesting number. Hugging Face's own Fall 2026 State of Open Source report, released November 30, cited the model as passing 18,000 likes, which it called the fastest uptake pace for any model release on the platform. The Chenab Times writeup put the first-month tally at 13,000; the delta is a two-week window on a rapidly accruing counter. Either number is the fastest new-release pickup on the platform, which maps cleanly to the broader report's framing of Chinese labs leading open-model distribution.</p>
+
+<p>Digest-source caveats apply. The digest is an automated GitHub-issue summary rather than a Hugging Face publication, and the "likes" number drifts upward in real time. Independent audits of model rankings generally lag by hours to days. The direction of the signal — Lightricks and Qwen at the top of the trending surface on December 1 — is consistent with the broader Hugging Face data.</p>
+
+<p class="source-footer"><a href="https://github.com/datnguyenquy94/news-radar/issues/1256" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><rect x="14" y="24" width="36" height="32" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><rect x="60" y="24" width="46" height="32" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><text x="32" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a">VERA</text><text x="83" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a">RUBIN</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">AMAZON EC2 · GENERAL AVAILABILITY</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+<h3 class="headline">Nvidia and AWS take Vera Rubin to general availability on Amazon EC2.</h3>
+<p class="kicker">NVIDIA Newsroom · 2026-12-01 &middot; <a href="https://nvidianews.nvidia.com/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Nvidia's December 1 announcement tied Vera Rubin's GA to Amazon EC2 and framed it against agentic and physical AI. Amazon is first of the three major clouds to reach full GA on Rubin; Google Cloud and Oracle Cloud Infrastructure follow. The announcement sits alongside Tuesday's Vera Rubin NVL72 Kyber Galaxy orbital design.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Vera Rubin is Nvidia's platform name for the Rubin-generation GPU paired with the Vera CPU, introduced at GTC in March 2026. Tuesday's announcement marks the first GA on a major cloud: Amazon EC2. Google Cloud and Oracle Cloud Infrastructure have been running Vera Rubin in preview; their GA sits later in the quarter. The AWS GA notice was the opening item on Nvidia's December 1 newsroom page, alongside blog items from Kari Briski on open models, Justin Boitano on agent security, and Ian Buck on US-built AI factories and plans for orbit.</p>
+
+<p>Running Vera Rubin on EC2 at GA puts the highest-density Nvidia training and inference silicon currently available in production for AWS customers through the standard EC2 instance model. Pricing and instance-size options have not been itemized in the launch note. The combined pitch — Trainium3 and Trainium3SR for AWS-native inference, Vera Rubin on EC2 for Nvidia-stack workloads, and on-premises AI Factories for either — is AWS's cleanest multi-silicon story since it started building its own chips. It lets customers choose by workload rather than by cloud lock-in.</p>
+
+<p>A parallel line in the Nvidia announcement block is GeoNeMo, a toolkit for building geospatial agents, and a Genesis Mission expansion for fusion-energy research, both tied to Nvidia's "open models change software development" framing. The practical effect of Tuesday is that the cloud-side silicon competition between Nvidia Rubin and AWS Trainium3SR now runs under the same cloud roof, on the same day, for the first time.</p>
+
+<p class="source-footer"><a href="https://nvidianews.nvidia.com/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(30,58,138,0.06)"/><rect x="18" y="20" width="84" height="40" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><text x="60" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a">GROK</text><text x="60" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#1e3a8a">BUILD</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" letter-spacing="2" fill="#1e3a8a" opacity="0.7">3-10× FASTER · LESS MEMORY</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+<h3 class="headline">Grok Build (ex-Cursor) rewrite reports 3x to 10x speedup and less memory.</h3>
+<p class="kicker">AI Native Foundation · 2026-12-01 &middot; <a href="https://ainativefoundation.org/global-ai-native-industry-insights-20261201-cursor-mistral-ai-perplexity-computer-more/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The rebranded Cursor product shipped a from-scratch rewrite that SpaceXSI says runs 3 to 10 times faster and uses less memory than the prior build. The December 7 cutover of @cursor to @build mentions in Slack and GitHub remains on calendar. SpaceXSI closed the $60 billion acquisition in August.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>SpaceXSI's December 1 update on the Grok Build rebrand was the first performance claim since Monday's product-line consolidation. The rewrite from scratch reportedly runs 3 to 10 times faster than the prior Cursor incarnation and uses less memory, with the Agents Window the primary beneficiary. The claim comes from the company; independent benchmarks have not yet appeared. For Cursor's professional-developer base, the two metrics that matter most are agent-session responsiveness and memory headroom during long-horizon coding sessions, both of which the prior Cursor had been criticized for in late-2026 Hacker News threads.</p>
+
+<p>The December 7 cutover of @cursor to @build in Slack, GitHub, Linear and Jira integrations remains on schedule. Teams that use Cursor in those contexts have one week to update their mentions. A smaller housekeeping detail buried in the Tuesday announcement: migration helpers for teams coming from Claude Code and OpenAI Codex sessions are shipped in the main build, which gives the rebranded product immediate on-ramps from both of its primary competitors.</p>
+
+<p>Simon Willison linked a Josh Dunsterville satirical quote mocking the rename at 4:10 PM UTC Tuesday. Dunsterville's post reads as commentary on brand-equity destruction — SpaceXSI paid $60 billion for Cursor's mindshare in August and burned it in a rename after four months — but the engineering-side bet is that the technical gains outweigh the lost brand. The December 7 cutover is the first test of whether existing customers follow the brand migration or fork workflows to competing products.</p>
+
+<p class="source-footer"><a href="https://ainativefoundation.org/global-ai-native-industry-insights-20261201-cursor-mistral-ai-perplexity-computer-more/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+</div>
+
+<footer class="colophon">
+<span>Apollo AI News · Daily · 2026-12-02 · Generated 2026-12-02 UTC</span>
+<span><a href="../index.html">← All editions</a></span>
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  const chips = document.querySelectorAll('.filter-chip');
+  const stories = document.querySelectorAll('details.story, details[id="hero"]');
+  const bp = document.querySelector('.big-picture');
+  const status = document.querySelector('.filter-status');
+  const countSummary = document.querySelector('.section-label .count');
+  const countSummaryBase = countSummary ? countSummary.textContent : '';
+  const total = stories.length;
+
+  function recountChips(){
+    chips.forEach(c => {
+      const tag = c.dataset.filter;
+      const n = tag === 'all' ? total
+        : [...stories].filter(s => (s.dataset.tags||'').split(/\s+/).includes(tag)).length;
+      const el = c.querySelector('.count');
+      if(el) el.textContent = n;
+      if(tag !== 'all' && n === 0){ c.setAttribute('disabled','disabled'); }
+    });
+  }
+
+  function applyFilter(filter){
+    if(bp) bp.hidden = (filter !== 'all');
+    let visibleNonHero = 0;
+    stories.forEach(s => {
+      const tags = (s.dataset.tags||'').split(/\s+/);
+      const match = filter === 'all' || tags.includes(filter);
+      if(match){
+        s.removeAttribute('hidden');
+        if(s.id !== 'hero') visibleNonHero++;
+      } else {
+        s.setAttribute('hidden','hidden');
+      }
+    });
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === filter ? 'true' : 'false'));
+    if(countSummary){
+      const match = countSummaryBase.match(/^\d+/);
+      if(match){
+        const suffix = countSummaryBase.slice(match[0].length);
+        countSummary.textContent = visibleNonHero + suffix;
+      } else {
+        countSummary.textContent = visibleNonHero + ' stories';
+      }
+    }
+    const label = filter === 'all' ? 'All stories' : filter.charAt(0).toUpperCase() + filter.slice(1);
+    if(status) status.textContent = 'Showing ' + visibleNonHero + (filter==='all'?' stories':' of ' + total + ' stories — ' + label);
+    const hash = filter === 'all' ? '' : '#filter=' + filter;
+    if(location.hash !== hash) history.replaceState(null, '', hash || location.pathname);
+  }
+
+  chips.forEach(c => c.addEventListener('click', e => {
+    if(c.hasAttribute('disabled')) return;
+    applyFilter(c.dataset.filter);
+  }));
+
+  recountChips();
+  const initial = (location.hash.match(/filter=([a-z]+)/)||[])[1] || 'all';
+  applyFilter(initial);
+})();
+</script>
+</body>
+</html>
