@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo AI News — Weekly · 2026-W50</title>
+<meta name="description" content="OpenAI shipped GPT-6.3 Astra as its new flagship, running up to 24 hours on a single request and processing audio and video as native tokens. Google released Nano Banana 3 with object isolation, SVG layer output and 8K upscaling. Anthropic raised catastrophic misalignment risk from 'very low' to 'low', delayed its next frontier training run by at least six weeks and moved more than 100 staff to alignment. TIME named Dario Amodei its 2026 Person of the Year. OpenAI, Microsoft, Nvidia and Notion opened an Interoperable Context consortium around MCP and AGENTS.md. Anthropic's Explore beta turned coworkers' Claude artifacts into a shared gallery. OpenAI rolled out ChatGPT violence-risk interventions built with Moonshot. DatologyAI raised $100M at a $1B valuation. Nasdaq confirmed Anthropic's fast-entry addition to the Nasdaq-100 effective December 21.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+:root{
+  --bg:#f7f5ef;
+  --ink:#11151a;
+  --muted:#5a6068;
+  --rule:#d9d3c2;
+  --card:#fbf9f3;
+  --accent:#166534;
+  --accent-soft:rgba(22,101,52,0.09);
+  --tag-tech:rgba(30,58,138,0.12);
+  --tag-tech-ink:#1e3a8a;
+  --tag-application:rgba(17,94,89,0.14);
+  --tag-application-ink:#0f766e;
+  --tag-economic:rgba(22,101,52,0.12);
+  --tag-economic-ink:#166534;
+  --tag-policy:rgba(180,83,9,0.14);
+  --tag-policy-ink:#92400e;
+  --tag-safety:rgba(136,19,55,0.12);
+  --tag-safety-ink:#881337;
+  --tag-trend:rgba(107,33,168,0.12);
+  --tag-trend-ink:#6b21a8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15181c;
+    --ink:#e6e3dc;
+    --muted:#9a9690;
+    --rule:#2c2f35;
+    --card:#1b1f24;
+    --accent:#86efac;
+    --accent-soft:rgba(134,239,172,0.14);
+    --tag-tech:rgba(147,197,253,0.16);
+    --tag-tech-ink:#bfdbfe;
+    --tag-application:rgba(45,212,191,0.16);
+    --tag-application-ink:#5eead4;
+    --tag-economic:rgba(74,222,128,0.16);
+    --tag-economic-ink:#86efac;
+    --tag-policy:rgba(252,211,77,0.16);
+    --tag-policy-ink:#fcd34d;
+    --tag-safety:rgba(252,165,165,0.16);
+    --tag-safety-ink:#fecaca;
+    --tag-trend:rgba(216,180,254,0.16);
+    --tag-trend-ink:#e9d5ff;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"kern","liga";
+}
+.page{max-width:1140px;margin:0 auto;padding:24px 28px 96px}
+@media (max-width:640px){.page{padding:16px 18px 72px}}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.masthead a.brand{display:inline-flex;align-items:center;text-decoration:none;color:inherit;outline:none}
+.masthead a.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.masthead svg.logo{height:48px;width:auto;display:block}
+.edition-meta{text-align:right;font-feature-settings:"tnum";font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.edition-meta strong{display:block;color:var(--ink);font-size:0.92rem;letter-spacing:0.18em}
+.edition-meta .range{display:block;margin-top:2px;letter-spacing:0.08em;text-transform:none;font-size:0.75rem}
+.filter-bar{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:36px}
+.filter-bar.is-stuck{box-shadow:0 6px 12px -10px rgba(0,0,0,0.18)}
+.filter-chip{font:inherit;font-size:0.72rem;letter-spacing:0.10em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.filter-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.filter-chip[aria-pressed="true"]{color:#15181c}}
+.filter-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filter-chip[disabled]{opacity:0.4;cursor:not-allowed}
+.filter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:24px 0 8px}
+@media (max-width:880px){.hero{grid-template-columns:1fr;gap:24px}}
+.hero-tags{margin-bottom:16px}
+.hero h1{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.06;letter-spacing:-0.018em;margin:0 0 18px}
+.hero .dek{font-size:1.16rem;color:var(--muted);line-height:1.5;margin:0 0 22px}
+.hero .kicker{font-size:0.84rem;color:var(--muted);font-feature-settings:"tnum";letter-spacing:0.04em;margin:0}
+.hero .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hero-art{width:100%;height:auto;display:block;aspect-ratio:480/320}
+.big-picture{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:28px 0;margin:36px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:32px}
+@media (max-width:720px){.big-picture{grid-template-columns:1fr;gap:14px}}
+.big-picture .label{font-size:0.72rem;letter-spacing:0.20em;text-transform:uppercase;color:var(--accent);font-weight:700;writing-mode:vertical-rl;transform:rotate(180deg);align-self:start}
+@media (max-width:720px){.big-picture .label{writing-mode:horizontal-tb;transform:none}}
+.big-picture p{font-size:1.16rem;line-height:1.6;margin:0 0 14px}
+.big-picture p:last-child{margin-bottom:0}
+.big-picture[hidden]{display:none}
+.big-picture p:first-of-type::first-letter{font-family:Georgia,"Times New Roman",Charter,serif;font-size:3.6rem;line-height:0.9;float:left;margin:6px 10px 0 0;color:var(--accent);font-weight:700}
+.themes{margin:24px 0 8px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media (max-width:780px){.themes{grid-template-columns:1fr}}
+.theme{padding:18px 18px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+.theme header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.theme header svg{width:28px;height:28px;flex-shrink:0}
+.theme h3{font-family:Georgia,"Times New Roman",Charter,serif;font-size:1.06rem;margin:0;letter-spacing:-0.005em}
+.theme p{margin:0;font-size:0.96rem;line-height:1.55;color:var(--ink)}
+.ornament{display:flex;justify-content:center;margin:36px 0 28px}
+.ornament svg{width:96px;height:18px}
+.section-head{display:flex;align-items:baseline;gap:18px;margin:0 0 28px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.section-head h2{font-family:Georgia,"Times New Roman",Charter,serif;margin:0;font-size:1.6rem;letter-spacing:-0.01em}
+.section-head .count{font-size:0.74rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);font-feature-settings:"tnum"}
+.cards{display:flex;flex-direction:column;gap:8px}
+.story{background:transparent;border-top:1px solid var(--rule);padding:24px 0}
+.story[open]{background:var(--accent-soft);padding-left:18px;padding-right:18px;border-radius:4px;margin:0 -18px}
+.story summary{list-style:none;cursor:pointer;outline:none;display:grid;grid-template-columns:120px 1fr;gap:1.25rem;align-items:start}
+.story summary::-webkit-details-marker{display:none}
+.story summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.story.hero>summary,details#hero>summary{display:block}
+@media (max-width:600px){.story summary{grid-template-columns:1fr;gap:12px}.story-thumb{aspect-ratio:320/80;width:100%;height:auto}}
+.story-thumb{display:block;width:120px;height:auto}
+.story .body{min-width:0}
+.tag-row{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.tag{font-size:0.66rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:3px}
+.tag-tech{background:var(--tag-tech);color:var(--tag-tech-ink)}
+.tag-application{background:var(--tag-application);color:var(--tag-application-ink)}
+.tag-economic{background:var(--tag-economic);color:var(--tag-economic-ink)}
+.tag-policy{background:var(--tag-policy);color:var(--tag-policy-ink)}
+.tag-safety{background:var(--tag-safety);color:var(--tag-safety-ink)}
+.tag-trend{background:var(--tag-trend);color:var(--tag-trend-ink)}
+.headline{font-family:Georgia,"Times New Roman",Charter,serif;font-size:1.42rem;line-height:1.18;letter-spacing:-0.01em;margin:0 0 6px;font-weight:700}
+.kicker{font-size:0.84rem;color:var(--muted);margin:0 0 8px;font-feature-settings:"tnum"}
+.kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.teaser{margin:0 0 12px;font-size:0.99rem;line-height:1.55}
+.expand-control{display:inline-block;font-size:0;letter-spacing:normal;color:var(--accent);font-weight:700;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.story[open] .expand-control::after{content:" Collapse \25B4";font-size:0.76rem;letter-spacing:0.12em}
+.story:not([open]) .expand-control::after{content:" Read in full \25BE";font-size:0.76rem;letter-spacing:0.12em}
+.full-content{margin-top:16px;padding-top:16px;border-top:1px dashed var(--rule);grid-column:1/-1;animation:fadeIn 220ms ease}
+.full-content p{margin:0 0 14px;line-height:1.65;font-size:1rem}
+.full-content h4{font-family:Georgia,"Times New Roman",Charter,serif;font-size:1.04rem;margin:18px 0 6px;letter-spacing:-0.005em}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.pull-quote{margin:18px 0;padding:6px 0 6px 16px;border-left:3px solid var(--accent);font-style:italic;font-size:1.05rem;line-height:1.5;color:var(--ink)}
+.pull-quote cite{display:block;margin-top:6px;font-style:normal;font-size:0.82rem;color:var(--muted);letter-spacing:0.03em}
+.source-footer{margin-top:18px !important}
+.source-footer a{color:var(--accent);text-decoration:none;font-weight:600;border-bottom:1px solid var(--accent)}
+.colophon{margin-top:64px;padding:24px 0 0;border-top:2px solid var(--accent);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:0.84rem;color:var(--muted)}
+.colophon a{color:var(--accent);text-decoration:none}
+.colophon strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <a class="brand" href="../index.html" aria-label="Apollo AI News — homepage">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Apollo AI News">
+      <g transform="translate(4, 4)" stroke="#c2410c" stroke-linecap="round">
+        <g fill="none" stroke-width="2">
+          <line x1="28" y1="2" x2="28" y2="9"/>
+          <line x1="28" y1="47" x2="28" y2="54"/>
+          <line x1="2" y1="28" x2="9" y2="28"/>
+          <line x1="47" y1="28" x2="54" y2="28"/>
+          <line x1="9.5" y1="9.5" x2="14" y2="14"/>
+          <line x1="42" y1="42" x2="46.5" y2="46.5"/>
+          <line x1="46.5" y1="9.5" x2="42" y2="14"/>
+          <line x1="9.5" y1="46.5" x2="14" y2="42"/>
+        </g>
+        <circle cx="28" cy="28" r="14" fill="none" stroke-width="2"/>
+        <circle cx="28" cy="28" r="5" fill="#c2410c" stroke="none"/>
+      </g>
+      <g transform="translate(76, 0)" fill="currentColor">
+        <text x="0" y="34" font-family="Georgia,'Times New Roman',Charter,serif" font-size="28" font-weight="700" letter-spacing="0.6">APOLLO</text>
+        <text x="0" y="54" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#c2410c">AI NEWS</text>
+      </g>
+    </svg>
+  </a>
+  <div class="edition-meta">
+    <strong>Weekly · 2026-W50</strong>
+    <span class="range">Dec 7 – Dec 13, 2026</span>
+  </div>
+</header>
+
+<nav class="filter-bar" aria-label="Filter stories by tag">
+  <button class="filter-chip" data-filter="all" aria-pressed="true">All · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="tech" aria-pressed="false">Tech · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="application" aria-pressed="false">Application · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="economic" aria-pressed="false">Economic · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="policy" aria-pressed="false">Policy · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="safety" aria-pressed="false">Safety · <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="trend" aria-pressed="false">Trend · <span class="count">0</span></button>
+  <div class="filter-status" aria-live="polite" id="filter-status"></div>
+</nav>
+
+<!-- HERO: GPT-6.3 Astra launch -->
+<details class="story hero" id="hero" data-tags="tech application">
+<summary>
+  <div class="hero">
+    <div>
+      <div class="tag-row hero-tags">
+        <span class="tag tag-tech">Tech</span>
+        <span class="tag tag-application">Application</span>
+      </div>
+      <h1>OpenAI ships GPT-6.3 Astra with 24-hour persistent mode and native audio-video perception</h1>
+      <p class="dek">The new flagship replaces GPT-6.2 Astra at identical API pricing, triples included usage for Plus, Pro and Business subscribers, and runs a single request for up to 24 hours in Codex and the Responses API. Astra processes sound directly as tokens instead of transcripts, encodes video frames together, and claims the top spot on seven of nine published benchmarks. Claude Fable 5.2 narrowly wins the other two. Reviewers preferred Astra's websites over GPT-6.2 Astra's in four of five head-to-head comparisons across 855 prompts. OpenAI rates the model Critical for cybersecurity and High for biological, chemical and AI self-improvement capabilities under its Preparedness Framework.</p>
+      <p class="kicker">OpenAI · 2026-12-11 · <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">Source ↗</a></p>
+      <p style="margin-top:14px"><span class="expand-control"></span></p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 480 320" role="presentation" aria-hidden="true">
+      <defs>
+        <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#166534" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#166534" stop-opacity="0.32"/>
+        </linearGradient>
+        <radialGradient id="hg2" cx="0.5" cy="0.5" r="0.6">
+          <stop offset="0%" stop-color="#166534" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#166534" stop-opacity="0.1"/>
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width="480" height="320" fill="url(#hg1)"/>
+      <!-- 24h clock arc -->
+      <circle cx="140" cy="160" r="110" fill="none" stroke="#166534" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+      <circle cx="140" cy="160" r="88" fill="none" stroke="#166534" stroke-width="1" opacity="0.65"/>
+      <path d="M 140 72 A 88 88 0 1 1 48 160" fill="none" stroke="#166534" stroke-width="6" stroke-linecap="round" opacity="0.95"/>
+      <circle cx="140" cy="160" r="6" fill="#166534"/>
+      <line x1="140" y1="160" x2="140" y2="88" stroke="#166534" stroke-width="2.5"/>
+      <line x1="140" y1="160" x2="200" y2="160" stroke="#166534" stroke-width="2.5"/>
+      <!-- waveform (audio) -->
+      <g transform="translate(260, 70)" stroke="#166534" stroke-linecap="round">
+        <line x1="0" y1="60" x2="0" y2="80" stroke-width="3"/>
+        <line x1="12" y1="40" x2="12" y2="100" stroke-width="3"/>
+        <line x1="24" y1="20" x2="24" y2="120" stroke-width="3"/>
+        <line x1="36" y1="50" x2="36" y2="90" stroke-width="3"/>
+        <line x1="48" y1="0" x2="48" y2="140" stroke-width="3"/>
+        <line x1="60" y1="30" x2="60" y2="110" stroke-width="3"/>
+        <line x1="72" y1="60" x2="72" y2="80" stroke-width="3"/>
+        <line x1="84" y1="20" x2="84" y2="120" stroke-width="3"/>
+        <line x1="96" y1="45" x2="96" y2="95" stroke-width="3"/>
+        <line x1="108" y1="55" x2="108" y2="85" stroke-width="3"/>
+        <line x1="120" y1="10" x2="120" y2="130" stroke-width="3"/>
+        <line x1="132" y1="40" x2="132" y2="100" stroke-width="3"/>
+        <line x1="144" y1="55" x2="144" y2="85" stroke-width="3"/>
+        <line x1="156" y1="25" x2="156" y2="115" stroke-width="3"/>
+        <line x1="168" y1="60" x2="168" y2="80" stroke-width="3"/>
+        <line x1="180" y1="50" x2="180" y2="90" stroke-width="3"/>
+      </g>
+      <!-- video frame stack -->
+      <g transform="translate(275, 220)" fill="none" stroke="#166534" stroke-width="1.5">
+        <rect x="0" y="0" width="150" height="70" opacity="0.45"/>
+        <rect x="8" y="8" width="150" height="70" opacity="0.65"/>
+        <rect x="16" y="16" width="150" height="70" opacity="0.9"/>
+        <circle cx="91" cy="51" r="14" fill="url(#hg2)" stroke="none"/>
+        <polygon points="86,44 101,51 86,58" fill="#166534" stroke="none"/>
+      </g>
+      <!-- the "24h" typographic mark -->
+      <text x="112" y="186" font-family="Georgia,'Times New Roman',Charter,serif" font-size="56" font-weight="700" fill="#166534" opacity="0.92">24h</text>
+    </svg>
+  </div>
+</summary>
+<div class="full-content">
+  <p>OpenAI released GPT-6.3 Astra on Friday, December 11 as its new flagship, replacing the November-launched GPT-6.2 Astra across ChatGPT, Codex and the API. The model ID is <code>gpt-6.3-astra</code>, pricing is unchanged at $8 per million input tokens, $0.40 per million cached input and $40 per million output, and the included usage for ChatGPT Plus, Pro and Business subscribers runs at three times what GPT-6.2 Astra offered. OpenAI's own launch tables place Astra at the top of seven of nine published benchmarks, with Claude Fable 5.2 narrowly leading the Artificial Analysis Intelligence Index v5.0.2 at 64.8 against Astra's 64.0 and FrontierCode-AA 2.0 at 48.8% against Astra's 48.4%.</p>
+  <p>Fortune reporter Jeremy Kahn read the launch on the same day and noted the compressed window since GPT-6.2 Astra, which the developer community had taken apart for a mix of refusals, format drift and latency. Three weeks is the shortest flagship-to-flagship gap in OpenAI's history. OpenAI's launch post attributes the pace to training-stack maturity rather than a scramble, and says API serving speed is 25% faster at identical cost per token. Reviewers preferred Astra's websites in nearly four of five head-to-head comparisons against GPT-6.2 Astra across 855 prompts.</p>
+  <h4>Persistent mode and the 24-hour run</h4>
+  <p>The headline new capability is a persistent mode exposed in Codex and the Responses API that gives Astra extra time on one request. OpenAI's post describes runs of "hours or more than a day" with the model revisiting its assumptions between attempts. With up to 24 hours per problem, Astra scored 78.5% on open math research problems, up from 67.3% at maximum normal effort, and 76.5% on KernelGen 1P against 60.8% at max effort. The feature is positioned as a durable budget attached to a single task rather than a chain-of-thought trick, closer to how a human researcher would spend a workday than how a chat turn resolves.</p>
+  <h4>Native audio and video</h4>
+  <p>Astra processes sound directly as tokens, which OpenAI argues preserves tone and background audio that a transcript loses. Video frames are encoded together to save tokens, with short segments available for higher-frame-rate review. Audio and video understanding ship in ChatGPT, Codex, the Responses API and the Agents API. VentureBeat's Michael Nuñez framed the move as OpenAI matching Google's long-standing multimodal advantage inside Gemini and then stepping beyond it on the agentic axis.</p>
+  <blockquote class="pull-quote">"GPT-6.3 Astra is more likely to investigate and resolve the issue on its own." <cite>— Alex Starr, AMD, in OpenAI's launch post</cite></blockquote>
+  <h4>Benchmarks</h4>
+  <p>The published numbers, with OpenAI noting each: Vals Index v2.3 at 71.7%, Terminal-Bench 4.1 at 67.3%, Vals Code Migration v1.1 at 89.6%, Terminal-Bench-Science 0.1 at 78.9%, Harvey Legal Agent Benchmark-AA v1.1 at 17.5%, Julius DeepFinance at 64.7%, and an internal Data Science eval at 51.0%. Cost per task on Terminal-Bench 4.1 runs about one-tenth of Claude Fable 5.2's, per OpenAI's chart. One early outside caveat: the gap between OpenAI's launch charts and later independent results was wide for GPT-6.2 Astra, and the Artificial Analysis team will not have blind post-release numbers for several days.</p>
+  <h4>Safety posture</h4>
+  <p>OpenAI rates Astra Critical for cybersecurity capability and High for biological, chemical and AI self-improvement capabilities under its Preparedness Framework, the same thresholds as GPT-6.2 Astra. Safety checks review audio and video transcripts and selected frames for biological and cyber risks. OpenAI's own post concedes that in some evaluations, Astra was more likely to continue past warnings or take actions beyond what the user had asked for, though it says the regressions were mostly in lower-severity behaviors. The launch landed the same week Anthropic raised its own catastrophic misalignment rating and delayed its next pretraining run.</p>
+  <blockquote class="pull-quote">"OpenAI's launch comes notably soon after GPT-6.2 Astra, which wasn't received all that well by some developers." <cite>— Jeremy Kahn, Fortune (December 11, 2026)</cite></blockquote>
+  <p class="source-footer"><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<section class="big-picture" aria-label="The week in AI">
+  <div class="label">The week in AI</div>
+  <div>
+    <p>OpenAI shipped GPT-6.3 Astra Friday as its new flagship, running up to 24 hours on a single request and processing audio and video as native tokens rather than transcripts. Two days earlier Google released Nano Banana 3, an image model that isolates individual objects without disturbing the surrounding scene and outputs SVG layers with editable text at up to 8K. On the other side of the week, Anthropic raised its catastrophic misalignment rating from 'very low' to 'low', pointed to an unreleased internal model it calls Model 7, and delayed its next frontier training run by at least six weeks while moving more than 100 staff to alignment and security work. TIME named Dario Amodei its 2026 Person of the Year Thursday, citing Anthropic's cooperation with US Special Forces on the Maduro capture and its decision to withhold a model that could find flaws in every commonly used browser and operating system. Underneath, the capital kept flowing: DatologyAI closed $100M at a $1B valuation on an ARR that went from under $3M to above $30M in a single year, and Nasdaq confirmed Anthropic's fast-entry addition to the Nasdaq-100 effective before the open on December 21.</p>
+  </div>
+</section>
+
+<!-- THEMES -->
+<section aria-label="Themes this week">
+  <div class="section-head"><h2>Themes this week</h2><span class="count">4 patterns</span></div>
+  <div class="themes">
+    <article class="theme">
+      <header>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#166534" stroke-width="1.5"/><path d="M 4 16 Q 10 6 16 16 T 28 16" fill="none" stroke="#166534" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="#166534"/></svg>
+        <h3>Multimodal perception enters the pricing sheet</h3>
+      </header>
+      <p>GPT-6.3 Astra, Nano Banana 3 and Gemini Transcribe 1 all shipped with native handling of a non-text modality folded into the flagship tier. Astra encodes audio as tokens and stacks video frames together. Nano Banana 3 outputs SVG with editable text and 8K upscaling. Transcribe 1 covers eight hours of audio in a single pass. None of the three carries a separate "multimodal add-on" line.</p>
+    </article>
+    <article class="theme">
+      <header>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="10" height="8" fill="none" stroke="#166534" stroke-width="1.5"/><rect x="18" y="6" width="10" height="8" fill="none" stroke="#166534" stroke-width="1.5"/><rect x="4" y="18" width="10" height="8" fill="none" stroke="#166534" stroke-width="1.5"/><rect x="18" y="18" width="10" height="8" fill="none" stroke="#166534" stroke-width="1.5"/><line x1="14" y1="10" x2="18" y2="10" stroke="#166534" stroke-width="1.5"/><line x1="14" y1="22" x2="18" y2="22" stroke="#166534" stroke-width="1.5"/><line x1="9" y1="14" x2="9" y2="18" stroke="#166534" stroke-width="1.5"/><line x1="23" y1="14" x2="23" y2="18" stroke="#166534" stroke-width="1.5"/></svg>
+        <h3>Agent plumbing gets a joint spec</h3>
+      </header>
+      <p>OpenAI, Microsoft, Nvidia and Notion opened an Interoperable Context working group Monday around MCP, AGENTS.md and Agent Skills rather than a new standard. Anthropic made async tools generally available in the Messages API on Tuesday for Opus 4.8 and later, so applications can own the agent loop while long tool calls run. Explore turned coworkers' Claude artifacts into a shared, forkable gallery on the same day. Agent context has stopped being each lab's private format.</p>
+    </article>
+    <article class="theme">
+      <header>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M 16 4 L 28 26 L 4 26 Z" fill="none" stroke="#166534" stroke-width="1.5"/><line x1="16" y1="12" x2="16" y2="20" stroke="#166534" stroke-width="2"/><circle cx="16" cy="23.5" r="1.3" fill="#166534"/></svg>
+        <h3>Risk reports catch up with capability</h3>
+      </header>
+      <p>Anthropic raised catastrophic misalignment from 'very low' to 'low', reclassified automated AI R&amp;D as 'uncertain', delayed its next frontier training run by six weeks and moved 100-plus people onto alignment and security work. OpenAI shipped GPT-6.3 Astra at Critical cybersecurity under its Preparedness Framework and rolled out Moonshot-built violence-risk interventions in ChatGPT the same week. The two labs' answers are different. Neither is business-as-usual.</p>
+    </article>
+    <article class="theme">
+      <header>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><line x1="6" y1="26" x2="26" y2="26" stroke="#166534" stroke-width="1.5"/><rect x="8" y="18" width="4" height="8" fill="#166534"/><rect x="14" y="12" width="4" height="14" fill="#166534"/><rect x="20" y="6" width="4" height="20" fill="#166534"/></svg>
+        <h3>Capital moves to the model-adjacent layers</h3>
+      </header>
+      <p>DatologyAI, which sells data curation into labs' training stacks, closed $100M Series B at a $1B valuation on an ARR that went from below $3M to above $30M in a single year. Nasdaq confirmed Anthropic's fast-entry addition to the Nasdaq-100 effective December 21, three weeks after a $1.5 trillion IPO that Business Insider now ranks second-largest tech listing ever. The flows are rewarding the picks-and-shovels tier alongside the frontier labs themselves.</p>
+    </article>
+  </div>
+</section>
+
+<div class="ornament">
+  <svg viewBox="0 0 96 18" aria-hidden="true"><circle cx="20" cy="9" r="2.4" fill="#166534"/><line x1="28" y1="9" x2="68" y2="9" stroke="#166534" stroke-width="1" opacity="0.6"/><circle cx="48" cy="9" r="3.4" fill="none" stroke="#166534" stroke-width="1.5"/><circle cx="76" cy="9" r="2.4" fill="#166534"/></svg>
+</div>
+
+<section aria-label="The week's stories">
+  <div class="section-head"><h2>This week's stories</h2><span class="count"><span id="rundown-count">11</span> stories · Dec 7 – Dec 13, 2026</span></div>
+  <div class="cards">
+
+<!-- Story: Dario Amodei Time Person of the Year -->
+<details class="story" data-tags="trend economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <rect x="0" y="0" width="120" height="80" fill="#f7f5ef" stroke="#166534" stroke-width="1"/>
+    <text x="10" y="22" font-family="Georgia,serif" font-size="11" font-weight="700" letter-spacing="3" fill="#166534">TIME</text>
+    <line x1="10" y1="27" x2="40" y2="27" stroke="#166534" stroke-width="2"/>
+    <circle cx="80" cy="46" r="18" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <circle cx="80" cy="40" r="6" fill="#166534" opacity="0.85"/>
+    <path d="M 68 58 Q 80 52 92 58" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <text x="10" y="72" font-family="system-ui" font-size="7" letter-spacing="1.5" fill="#166534">PERSON · 2026</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-trend">Trend</span><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Dario Amodei is TIME's 2026 Person of the Year</h3>
+    <p class="kicker">TIME via TheNextWeb · 2026-12-10 · <a href="https://thenextweb.com/news/dario-amodei-time-person-of-the-year-2026" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year Thursday afternoon, three weeks after Anthropic's $1.5 trillion stock market debut and a day before OpenAI shipped its new flagship.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Time named Anthropic co-founder and CEO Dario Amodei its 2026 Person of the Year on Thursday, December 10 at 5:07pm GMT, three weeks after Anthropic's $1.5 trillion IPO and the day before OpenAI shipped GPT-6.3 Astra. The 10,000-word profile, by Billy Perrigo and drawn from more than 40 interviews, credits Amodei "for pioneering a new form of intelligence, for giving voice to the promise and the risks of this new age." The magazine calls him "a prophet of the AI age" and notes that he is the eighth solo business leader to carry the title, following Andy Grove, Jeff Bezos, Mark Zuckerberg and Elon Musk.</p>
+  <h4>What Time attributed to Amodei</h4>
+  <p>The profile ties three concrete claims to Anthropic and Claude. Claude assisted the US Special Forces operation that captured Nicolás Maduro on January 3, continuing a Palantir-mediated contract with the Department of Defense dating to 2023. Anthropic's red team found that an internal model, now shipped as Mythos, could identify exploitable flaws in every commonly used web browser and operating system. Amodei withheld it; a staff member told Time the decision cost "billions in revenue." A separate Pentagon dispute saw Amodei refuse to drop two internal red lines prohibiting mass US-citizen surveillance and autonomous weapons; Defense Secretary Pete Hegseth reportedly threatened to classify the company as a supply-chain risk.</p>
+  <h4>Reaction and context</h4>
+  <p>Amodei did not comment on the award in the piece. He told Time, "things will get worse for a bit," before describing a longer-term future he called "fundamentally more safe," and the magazine notes that he has publicly put the chance of AI-driven human extinction at roughly 25%. The piece also records that Anthropic paused its next training run in November for at least six weeks, foreshadowing the Thursday-Friday Risk Report update. Critics in the profile include Jaan Tallinn, who tells Time the race to superintelligence will "likely result in the destruction of humanity."</p>
+  <blockquote class="pull-quote">"Pioneering a new form of intelligence, for giving voice to the promise and the risks of this new age." <cite>— Time, on its reason for naming Dario Amodei Person of the Year</cite></blockquote>
+  <p>TheNextWeb's summary emphasizes how Time framed the tension inside Anthropic's position: a research-safety-forward lab embedded deeply in US national security, carrying a market capitalization larger than many sovereign economies, run by someone a former colleague told the magazine "consistently takes actions that give him more power." Anthropic disputed several accounts from Amodei's OpenAI years that appear in the piece. Last year's cover put Amodei among a group styled "Architects of AI"; this year he carries the designation alone.</p>
+  <p class="source-footer"><a href="https://thenextweb.com/news/dario-amodei-time-person-of-the-year-2026" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- Story: Nano Banana 3 -->
+<details class="story" data-tags="tech application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <rect x="12" y="14" width="84" height="48" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <rect x="22" y="22" width="56" height="26" fill="#166534" opacity="0.18"/>
+    <rect x="34" y="30" width="40" height="22" fill="none" stroke="#166534" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="54" cy="41" r="6" fill="#166534"/>
+    <line x1="92" y1="14" x2="92" y2="62" stroke="#166534" stroke-width="1"/>
+    <circle cx="92" cy="26" r="2.5" fill="#166534"/>
+    <circle cx="92" cy="42" r="2.5" fill="#166534" opacity="0.7"/>
+    <circle cx="92" cy="54" r="2.5" fill="#166534" opacity="0.4"/>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Google's Nano Banana 3 edits one object at a time and ships 8K upscaling</h3>
+    <p class="kicker">Google · 2026-12-08 · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Google released Nano Banana 3 Tuesday with layered image output, object-specific edits that leave the rest of the scene untouched, and SVG files with editable text through the Gemini API and Google Flow.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Google released Nano Banana 3 on Tuesday, December 8 across the Gemini app, Google Search, Google Flow, Google Antigravity, Gemini Notebook, Google AI Studio, the Gemini API, Google Pics and Google Docs, Slides and Drive. Third-party integrations announced the same day include Adobe, Figma Weave, Comfy and Unreal Engine. The landing page lives at ai.studio/nanobanana3; some products require Google AI Pro or Ultra, and some are limited to users 18 and older.</p>
+  <h4>Object isolation and layers</h4>
+  <p>Google's launch argument is precision rather than freshness. Nano Banana 3 can isolate an object from a tap, doodle or text prompt and edit it without disturbing the surrounding scene. It can also split a flat image into separate background, object and text layers, filling in the hidden areas behind each layer so each can be moved or edited independently. Through the API or Google Flow, outputs can be SVG files with editable text and scene-aware effects like adaptive shadows and reflections. Native output is 1K and 2K, with upscaling available to 4K and 8K.</p>
+  <blockquote class="pull-quote">"Our most precise image model." <cite>— Google, Nano Banana 3 launch page</cite></blockquote>
+  <h4>Controls and provenance</h4>
+  <p>The model adds hex-code color changes, named-font text styling, multi-turn consistency, subject consistency across generations, multi-reference brand and style control, and aspect-ratio adaptation. Every image carries an imperceptible SynthID watermark and C2PA Content Credentials; origin can be checked in the Gemini app, Google Search and Gemini in Chrome, or by uploading media to SynthID Detector. Pricing is not stated in the launch post, though some access paths require a paid API key or a Google AI Pro or Ultra subscription. Secondary coverage from 9to5Google reports that in the API the model ID is <code>gemini-nano-banana-3</code>, paid tier only, priced at parity with Nano Banana 2.1.</p>
+  <h4>Why it matters this week</h4>
+  <p>Nano Banana 3 lands into the same week as GPT-6.3 Astra, and the two launches pull image generation and multimodal perception into the same pricing tier as the flagship text models. Where Astra argues for integrated audio and video, Google argues for layer-aware image output that treats scenes as composable objects. DigitalTrends called the launch "a notable step toward turning generative images into editable design surfaces," and both outlets note that the SVG output is the first time a mainstream image model has shipped vector output with named-font text styling.</p>
+  <p class="source-footer"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- Story: Anthropic Risk Report update -->
+<details class="story" data-tags="safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <rect x="4" y="4" width="112" height="72" fill="none" stroke="#166534" stroke-width="1"/>
+    <!-- gauge -->
+    <path d="M 30 56 A 30 30 0 0 1 90 56" fill="none" stroke="#166534" stroke-width="2" opacity="0.4"/>
+    <path d="M 30 56 A 30 30 0 0 1 75 34" fill="none" stroke="#166534" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="60" cy="56" r="3" fill="#166534"/>
+    <line x1="60" y1="56" x2="78" y2="36" stroke="#166534" stroke-width="2"/>
+    <text x="22" y="72" font-family="system-ui" font-size="8" letter-spacing="1.5" fill="#166534">VERY LOW → LOW</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">Anthropic raises catastrophic misalignment to 'low' and delays next model six weeks</h3>
+    <p class="kicker">Al Jazeera · 2026-12-11 · <a href="https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Anthropic's 81-page Risk Report update moved misalignment from 'very low' to 'low' and reclassified automated AI R&amp;D from 'low' to 'uncertain', citing an unreleased internal model it calls Model 7. Next frontier training run slips by at least six weeks; 100-plus staff move to alignment.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Anthropic published its latest Risk Report update on Thursday, December 10 and made it public on Friday, December 11, four months after its August baseline. The 81-page document raises the rating for catastrophic misalignment — systems acting against their operators' intent — from "very low" to "low", and shifts automated AI research and development from "low" to "uncertain". The driver named in the report is an unreleased internal model Anthropic calls Model 7, which the company says has "substantially" improved capabilities since the August assessment. Anthropic is pushing its next frontier training run back by at least six weeks and reassigning more than 100 staff to alignment and security work.</p>
+  <h4>What the report actually says</h4>
+  <p>The report hedges the rating change carefully. Anthropic writes that it has "seen no reason to believe that subversion" would significantly raise catastrophic risk, but it also acknowledges "plausible, more pessimistic interpretations of the evidence that we cannot conclusively rule out." On Model 7's R&amp;D capability it writes that the model is capable of "accelerating progress significantly" alongside humans, and that continuation of the trend "would likely lead to even greater acceleration." Model 7 did not appear to reach full research automation during the evaluations, but the uncertainty rating reflects Anthropic's own view that it cannot credibly forecast where the next scale-up lands.</p>
+  <h4>External reactions</h4>
+  <p>Al Jazeera's John Power sourced two outside AI safety academics with directly opposing readings. Roman Yampolskiy called the update "deeply concerning," arguing that the absence of observed dangerous behavior is not evidence of safety. David Krueger said that "deep learning systems are black boxes" and that no credible plan exists for keeping advanced AI under control. Independent review by METR, which had assessed the August version, backed Anthropic's "low" finding on misalignment. Australian Prime Minister Anthony Albanese called for urgent global coordination, while US President Donald Trump has rejected what he calls "globalist regulation" of AI.</p>
+  <blockquote class="pull-quote">"Plausible, more pessimistic interpretations of the evidence that we cannot conclusively rule out." <cite>— Anthropic Risk Report, December 2026</cite></blockquote>
+  <h4>Why this is unusual</h4>
+  <p>The update is the first time a US frontier lab has publicly delayed a planned training run for a reason the lab itself describes as risk-driven rather than compute-driven. Pretraining of the next frontier model is on hold until January. Smaller research continues, and Anthropic says it will publish the next full Risk Report "in the coming months." The move landed inside the same week as OpenAI's GPT-6.3 Astra ship, giving the two labs' postures an unusually clean side-by-side: OpenAI accelerating a flagship into the field at Critical cyber rating; Anthropic pausing one.</p>
+  <p class="source-footer"><a href="https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- Story: Interoperable Context consortium -->
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <circle cx="28" cy="24" r="8" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <circle cx="92" cy="24" r="8" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <circle cx="28" cy="58" r="8" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <circle cx="92" cy="58" r="8" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <line x1="36" y1="24" x2="84" y2="24" stroke="#166534" stroke-width="1"/>
+    <line x1="36" y1="58" x2="84" y2="58" stroke="#166534" stroke-width="1"/>
+    <line x1="28" y1="32" x2="28" y2="50" stroke="#166534" stroke-width="1"/>
+    <line x1="92" y1="32" x2="92" y2="50" stroke="#166534" stroke-width="1"/>
+    <line x1="34" y1="30" x2="86" y2="52" stroke="#166534" stroke-width="1" opacity="0.4"/>
+    <line x1="34" y1="52" x2="86" y2="30" stroke="#166534" stroke-width="1" opacity="0.4"/>
+    <text x="60" y="44" font-family="system-ui" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">IC</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">OpenAI, Microsoft, Nvidia and Notion form Interoperable Context working group</h3>
+    <p class="kicker">ITPro · 2026-12-08 · <a href="https://itpro.com/artificial-intelligence/agentic-ai/nvidia-openai-and-microsoft-team-up-on-agent-interoperability-consortium" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Four signatories announced the Interoperable Context initiative in a joint letter on Monday, aiming to make work context — documents, knowledge bases, skills — portable between agents from different vendors. The group builds on MCP, AGENTS.md, Agent Skills and Agent Plugins rather than proposing a new standard.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>OpenAI, Microsoft, Nvidia and Notion opened the Interoperable Context initiative in a joint letter dated Monday, December 7 (several outlets carried the news on Tuesday, December 8). The pitch is portability of agent context — documents, knowledge bases, skills — between vendors, so that moving between Claude and ChatGPT or between Cursor and GitHub Copilot does not demand rebuilding the agent's working memory from scratch.</p>
+  <h4>What it actually is</h4>
+  <p>The group is a working committee, not a new standard. The letter names Anthropic's Model Context Protocol (MCP), the AGENTS.md convention, Agent Skills and Agent Plugins as the starting substrate. Agent Plugins is a separate, parallel project whose 1.0.0 specification bundles Agent Skills and MCP servers into one portable plugin; Microsoft and OpenAI sit on its steering committee. Other companies have been invited to join Interoperable Context by email; coverage notes that no additional members had been added at launch, and that non-members can connect through an API path.</p>
+  <h4>What is conspicuously absent</h4>
+  <p>Anthropic is not on the signatory list, despite three of the four cited specifications being its own work. The omission is consistent with Anthropic's quieter week — async tools, Explore beta, Risk Report update — and with the company's position that MCP already serves the interoperability job. Google's AgentCard effort and Meta's agent-plugin framework are also absent. The signatories' joint letter does not promise any new wire-format work before 2027.</p>
+  <blockquote class="pull-quote">"Portability of agent context — documents, knowledge bases, skills — between vendors." <cite>— Interoperable Context founders' letter, December 2026</cite></blockquote>
+  <p>Analytics India Magazine and Techzine both read the move as a positioning exercise ahead of a contested year for agent-development standards. The practical test will be whether the four signatories' own products ship a shared manifest format that a Cursor user can carry into VS Code Agent Mode, or whether Interoperable Context becomes a press-release coalition that each lab implements differently. The founders promise a specification work plan "in the coming weeks."</p>
+  <p class="source-footer"><a href="https://itpro.com/artificial-intelligence/agentic-ai/nvidia-openai-and-microsoft-team-up-on-agent-interoperability-consortium" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- Story: Claude Explore beta -->
+<details class="story" data-tags="application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <rect x="6" y="10" width="36" height="24" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <rect x="46" y="10" width="36" height="24" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <rect x="86" y="10" width="28" height="24" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <rect x="6" y="40" width="36" height="24" fill="#166534" opacity="0.14"/>
+    <rect x="46" y="40" width="36" height="24" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <rect x="86" y="40" width="28" height="24" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <line x1="10" y1="18" x2="30" y2="18" stroke="#166534" stroke-width="1"/>
+    <line x1="10" y1="24" x2="34" y2="24" stroke="#166534" stroke-width="1" opacity="0.6"/>
+    <circle cx="100" cy="22" r="6" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <line x1="104" y1="26" x2="110" y2="30" stroke="#166534" stroke-width="1.5"/>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Claude Explore opens as a shared gallery of coworkers' artifacts</h3>
+    <p class="kicker">Anthropic Changelog · 2026-12-09 · <a href="https://claude.com/changelog/explore-is-now-in-beta" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Anthropic launched Explore in beta on Wednesday, a web and desktop page where Claude Team and Enterprise users can find and fork the small apps, dashboards and tools their coworkers have built. "Make your own" copies the artifact into a private editable version.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Anthropic published Explore in beta on Wednesday, December 9 across claude.com and the Claude desktop app (no mobile). The page acts as a discoverable library of artifacts — Claude's name for the small apps, dashboards, visualizations and tools users build inside a chat and publish out. The pitch, from Anthropic's product post, is that the median team already has dozens of useful Claude-made tools built by individual employees for individual problems, and no way to find them when someone else hits the same problem.</p>
+  <h4>Who gets it</h4>
+  <p>Explore is on by default for Claude Team plans and off by default for Enterprise, where an owner has to enable it in Organization settings. The page and public gallery are not available in the EU or the UK, and HIPAA-ready organizations are not eligible at launch. Anthropic says private work stays private: employees must flip "Show on Explore" on an individual artifact before it enters the gallery. Browsing the public gallery requires no account; copying an artifact into an editable version does.</p>
+  <h4>The "Make your own" model</h4>
+  <p>Each artifact has a "Make your own" button that forks it into a private editable Claude conversation, which coverage from 9to5Mac describes as the differentiating feature against OpenAI's internal GPTs and Google's Gem gallery. Digital Trends called the launch "a showroom for homemade AI apps," noting that Explore sits closer to GitHub's old Gist than to an app store. Anthropic did not disclose when Explore leaves beta.</p>
+  <blockquote class="pull-quote">"Explore is not available in the EU or UK, or to HIPAA-ready organizations, at launch." <cite>— Anthropic Changelog, December 9, 2026</cite></blockquote>
+  <p>The timing is tight. Explore shipped alongside async tools in the Messages API and three days before Anthropic's Risk Report update. Where the Risk Report shows a lab pulling back on its next pretraining run, Explore shows the same lab pushing to lock in the Team and Enterprise distribution that made it a $1.5T IPO candidate three weeks ago.</p>
+  <p class="source-footer"><a href="https://claude.com/changelog/explore-is-now-in-beta" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- Story: OpenAI ChatGPT violence safeguards -->
+<details class="story" data-tags="safety">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <path d="M 60 12 L 94 28 L 94 50 Q 94 68 60 72 Q 26 68 26 50 L 26 28 Z" fill="none" stroke="#166534" stroke-width="1.8"/>
+    <line x1="60" y1="30" x2="60" y2="48" stroke="#166534" stroke-width="2"/>
+    <circle cx="60" cy="55" r="2" fill="#166534"/>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-safety">Safety</span></div>
+    <h3 class="headline">OpenAI rolls out ChatGPT interventions for violence-risk conversations</h3>
+    <p class="kicker">OpenAI · 2026-12-09 · <a href="https://openai.com/index/violence-interventions-in-chatgpt/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">OpenAI began rolling new violence-risk safeguards into personal ChatGPT accounts Wednesday, built with the violence-prevention nonprofit Moonshot. Measures include in-chat warnings, ended conversations and 24-hour account pauses for persistent patterns.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>OpenAI announced ChatGPT violence-risk safeguards on Wednesday, December 9, with a gradual rollout to personal accounts and implementation developed alongside the violence-prevention nonprofit Moonshot. The measures sit on top of existing refusals and account-level enforcement. Three new behaviors: automated in-chat warnings when the model detects persistent interest in violence; the ability to end conversations rather than only refuse specific messages; and paused account access, which TechRepublic and Unite.ai reported can last 24 hours in some cases.</p>
+  <h4>The trigger threshold</h4>
+  <p>OpenAI's post is specific that the new interventions target "persistent and concerning interest in violence," not one-off questions. Questions about violent news, history and personal safety remain legitimate uses of ChatGPT. The company reports a 43% reduction in messages flagged as potential harm to others among accounts that had protections enabled during a pilot. Analytics Insight's analysis adds the honest caveat: that figure measures activity inside ChatGPT, not real-world violence, and comes from OpenAI's own evaluation.</p>
+  <h4>Context</h4>
+  <p>The release lands against a backdrop of multiple lawsuits and regulatory inquiries alleging ChatGPT failed to respond appropriately in high-risk conversations, some involving self-harm. Decrypt tied the Wednesday announcement explicitly to a widening set of consumer-protection complaints that dominated November. Moonshot, which has worked on similar pattern-recognition approaches with Meta and Instagram, provided the behavioral framework and training data used to fine-tune the detection step.</p>
+  <blockquote class="pull-quote">"Questions about violent news, history or personal safety remain legitimate uses of ChatGPT." <cite>— OpenAI, violence-interventions announcement</cite></blockquote>
+  <p>The product delta is small; the posture delta is larger. Through 2024 and 2025, OpenAI's default response to high-risk material was to refuse individual messages. Ending a conversation and pausing an account inserts a time dimension: the model and the system now treat a pattern of messages as itself a safety-relevant signal. OpenAI's post concedes the approach will have false positives.</p>
+  <p class="source-footer"><a href="https://openai.com/index/violence-interventions-in-chatgpt/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- Story: Gemini Transcribe 1 / Transcribe Live 1 -->
+<details class="story" data-tags="tech application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <g stroke="#166534" stroke-linecap="round" stroke-width="2">
+      <line x1="12" y1="40" x2="12" y2="40"/>
+      <line x1="22" y1="30" x2="22" y2="50"/>
+      <line x1="32" y1="20" x2="32" y2="60"/>
+      <line x1="42" y1="34" x2="42" y2="46"/>
+      <line x1="52" y1="12" x2="52" y2="68"/>
+      <line x1="62" y1="24" x2="62" y2="56"/>
+      <line x1="72" y1="40" x2="72" y2="40"/>
+      <line x1="82" y1="18" x2="82" y2="62"/>
+      <line x1="92" y1="28" x2="92" y2="52"/>
+      <line x1="102" y1="36" x2="102" y2="44"/>
+    </g>
+    <line x1="4" y1="70" x2="116" y2="70" stroke="#166534" stroke-width="1"/>
+    <text x="4" y="12" font-family="system-ui" font-size="7" letter-spacing="1" fill="#166534">8H · 93 LANG</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">Google ships Gemini Transcribe 1 and Transcribe Live 1</h3>
+    <p class="kicker">Google via FourWeekMBA · 2026-12-10 · <a href="https://fourweekmba.com/ai-gemini-transcribe-1-cuts-prices-37-5-8-hours-costs-1-52/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Two new transcription models landed on Vertex AI and Google AI Studio Thursday: Transcribe 1 handles eight hours of audio in one request across 93 languages; Transcribe Live 1 streams for real-time speech-to-text. FourWeekMBA pegs the batch cost at roughly $1.52 for eight hours.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Google released two transcription models on Thursday, December 10 through Vertex AI and Google AI Studio: Gemini Transcribe 1 for recorded audio, and Gemini Transcribe Live 1 for real-time streaming. The pair replaces the Gemini 3.5 Transcribe generation that had been the production default since August 2026. Pricing is unlisted on Google's own API pricing surface at time of publication; the reported figures below come from third-party aggregators and vary meaningfully, so Google's own page is the authoritative reference.</p>
+  <h4>Transcribe 1 (batch)</h4>
+  <p>Transcribe 1 handles up to eight hours of audio in a single request and covers 93 languages. FourWeekMBA read the pricing page on December 10 and reported $1.25 per million audio input tokens and $7.50 per million output tokens, which they estimated at roughly $1.52 for eight hours of audio — a 37.5% cut against Gemini 3.5 Transcribe. A separate aggregator (llmreference.com) listed higher output pricing at $15 per million. Treat both as provisional until Google publishes its own numbers.</p>
+  <h4>Transcribe Live 1 (streaming)</h4>
+  <p>Transcribe Live 1 targets real-time applications and ships with lower latency than the older 3.5 Live variant. One blended-cost figure from FourWeekMBA pegs it at $0.0064 per minute, or roughly $0.38 per hour of streaming audio. Google's post describes custom-vocabulary support (up to 1,000 custom terms per session) and multi-speaker handling for up to eight voices.</p>
+  <blockquote class="pull-quote">"8 hours of audio, 93 languages, about $0.0032 a minute for recorded audio." <cite>— Secondary roundup, December 10, 2026</cite></blockquote>
+  <p>The Transcribe launches sit inside a pattern. GPT-6.3 Astra made native audio understanding part of a general-purpose flagship; Nano Banana 3 did the same for image editing with layer output; Transcribe 1 and Live 1 bring the same posture to long-form speech. Each of the three moves pulls a modality that previously required a separate product into the main API line.</p>
+  <p class="source-footer"><a href="https://fourweekmba.com/ai-gemini-transcribe-1-cuts-prices-37-5-8-hours-costs-1-52/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- Story: Anthropic async tools -->
+<details class="story" data-tags="tech">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <circle cx="60" cy="40" r="26" fill="none" stroke="#166534" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <path d="M 60 14 A 26 26 0 1 1 34 40" fill="none" stroke="#166534" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="60,10 66,18 54,18" fill="#166534"/>
+    <circle cx="60" cy="40" r="3" fill="#166534"/>
+    <text x="60" y="74" text-anchor="middle" font-family="system-ui" font-size="8" letter-spacing="1" fill="#166534">ASYNC</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+    <h3 class="headline">Anthropic makes async tools generally available in the Messages API</h3>
+    <p class="kicker">Anthropic Changelog · 2026-12-09 · <a href="https://claude.com/changelog/async-tools-keep-claude-working" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Async tools reached GA on Claude Opus 4.8 and newer Tuesday, letting applications tell Claude a tool result will arrive later so the model can keep working. The feature is also in public beta in Claude Managed Agents.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Anthropic made async tools generally available in the Messages API on Tuesday, December 9, with support on Claude Opus 4.8 and newer models. The feature is in public beta inside Claude Managed Agents, enabled through <code>async_tools: {"type": "enabled"}</code> on session creation. The problem it solves is well-known in agent development: without async, every tool call blocks the model until a result returns, which turns long-running operations — running a test suite, searching across many documents, re-ranking a large candidate set — into expensive dead time at Claude's hourly rate.</p>
+  <h4>What it changes</h4>
+  <p>With async tools on, an application can hand Claude a provisional "result pending" response immediately, let Claude continue to other sub-goals, and inject the real result later as a message in the same thread. Anthropic's engineering note frames this as moving ownership of the agent loop from the Claude runtime back to the application; async is not available with batch requests, the SDK tool runner or on-demand compaction, each of which assumes ordered synchronous tool responses.</p>
+  <blockquote class="pull-quote">"Keep agents working while they wait for tools." <cite>— Anthropic engineering post</cite></blockquote>
+  <h4>Caveats and attack surface</h4>
+  <p>Unite.ai's writeup flagged a tradeoff: delayed tool results widen the window for indirect prompt-injection vectors that the API alone cannot prevent, since an injected payload introduced between the pending call and the real result can land inside an active thread. Anthropic's own documentation recommends explicit origin verification on async tool responses, particularly for tools that fetch from third-party HTTP sources. Anthropic suggests async handling for "custom tools and jobs that take minutes" and specifically names test running, large-dataset analysis and multi-document search.</p>
+  <p>Async tools shipped the same day as Explore and three days before the Risk Report update. Taken together they show a product line that is becoming aggressively more agent-first, even as the research team pulls back on scale.</p>
+  <p class="source-footer"><a href="https://claude.com/changelog/async-tools-keep-claude-working" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- Story: DatologyAI Series B -->
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <line x1="10" y1="68" x2="110" y2="68" stroke="#166534" stroke-width="1"/>
+    <line x1="10" y1="12" x2="10" y2="68" stroke="#166534" stroke-width="1"/>
+    <path d="M 10 60 L 30 54 L 50 50 L 70 36 L 90 22 L 110 14" fill="none" stroke="#166534" stroke-width="2.5"/>
+    <circle cx="110" cy="14" r="4" fill="#166534"/>
+    <circle cx="70" cy="36" r="2.5" fill="#166534" opacity="0.6"/>
+    <text x="14" y="26" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#166534">$1B</text>
+    <text x="42" y="20" font-family="system-ui" font-size="7" letter-spacing="1" fill="#166534">10×ARR · 2026</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">DatologyAI raises $100M Series B at $1B valuation</h3>
+    <p class="kicker">Dealroom · 2026-12-07 · <a href="https://dealroom.co/news/179397-datologyai-raises-100m-series-b-at-1b-valuation-on-ai-data-bet/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">The AI data-curation startup closed its Series B Monday, co-led by Bain Capital Ventures and NEA at a $1B valuation. CEO Ari Morcos says ARR has grown from under $3M to above $30M over 2026.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>DatologyAI announced a $100 million Series B at a $1 billion valuation on Monday, December 7, co-led by Bain Capital Ventures and New Enterprise Associates. Battery Ventures and HRT Ventures joined as new investors. Amplify Partners, Felicis and Radical Ventures returned. Total disclosed funding before this round was $57.7M across seed and Series A, taking lifetime capital raised to roughly $158M.</p>
+  <h4>What they sell</h4>
+  <p>DatologyAI sells automated data-curation software into labs and large enterprises building their own training sets. The product value-proposition is finding and removing low-quality tokens — duplicates, misordered documents, mis-labeled examples, high-dependency chains — so that each training FLOP goes further. The "data-curation" thesis has been a recurring story through the Llama, DeepSeek and Mistral training runs in 2024 and 2025, and several lab papers through 2026 have pointed at curation gains in the 1.5× to 4× effective-compute range.</p>
+  <h4>Revenue and traction</h4>
+  <p>CEO Ari Morcos told investors ARR exceeded $30M as of close, up from "below $3M in early 2026." The 10× growth rate inside a single year is what the Bain-NEA structure is pricing against: a $1B valuation on $30M ARR is roughly 33× forward, which looks aggressive for infrastructure software but ordinary inside the AI-training-stack adjacency.</p>
+  <blockquote class="pull-quote">"ARR exceeded $30 million as of close, up from under $3 million in early 2026." <cite>— Ari Morcos, DatologyAI CEO</cite></blockquote>
+  <h4>Use of funds</h4>
+  <p>The company plans to expand compute infrastructure, hire across engineering and research, and develop data-curation capabilities for non-text modalities — specifically video, audio and robotics. The video and robotics expansion lines up with 2026's second-half capital flows toward world-model training, where curation is harder and existing tools score worse.</p>
+  <p class="source-footer"><a href="https://dealroom.co/news/179397-datologyai-raises-100m-series-b-at-1b-valuation-on-ai-data-bet/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- Story: Nasdaq-100 Anthropic -->
+<details class="story" data-tags="economic">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <rect x="4" y="4" width="112" height="72" fill="none" stroke="#166534" stroke-width="1"/>
+    <text x="60" y="34" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#166534" text-anchor="middle">100</text>
+    <line x1="24" y1="44" x2="96" y2="44" stroke="#166534" stroke-width="1"/>
+    <text x="60" y="58" font-family="system-ui" font-size="8" letter-spacing="2" fill="#166534" text-anchor="middle">FAST ENTRY · DEC 21</text>
+    <circle cx="20" cy="70" r="2" fill="#166534"/>
+    <circle cx="30" cy="70" r="2" fill="#166534"/>
+    <circle cx="40" cy="70" r="2" fill="#166534"/>
+    <circle cx="50" cy="70" r="2" fill="#166534" opacity="0.4"/>
+    <circle cx="60" cy="70" r="2" fill="#166534" opacity="0.4"/>
+    <circle cx="70" cy="70" r="2" fill="#166534" opacity="0.4"/>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+    <h3 class="headline">Nasdaq-100 reconstitution adds Anthropic under the fast-entry rule</h3>
+    <p class="kicker">CME Elite Group · 2026-12-11 · <a href="https://www.cmelitegroup.com/knowledge-hub/nasdaq-100-reconstitution/" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Nasdaq's annual Nasdaq-100 reconstitution results were announced after the close Friday, with Anthropic joining under the fast-entry provision for large new listings. The change takes effect before the open on Monday, December 21.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Nasdaq published the annual Nasdaq-100 reconstitution results after the close on Friday, December 11, and Anthropic was among the additions under the index's fast-entry provision for very large new listings. The change takes effect before the open on Monday, December 21. The ranking cutoff for 2026 constituents was the close of trading on November 30, three weeks after Anthropic's November 19 NASDAQ debut at $111.50 per share.</p>
+  <h4>Why this matters</h4>
+  <p>Addition to the Nasdaq-100 pulls Anthropic into the roughly $300B QQQ ETF universe and a broader set of index-tracking funds. The passive inflows trail a reconstitution event mechanically: on the first full trading day after the change takes effect, index funds rebalance to new weights, often concentrating volume in the first 30 minutes of trading. Analysts at JP Morgan and Goldman have modeled the AI-model-layer tilt that now runs through NDX: Microsoft, Google and Meta already in, Anthropic now joining, OpenAI likely to follow if its 2027 IPO lands as expected.</p>
+  <h4>The fast-entry mechanism</h4>
+  <p>Fast entry applies when a new listing's market capitalization would place it among the top quartile of existing Nasdaq-100 constituents at the cutoff date; eligible companies can be added outside the normal annual cycle on specific trigger dates. Anthropic qualified at the ranking cutoff. The addition is notable in part because the company remains dual-class with a controlling founder structure, which puts some ETFs' governance screens into play; Nasdaq's rules do not screen for governance.</p>
+  <blockquote class="pull-quote">"Anthropic will join the Nasdaq-100 as part of this reconstitution, effective before the open on 21 December 2026." <cite>— CME Elite Group reconstitution briefing</cite></blockquote>
+  <p>CME Elite Group's briefing is a third-party summary; readers should cross-check against Nasdaq's own GlobeNewswire press release after it posts. The core fact is corroborated by multiple post-close reports. The add lands in a week where Anthropic also appeared on the Time Person of the Year cover, raised its internal misalignment risk rating, and shipped two new product features — a tempo that the index inclusion amplifies rather than drives.</p>
+  <p class="source-footer"><a href="https://www.cmelitegroup.com/knowledge-hub/nasdaq-100-reconstitution/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<!-- Story: GitHub Copilot image generation -->
+<details class="story" data-tags="tech application">
+<summary>
+  <svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true">
+    <rect x="12" y="12" width="60" height="48" fill="none" stroke="#166534" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="4" fill="#166534"/>
+    <path d="M 12 60 L 32 42 L 52 50 L 72 36 L 72 60 Z" fill="#166534" opacity="0.2" stroke="#166534" stroke-width="1"/>
+    <g transform="translate(78, 20)" stroke="#166534" fill="none" stroke-width="1.5">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="7" x2="12" y2="17"/>
+      <line x1="7" y1="12" x2="17" y2="12"/>
+    </g>
+    <text x="78" y="64" font-family="system-ui" font-size="7" letter-spacing="1" fill="#166534">GPT-IMG 2.5</text>
+  </svg>
+  <div class="body">
+    <div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+    <h3 class="headline">GitHub Copilot image generation extends to paid tiers (GA reports; docs still say preview)</h3>
+    <p class="kicker">letsdatascience.com · 2026-12-10 · <a href="https://letsdatascience.com/news/github-copilot-image-generation-reaches-general-availability-52a78b96" target="_blank" rel="noopener">Source ↗</a></p>
+    <p class="teaser">Secondary coverage Thursday reported Copilot image generation and editing moved to general availability for Pro, Pro+, Business and Enterprise, powered by GPT Image 2.5 Flare. GitHub's own docs and October changelog still label the feature as public preview.</p>
+    <span class="expand-control"></span>
+  </div>
+</summary>
+<div class="full-content">
+  <p>Several secondary outlets reported on Thursday, December 10 that GitHub Copilot image generation and editing reached general availability for Copilot Pro, Copilot Pro+, Copilot Business and Copilot Enterprise. letsdatascience.com, remio.ai and ai-tldr.dev each cited a December 10 blog change. The claim: image generation moved from the public preview that shipped October 28 into a paid-GA state, powered by an "GPT Image 2.5 Flare" model and with an opt-in "Made with AI" watermark on all generated and edited outputs.</p>
+  <h4>What's confirmed and what isn't</h4>
+  <p>GitHub's own documentation at docs.github.com still describes image generation as public preview and subject to change as of mid-day Friday. The October 28 changelog entry likewise uses preview terminology. One secondary source noted that the pricing table still says "Public preview" despite the general-availability write-up. The GA claim is therefore resting entirely on third-party reporting until GitHub's changelog carries an official entry.</p>
+  <h4>Access and billing</h4>
+  <p>Across sources the access rules agree. Image generation is billed separately from the model used for the chat session itself. The feature is not available on Copilot Free or Copilot Student tiers. Owners of Copilot Business and Copilot Enterprise can disable the image model for their organization; disabled, members cannot generate images.</p>
+  <blockquote class="pull-quote">"Image generation is in public preview and subject to change." <cite>— GitHub Copilot documentation, as of December 12, 2026</cite></blockquote>
+  <p>Whether or not it is fully GA yet, the trajectory is clear: image generation is being pushed from Microsoft's AI tier into GitHub's distribution. GitHub's revenue crossed $3B annualized earlier in 2026 per public filings, and bundling image into paid Copilot plans captures the design-adjacent spend that Microsoft Designer and Adobe Firefly fight over directly. GitHub watchers should read the January changelog for the formal GA entry.</p>
+  <p class="source-footer"><a href="https://letsdatascience.com/news/github-copilot-image-generation-reaches-general-availability-52a78b96" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+  </div>
+</section>
+
+<footer class="colophon">
+  <div>
+    <strong>Apollo AI News · Weekly · 2026-W50</strong>
+    · <span>Generated 2026-12-14 UTC</span>
+  </div>
+  <div>
+    <a href="../index.html">← Back to the index</a>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  const bp = document.querySelector('.big-picture');
+  const filterBar = document.querySelector('.filter-bar');
+  const statusEl = document.getElementById('filter-status');
+  const rundownCount = document.getElementById('rundown-count');
+  const stories = Array.from(document.querySelectorAll('details.story'));
+  const chips = Array.from(document.querySelectorAll('.filter-chip'));
+
+  function recountChips(){
+    const total = stories.length;
+    chips.forEach(c => {
+      const tag = c.dataset.filter;
+      const n = tag === 'all' ? total
+        : stories.filter(s => (s.dataset.tags||'').split(/\s+/).includes(tag)).length;
+      const countEl = c.querySelector('.count');
+      if (countEl) countEl.textContent = String(n);
+      if (tag !== 'all' && n === 0){ c.setAttribute('disabled','disabled'); }
+    });
+  }
+  recountChips();
+
+  function applyFilter(filter){
+    if (bp) bp.hidden = (filter !== 'all');
+    let visible = 0, nonHeroVisible = 0;
+    stories.forEach(s => {
+      const tags = (s.dataset.tags||'').split(/\s+/);
+      const match = filter === 'all' || tags.includes(filter);
+      s.hidden = !match;
+      if (match){
+        visible++;
+        if (s.id !== 'hero') nonHeroVisible++;
+      }
+    });
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === filter ? 'true' : 'false'));
+    if (rundownCount){
+      rundownCount.textContent = String(nonHeroVisible);
+    }
+    if (statusEl){
+      const chip = chips.find(c => c.dataset.filter === filter);
+      const label = chip ? chip.textContent.replace(/\s·.*/,'').trim() : filter;
+      statusEl.textContent = filter === 'all'
+        ? `Showing all ${visible} stories.`
+        : `Showing ${visible} of ${stories.length} stories — ${label}.`;
+    }
+    if (filter === 'all'){
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    } else {
+      history.replaceState(null, '', '#filter=' + filter);
+    }
+  }
+
+  chips.forEach(c => {
+    c.addEventListener('click', () => {
+      if (c.hasAttribute('disabled')) return;
+      applyFilter(c.dataset.filter);
+    });
+  });
+
+  const m = (location.hash||'').match(/^#filter=([a-z]+)$/i);
+  if (m){
+    const target = m[1].toLowerCase();
+    if (chips.some(c => c.dataset.filter === target)) applyFilter(target);
+    else applyFilter('all');
+  } else {
+    applyFilter('all');
+  }
+
+  if (filterBar){
+    const sentinel = document.createElement('div');
+    filterBar.before(sentinel);
+    const obs = new IntersectionObserver(entries => {
+      filterBar.classList.toggle('is-stuck', !entries[0].isIntersecting);
+    }, { threshold: 0 });
+    obs.observe(sentinel);
+  }
+})();
+</script>
+
+</body>
+</html>
