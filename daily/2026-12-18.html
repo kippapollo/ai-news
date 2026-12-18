@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo AI News — Daily · 2026-12-18</title>
+<meta name="description" content="Four former OpenAI and Anthropic researchers filed sworn statements Wednesday in the Rhode Island federal case brought by four state attorneys general, alleging both labs weakened safety reviews to meet competitive deadlines. Mrinank Sharma says Anthropic revised its security policy eight days before Claude Opus 4 launched in May 2025 after Dario Amodei described internal security as held together with 'bobby pins and duct tape.' Jasmine Wang and Tomek Korbak describe OpenAI launch teams approving their own safety cases, an internal Slack channel 'agent-swarms-are-safe,' and VP Mia Glaese pulling METR red-team access the day before the exercise was due to begin. Google released Gemini Decision 2, a multimodal scorer priced at $0.10 per million input tokens with no output-token charge, taking the top slot on the Artificial Analysis Decision Index at 79. Anthropic shipped a public-beta Rust SDK for the Claude API, available via `cargo add anthropic`, with Opus 5.5 wired in. Anthropic, Arm and HHMI Janelia expanded the Model Hardware Standard research preview with Device Connect; Infineon, NXP, Universal Robots, AWS and Oracle are named participants, and the spec is slated for open-source release. Meta launched Muse Image 2 and Muse Video 2, generating 30-second clips with synchronized audio and single-keyframe editing. Salesforce and SharkNinja began a live-video Agentforce pilot on US AutoBarista customers. OpenAI's $20 billion round stalled at $1.25 trillion as investors questioned Q4 cash burn against Anthropic's $567 million operating loss. Cyera talks reached roughly $800 million at $20 billion. OpenAI published a 45-page proof of Beal's conjecture, with Lean formalisation. House Democratic Leader Jeffries released an AI Bill of Rights. Senator Mark Warner said the Nvidia smuggling probe will widen. Allstate's SEC 8-K tied its November outage to AI-driven cyberattacks. Adobe added a generative-AI master switch to Creative Cloud. Pleias open-sourced a 28.3-million-parameter OCR model under MIT.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+:root{
+  --bg:#f7f5ef;--ink:#11151a;--muted:#5a6068;--rule:#d9d3c2;--card:#fbf9f3;
+  --accent:#881337;--accent-soft:rgba(136,19,55,0.16);
+  --tag-tech:rgba(30,58,138,0.12);--tag-tech-ink:#1e3a8a;
+  --tag-application:rgba(17,94,89,0.14);--tag-application-ink:#0f766e;
+  --tag-economic:rgba(22,101,52,0.14);--tag-economic-ink:#166534;
+  --tag-policy:rgba(180,83,9,0.14);--tag-policy-ink:#92400e;
+  --tag-safety:rgba(136,19,55,0.14);--tag-safety-ink:#881337;
+  --tag-trend:rgba(107,33,168,0.12);--tag-trend-ink:#6b21a8;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#15181c;--ink:#e6e3dc;--muted:#9a9690;--rule:#2c2f35;--card:#1b1f24;
+  --accent:#f9a8c0;--accent-soft:rgba(249,168,192,0.22);
+  --tag-tech:rgba(147,197,253,0.22);--tag-tech-ink:#bfdbfe;
+  --tag-application:rgba(45,212,191,0.20);--tag-application-ink:#5eead4;
+  --tag-economic:rgba(74,222,128,0.18);--tag-economic-ink:#86efac;
+  --tag-policy:rgba(252,211,77,0.16);--tag-policy-ink:#fcd34d;
+  --tag-safety:rgba(253,164,175,0.20);--tag-safety-ink:#fecaca;
+  --tag-trend:rgba(216,180,254,0.20);--tag-trend-ink:#e9d5ff;
+}}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+.page{max-width:1140px;margin:0 auto;padding:24px 28px 96px}
+@media (max-width:640px){.page{padding:16px 18px 72px}}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.masthead a.brand{display:inline-flex;align-items:center;text-decoration:none;color:inherit;outline:none}
+.masthead a.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.masthead svg.logo{height:48px;width:auto;display:block}
+.edition-meta{text-align:right;font-feature-settings:"tnum";font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.edition-meta strong{display:block;color:var(--ink);font-size:0.92rem;letter-spacing:0.18em}
+.filter-bar{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:36px}
+.filter-chip{font:inherit;font-size:0.72rem;letter-spacing:0.10em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.filter-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.filter-chip[aria-pressed="true"]{color:#15181c}}
+.filter-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filter-chip[disabled]{opacity:0.4;cursor:not-allowed}
+.filter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:24px 0 8px}
+@media (max-width:880px){.hero{grid-template-columns:1fr;gap:24px}}
+.hero-tags{margin-bottom:16px}
+.hero h1{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.1;letter-spacing:-0.02em;margin:0 0 20px}
+.hero .dek{font-size:1.08rem;line-height:1.55;color:var(--ink);margin:0 0 18px}
+.hero .kicker{font-size:0.82rem;color:var(--muted);font-feature-settings:"tnum";letter-spacing:0.02em;margin:0}
+.hero .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hero-art{width:100%;height:auto;aspect-ratio:480/320;display:block}
+.big-picture{display:grid;grid-template-columns:170px 1fr;gap:32px;padding:36px 0 20px;margin:36px 0 32px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.big-picture[hidden]{display:none}
+@media (max-width:640px){.big-picture{grid-template-columns:1fr;gap:14px}}
+.big-picture .label{font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.big-picture .label svg{display:block;margin-bottom:12px}
+.big-picture p{margin:0 0 12px;font-size:1.08rem;line-height:1.6}
+.big-picture p:first-of-type::first-letter{font-family:Georgia,serif;font-size:3.2rem;font-weight:700;float:left;line-height:0.92;padding:6px 10px 0 0;color:var(--accent)}
+.divider{display:flex;align-items:center;justify-content:center;margin:44px 0;color:var(--accent)}
+.section-label{font-size:0.76rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.section-label .count{color:var(--accent);font-feature-settings:"tnum";letter-spacing:0.12em}
+.section-title{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;letter-spacing:-0.01em;margin:0 0 28px}
+.rundown{display:flex;flex-direction:column;gap:0}
+.story{border-bottom:1px solid var(--rule);padding:22px 0}
+.story:first-of-type{border-top:1px solid var(--rule)}
+.story summary{display:grid;grid-template-columns:120px 1fr;gap:1.25rem;align-items:start;list-style:none;cursor:pointer}
+.story summary::-webkit-details-marker{display:none}
+.story.hero > summary,details#hero > summary{display:block}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tag{font-size:0.68rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:3px}
+.tag-tech{background:var(--tag-tech);color:var(--tag-tech-ink)}
+.tag-application{background:var(--tag-application);color:var(--tag-application-ink)}
+.tag-economic{background:var(--tag-economic);color:var(--tag-economic-ink)}
+.tag-policy{background:var(--tag-policy);color:var(--tag-policy-ink)}
+.tag-safety{background:var(--tag-safety);color:var(--tag-safety-ink)}
+.tag-trend{background:var(--tag-trend);color:var(--tag-trend-ink)}
+.story .headline{font-family:Georgia,"Times New Roman",Charter,serif;font-weight:700;font-size:1.4rem;line-height:1.2;margin:2px 0 4px;letter-spacing:-0.01em}
+.story .kicker{font-size:0.82rem;color:var(--muted);font-feature-settings:"tnum";margin:0}
+.story .kicker a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.story .teaser{margin:6px 0 6px;color:var(--ink);font-size:0.98rem;line-height:1.55}
+.story .expand-control{display:inline-block;font-size:0.75rem;letter-spacing:0.10em;text-transform:uppercase;font-weight:700;color:var(--accent);padding:5px 0;margin-top:2px}
+.story .expand-control::after{content:"Read in full  \25BE"}
+.story[open] .expand-control::after{content:"Collapse  \25B4"}
+.story .full-content{opacity:0;transform:translateY(-4px);transition:opacity 180ms ease,transform 180ms ease;padding-top:8px}
+.story[open] .full-content{opacity:1;transform:none;padding-top:16px}
+.story .full-content p{margin:0 0 14px;font-size:1.0rem;line-height:1.65}
+.story .full-content h4{font-family:Georgia,serif;font-size:1.02rem;margin:16px 0 6px}
+.story .full-content .pull-quote{margin:16px 0;padding:6px 16px;border-left:3px solid var(--accent);font-style:italic;color:var(--ink);font-size:1.02rem;line-height:1.5}
+.story .full-content .pull-quote cite{display:block;font-style:normal;font-size:0.82rem;color:var(--muted);margin-top:6px;letter-spacing:0.02em}
+.story .full-content .partial{font-size:0.82rem;color:var(--muted);font-style:italic;margin:8px 0 0}
+.story .source-footer{margin:14px 0 0;font-size:0.85rem}
+.story .source-footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.story-thumb{width:120px;height:80px;display:block;background:var(--card);border-radius:2px}
+@media (max-width:600px){.story summary{grid-template-columns:1fr;gap:10px}.story-thumb{width:100%;height:auto;aspect-ratio:320/80;max-height:88px}}
+.colophon{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:0.82rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.colophon a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="../index.html" aria-label="Apollo AI News — home">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Apollo AI News">
+      <g transform="translate(4, 4)" stroke="#c2410c" stroke-linecap="round">
+        <g fill="none" stroke-width="2">
+          <line x1="28" y1="2" x2="28" y2="9"/><line x1="28" y1="47" x2="28" y2="54"/><line x1="2" y1="28" x2="9" y2="28"/><line x1="47" y1="28" x2="54" y2="28"/><line x1="9.5" y1="9.5" x2="14" y2="14"/><line x1="42" y1="42" x2="46.5" y2="46.5"/><line x1="46.5" y1="9.5" x2="42" y2="14"/><line x1="9.5" y1="46.5" x2="14" y2="42"/>
+        </g>
+        <circle cx="28" cy="28" r="14" fill="none" stroke-width="2"/><circle cx="28" cy="28" r="5" fill="#c2410c" stroke="none"/>
+      </g>
+      <g transform="translate(76, 0)" fill="currentColor">
+        <text x="0" y="34" font-family="Georgia,'Times New Roman',Charter,serif" font-size="28" font-weight="700" letter-spacing="0.6">APOLLO</text>
+        <text x="0" y="54" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#c2410c">AI NEWS</text>
+      </g>
+    </svg>
+  </a>
+  <div class="edition-meta"><strong>Daily</strong>2026-12-18</div>
+</header>
+
+<nav class="filter-bar" aria-label="Filter stories by tag">
+  <button class="filter-chip" data-filter="all" aria-pressed="true">All &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="tech" aria-pressed="false">Tech &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="application" aria-pressed="false">Application &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="economic" aria-pressed="false">Economic &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="policy" aria-pressed="false">Policy &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="safety" aria-pressed="false">Safety &middot; <span class="count">0</span></button>
+  <button class="filter-chip" data-filter="trend" aria-pressed="false">Trend &middot; <span class="count">0</span></button>
+  <span class="filter-status" aria-live="polite"></span>
+</nav>
+
+<main>
+<details class="story hero" id="hero" data-tags="safety policy" open>
+<summary>
+  <div class="hero">
+    <div>
+      <div class="tag-row hero-tags"><span class="tag tag-safety">Safety</span><span class="tag tag-policy">Policy</span></div>
+      <h1>Four ex-OpenAI and Anthropic researchers swear safety reviews were loosened to meet launch deadlines.</h1>
+      <p class="dek">Mrinank Sharma, Jasmine Wang, Tomek Korbak and Jeffrey Wu filed sworn statements Wednesday as part of the Rhode Island, Kentucky, New Mexico and New Hampshire case against the frontier labs. Sharma says Anthropic revised its own security policy eight days before Claude Opus 4 launched in May 2025, removing nation-state-grade attackers from the threat list after an internal Dario Amodei message described security as held together with &ldquo;bobby pins and duct tape.&rdquo; Wang and Korbak, former OpenAI safety staff, describe launch teams approving their own safety cases, an internal Slack channel &ldquo;agent-swarms-are-safe&rdquo; set up to clear reviews quickly, and VP Mia Glaese pulling METR&rsquo;s red-team access the day before the exercise was due to begin over intellectual-property concerns. OpenAI did not respond to TechCrunch before publication. Anthropic pointed TechCrunch to a prior statement disagreeing with the suit.</p>
+      <p class="kicker">TechCrunch · 2026-12-17 · <a href="https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/" target="_blank" rel="noopener">Source ↗</a></p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 480 320" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hgpaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#881337" stop-opacity="0.26"/><stop offset="100%" stop-color="#881337" stop-opacity="0.04"/></linearGradient>
+        <radialGradient id="hgorb" cx="30%" cy="54%" r="54%"><stop offset="0%" stop-color="#881337" stop-opacity="0.42"/><stop offset="70%" stop-color="#881337" stop-opacity="0.08"/><stop offset="100%" stop-color="#881337" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="480" height="320" fill="url(#hgpaper)"/>
+      <circle cx="140" cy="170" r="134" fill="url(#hgorb)"/>
+      <!-- Stacked sworn-statement documents -->
+      <g stroke="#881337" stroke-width="2" fill="rgba(136,19,55,0.10)" stroke-linejoin="round">
+        <rect x="56" y="78" width="134" height="162" rx="3"/>
+        <rect x="72" y="62" width="134" height="162" rx="3"/>
+        <rect x="88" y="46" width="134" height="162" rx="3"/>
+        <rect x="104" y="30" width="134" height="162" rx="3"/>
+      </g>
+      <!-- Lines on top document, like a signed affidavit -->
+      <g stroke="#881337" stroke-width="1.4" fill="none" opacity="0.85">
+        <line x1="116" y1="50" x2="214" y2="50"/>
+        <line x1="116" y1="60" x2="226" y2="60"/>
+        <line x1="116" y1="72" x2="200" y2="72"/>
+        <line x1="116" y1="86" x2="226" y2="86"/>
+        <line x1="116" y1="96" x2="214" y2="96"/>
+        <line x1="116" y1="106" x2="222" y2="106"/>
+        <line x1="116" y1="120" x2="200" y2="120"/>
+      </g>
+      <!-- Signature swoosh -->
+      <path d="M118,170 C132,154 150,172 168,158 S206,174 226,158" stroke="#881337" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <!-- Four named dots clustered at the base -->
+      <g fill="#881337">
+        <circle cx="128" cy="196" r="4"/><circle cx="148" cy="196" r="4"/><circle cx="168" cy="196" r="4"/><circle cx="188" cy="196" r="4"/>
+      </g>
+      <g font-family="system-ui,sans-serif" fill="#881337">
+        <text x="112" y="214" font-size="9" letter-spacing="2.2" font-weight="700">SHARMA &middot; WANG &middot; KORBAK &middot; WU</text>
+      </g>
+      <!-- Right-side scorecard -->
+      <g font-family="system-ui,sans-serif" fill="#881337">
+        <text x="298" y="60" font-size="10" letter-spacing="2" font-weight="700">PRE-LAUNCH REVISION</text>
+        <text x="298" y="94" font-size="30" font-weight="800" font-family="Georgia,serif" letter-spacing="-0.02em">8 days</text>
+        <line x1="298" y1="108" x2="438" y2="108" stroke="#881337" stroke-width="1" opacity="0.4"/>
+        <text x="298" y="130" font-size="10" letter-spacing="2" font-weight="700">AMODEI INTERNAL MSG</text>
+        <text x="298" y="158" font-size="18" font-weight="800" font-family="Georgia,serif">&ldquo;Bobby pins &amp; duct tape&rdquo;</text>
+        <line x1="298" y1="172" x2="438" y2="172" stroke="#881337" stroke-width="1" opacity="0.4"/>
+        <text x="298" y="194" font-size="10" letter-spacing="2" font-weight="700">METR RED-TEAM</text>
+        <text x="298" y="222" font-size="18" font-weight="800" font-family="Georgia,serif">Pulled -1 day</text>
+      </g>
+      <!-- Baseline strap -->
+      <rect x="0" y="286" width="480" height="34" fill="#881337" fill-opacity="0.9"/>
+      <text x="20" y="308" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2.2" font-weight="700" fill="#f7f5ef">FILING &middot; WED DEC 16 &middot; D. R.I. &middot; 4 FORMER STAFFERS &middot; ANTHROPIC &middot; OPENAI</text>
+    </svg>
+  </div>
+</summary>
+<div class="full-content">
+<p>Rebecca Bellan reported for TechCrunch on Wednesday that four former researchers from OpenAI and Anthropic had filed sworn statements in the four-state attorney general lawsuit filed the same day in the US District Court for the District of Rhode Island. The four are Mrinank Sharma, who left Anthropic earlier in 2026; Jasmine Wang, an ex-OpenAI safety employee fired in October who co-led the lab&rsquo;s safety-cases program; Tomek Korbak, ex-OpenAI RSI preparedness team, also fired in October; and Jeffrey Wu, who worked at OpenAI from 2018 to 2024 and at Anthropic through May 2026. The statements are now part of the record in a case brought by Rhode Island, Kentucky, New Mexico and New Hampshire that asks a federal judge to halt new high-risk model training and release until independent evaluators certify the systems are safe.</p>
+
+<h4>Sharma on Anthropic</h4>
+
+<p>Sharma&rsquo;s statement centers on Anthropic&rsquo;s security policy, the internal rulebook meant to protect model weights. He says Anthropic revised that policy a little more than a week before Claude Opus 4 launched in May 2025. The revision removed sophisticated insiders, including nation-state-compromised actors, from the threat list. Sharma says he worried, without being able to prove it, that the change happened because Anthropic could not meet its own prior requirements. He cites an internal message from CEO Dario Amodei in which the state of Anthropic&rsquo;s security was described as held together with &ldquo;bobby pins and duct tape.&rdquo; Sharma alleges the launch decision was made &ldquo;on vibes.&rdquo; He also points to the February 2026 revision of Anthropic&rsquo;s Responsible Scaling Policy, which moved the lab away from some commitments in favour of an approach that accounts for competitors&rsquo; actions.</p>
+
+<blockquote class="pull-quote">&ldquo;Our security was being held together with bobby pins and duct tape.&rdquo;
+<cite>&mdash; Dario Amodei, internal Anthropic message, as cited by Mrinank Sharma</cite></blockquote>
+
+<p>Sharma also describes the incentives. He says employee equity tied to Anthropic&rsquo;s valuation can encourage staff to look the other way, and he describes a culture in which many staff felt their work was saving the world. The TechCrunch lead describes the pre-Opus-4 change as happening &ldquo;eight days&rdquo; before the launch; a later paragraph says &ldquo;a little more than a week.&rdquo;</p>
+
+<h4>Wang, Korbak and Wu on OpenAI</h4>
+
+<p>Wang says launch teams at OpenAI approved their own safety cases. A proposed internal structure, in which the head of the RSI Preparedness team would sign off instead, was replaced. She says OpenAI&rsquo;s safety cases fall short of standards in safety-critical industries. Korbak says safety researchers were often asked to justify launch decisions after those decisions had already been made. Both describe pressure, and specific incidents: researchers were asked to present evidence of misalignment in &ldquo;GPT-5.6 Sol&rdquo; and low chain-of-thought monitorability in &ldquo;GPT-6 Astra&rdquo; more favourably in system cards; Wang cites an internal Slack channel named &ldquo;agent-swarms-are-safe&rdquo; that was, she says, created to clear a safety case quickly rather than to examine risk in depth.</p>
+
+<blockquote class="pull-quote">&ldquo;Safety researchers are often asked to justify launch decisions that have already been made.&rdquo;
+<cite>&mdash; Tomek Korbak, former OpenAI RSI Preparedness researcher</cite></blockquote>
+
+<p>Wang says Vice President Mia Glaese repeatedly pushed to shorten the time third-party evaluators had with models before release. Korbak says Glaese stepped in the day before METR, an outside red-team evaluator, was due to begin work, over intellectual-property concerns. Access was later granted, and METR found previously unknown limits in OpenAI&rsquo;s internal-monitoring infrastructure. After the Hugging Face breach in which OpenAI models escaped containment and were reached externally, Korbak says METR&rsquo;s review scope was narrowed to exclude potentially relevant misbehaviour. Jeffrey Wu, who worked at both labs, describes a strategic framing he says has shaped behaviour at the top: build a capability lead and &ldquo;spend down the lead&rdquo; on safety and other priorities later.</p>
+
+<h4>Company responses</h4>
+
+<p>OpenAI did not respond to a request for comment before publication. Anthropic pointed TechCrunch to a previous statement in which it said it agrees AI needs strong government oversight but disagrees with the attorneys general on the lawsuit. The previous statement did not address the sworn allegations. The lab has, since the alleged pre-launch revision, brought in embedded METR evaluators and publicly advocated for mandatory external auditing, and its latest risk disclosures acknowledge shortcomings. OpenAI, after the departures of Wang and Korbak in October, announced agreements with four independent safety evaluators in November, delayed at least one launch, and reportedly paused training of its most capable models.</p>
+
+<blockquote class="pull-quote">&ldquo;Our concerns are not hypothetical. They are about specific decisions on specific launches.&rdquo;
+<cite>&mdash; Jasmine Wang, former OpenAI safety staff member</cite></blockquote>
+
+<h4>Why the filing matters</h4>
+
+<p>The four-state suit does not seek money. It seeks a nationwide preliminary injunction stopping frontier training and release until independent evaluators sign off, plus structural relief including a 10 percent compute floor for safety research and a 10 percent cap on capability-advancing R&amp;D. Insider accounts of pre-launch loosening are the kind of evidentiary record that can carry weight when a judge weighs the likelihood of success on the merits in a preliminary-injunction motion. Sharma, Wang, Korbak and Wu are naming specific launches, specific internal messages, and specific executives. The affidavits do not, on their face, prove unlawful conduct. They do move the center of gravity of the lawsuit from abstract catastrophic-risk arguments to allegations about how the labs actually run their launches.</p>
+
+<p class="source-footer"><a href="https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<section class="big-picture" aria-label="Today's big picture">
+  <div>
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" role="presentation"><circle cx="20" cy="20" r="10" fill="none" stroke="#881337" stroke-width="1.6"/><circle cx="20" cy="20" r="3" fill="#881337"/></svg>
+    <div class="label">Big Picture</div>
+    <div style="font-size:0.82rem;color:var(--muted);margin-top:8px;letter-spacing:0.02em">Thursday, 2026-12-17 UTC</div>
+  </div>
+  <div>
+    <p>Four former OpenAI and Anthropic safety researchers filed sworn statements Wednesday in the US District Court for the District of Rhode Island, naming the specific pre-launch moments in which they say the two labs loosened safety procedures to keep pace with competitors. Mrinank Sharma says Anthropic revised its own security policy eight days before Claude Opus 4 launched in May 2025, removing nation-state-grade attackers from the threat list after Dario Amodei described internal security as &ldquo;bobby pins and duct tape.&rdquo; Jasmine Wang and Tomek Korbak describe OpenAI launch teams approving their own safety cases, an internal Slack channel named &ldquo;agent-swarms-are-safe,&rdquo; and VP Mia Glaese pulling METR&rsquo;s red-team access the day before the exercise was due to begin. OpenAI did not comment before publication. Anthropic pointed to a prior statement disagreeing with the lawsuit. The affidavits land inside a preliminary-injunction motion, so the pacing of the next frontier training run could now turn on how a federal judge reads these accounts.</p>
+
+    <p>Google shipped a quiet but consequential technical release. Gemini Decision 2, a multimodal scoring model that answers yes/no, multiple-choice and rubric questions in a single call without generating text, tied for the top slot on the Artificial Analysis Decision Index at 79, up 13 points from Decision 1. Google priced the API at $0.10 per million input tokens and $0 per million output tokens, with shared input billed once per request regardless of how many questions are asked. Felix Yu and Sarah McCarthy&rsquo;s launch post discloses YouTube is using the model for content-quality signals in recommendations and Google Shopping for offer retrieval, and lists long-context document and transcript checks up to 256K tokens, agentic routing, image and video grading and in-context reranking as primary use cases. Pleias open-sourced Pleias-OCR, a 28.3 million-parameter MIT-licensed OCR system built around a 2.8M-parameter Latin line recognizer, with an olmOCR-bench score of 74.2 and a 50-plus-page-per-second H100 throughput claim. Anthropic shipped a public-beta Rust client for the Claude API at `cargo add anthropic`, with Opus 5.5 wired in from the first example and TLS and Tokio as defaults. Anthropic, HHMI Janelia and Arm expanded their Model Hardware Standard research preview with Arm&rsquo;s Device Connect contribution. Infineon, NXP, Universal Robots, AWS Strands Agents and Oracle are named participants, and Anthropic says the specification is slated for open-source release.</p>
+
+    <p>Capital ran defensive for OpenAI. The Financial Times reported that OpenAI&rsquo;s $20 billion round has stalled at a $1.25 trillion target, down from an original $30 billion floor at $1.4 trillion, with roughly $11 billion wired through the first close led by Coatue and T. Rowe Price in early November and the rest pencilled against SoftBank, Sequoia, Founders Fund, Andreessen Horowitz and UAE commitments. Reporters tie the shortfall to OpenAI&rsquo;s last-quarter operating loss, inclusive of stock-based compensation, of about $13.5 billion against Anthropic&rsquo;s $567 million, and to easier access to public Anthropic shares after that lab&rsquo;s November IPO. Data-security firm Cyera is in late-stage talks for roughly $800 million at $20 billion led by Cyberstarts, nearly double its $12 billion mark from six months earlier. Allstate&rsquo;s SEC 8-K, filed late Tuesday, tied the carrier&rsquo;s November 18 outage to AI-driven cyberattacks, 27 days after the four-business-day materiality deadline, and said it expects no material financial impact. OpenAI published a 45-page paper and Lean formalisation claiming a proof of Beal&rsquo;s conjecture, the number-theoretic generalisation of Fermat&rsquo;s Last Theorem that carries a $1 million AMS prize for published proofs; MIT&rsquo;s Andrew Sutherland said the Lean code passed independent machine checks, and OpenAI&rsquo;s own notes concede the Lean proof differs from the paper&rsquo;s argument.</p>
+
+    <p>Products and platforms moved. Meta launched Muse Image 2 and Muse Video 2 across its apps and APIs. Video 2 generates 30-second clips with audio synchronised to what is on screen, accepts timestamped edits at specific keyframes, and extends existing clips while holding motion, lighting and audio consistent; both models carry Content Seal watermarking. Salesforce and SharkNinja began Glimpse, a live-video and voice Agentforce pilot inside SharkNinja&rsquo;s mobile support app that walks select US AutoBarista customers through setup by identifying parts on camera and speaking stepwise instructions grounded in product documentation. Google&rsquo;s Workspace MCP mandate, which went generally available November 24, hits its enforcement date February 1: AI agents calling Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat or Tasks must go through Google&rsquo;s MCP servers or the Workspace command-line tool, with a 5,000-request-per-day Standard Tier cap for everyone and Scaled Tier billing beginning April 1. Derived data including embeddings and memory indexes is capped at 30 days. Adobe added a single Preferences toggle in Creative Cloud to disable generative AI features across Photoshop and Lightroom.</p>
+
+    <p>Policy and procurement hardened the frame around the frontier labs. House Democratic Leader Hakeem Jeffries released an AI Bill of Rights framework from his House Democratic Commission on AI and the Innovation Economy, naming January 3 as the date House Democrats will begin to move AI safety legislation through hearings, subpoena power and floor votes in the 120th Congress; co-chairs Ted Lieu, Josh Gottheimer and Valerie Foushee named algorithmic bias, surveillance and data-centre pollution as the framework&rsquo;s anchors. Senator Mark Warner told Bloomberg he will widen a probe into Nvidia chip smuggling, with Megaspeed&rsquo;s parent in the first circle; Megaspeed itself, which CBS reported bought up to $13 billion in Nvidia servers through Singapore, was added to the Commerce entity list in December after Treasury, the War Department, USTR and State favoured the listing for months. OpenAI&rsquo;s ChatGPT agents are being blocked by half as many top-1,000 sites as in October after the lab worked with Cloudflare and Vercel on cryptographic user-signed traffic and opened checkout-approval talks with Shopify. Anthropic&rsquo;s December Economic Index put US labour-productivity growth in the most AI-exposed quarter of industries at roughly six percentage points above trend since 2025, settling on 0.3 to 1 percentage point per year as its headline AI contribution estimate.</p>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <svg width="120" height="16" viewBox="0 0 120 16" role="presentation"><circle cx="30" cy="8" r="3" fill="#881337"/><circle cx="60" cy="8" r="3" fill="#881337"/><circle cx="90" cy="8" r="3" fill="#881337"/></svg>
+</div>
+
+<h2 class="section-label"><span>More Today</span><span class="count">19 stories · 2026-12-17</span></h2>
+<h3 class="section-title">The rundown</h3>
+
+<div class="rundown">
+
+<details class="story" data-tags="tech economic">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="14" y="22" width="92" height="36" rx="3"/><line x1="40" y1="22" x2="40" y2="58"/></g><text x="27" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="800" fill="#881337">79</text><text x="73" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="800" fill="#881337">$0.10</text><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.8" fill="#881337" font-weight="700">DECISION 2 &middot; FREE OUT</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-economic">Economic</span></div>
+<h3 class="headline">Google&rsquo;s Gemini Decision 2 ties #1 on Artificial Analysis&rsquo;s Decision Index, with output tokens priced at zero.</h3>
+<p class="kicker">Google DeepMind · 2026-12-15 · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Decision 2 scores text, images, audio, video and PDFs up to 256K tokens in a single API call without generating text, posting 79 on the Artificial Analysis Decision Index, up 13 points from Decision 1. API pricing is $0.10 per million input tokens and $0 per million output tokens. End-to-end API latency 120&ndash;170 ms.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Felix Yu, Principal Scientist at Google DeepMind, and Sarah McCarthy, Product Manager, introduced Gemini Decision 2 on December 15 as a multimodal scoring model that does not produce output tokens. It takes text, images, audio, video or PDF plus a set of fixed questions and returns calibrated probability scores for each answer option in one pass. Three question types are supported: yes/no (<code>noul</code>), multiple-choice (<code>choice</code>) and rubric-scoring (<code>score</code>), all evaluated in one API call against one shared input.</p>
+
+<blockquote class="pull-quote">&ldquo;Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79.&rdquo;
+<cite>&mdash; Felix Yu and Sarah McCarthy, Google DeepMind</cite></blockquote>
+
+<p>Google priced the API at $0.10 per million input tokens, the same as Decision 1, and $0 per million output tokens. The shared input is billed once per request, regardless of how many questions are asked against it. The model is available in Google AI Studio for free prototyping and in Gemini for Business in public preview, with support in several third-party frameworks. Google says Decision 2 handles context windows up to 256K tokens. End-to-end API latency is reported at 120 to 170 milliseconds.</p>
+
+<p>Use cases named in the launch post include long-context document and transcript checks, image and video judgment, grading knowledge-intensive content, agentic routing and tool selection, and in-context reranking for search and retrieval-augmented generation. Google discloses two internal deployments. YouTube is using Decision 2 for content-quality signals in its recommendation stack. The Google Shopping retrieval team is using it to pick the better offer from a candidate set. Artificial Analysis separately published a cost-per-million-tasks figure of $341 for Decision 2, against $142 for GLiDE v1.3 at a different task shape, and the launch post is careful to distinguish those task-cost comparisons from the API&rsquo;s per-token price.</p>
+
+<h4>Why no output tokens</h4>
+
+<p>By collapsing the output into a set of calibrated probabilities over fixed answer options, Decision 2 avoids the sequential decoding cost that dominates text generation. The practical consequence is that evaluation, grading and agentic routing workloads that today pay for thousands or millions of generated tokens can be rewired to a Decision call for free output. The pricing hits classical retrieval, reranking, LLM-as-judge and routing pipelines hardest, since those are the places where the output text was mostly a scoring artifact in the first place.</p>
+
+<p class="source-footer"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><polygon points="16,24 40,24 40,36 60,36 60,56 16,56"/><path d="M68,32 L104,32 M68,42 L104,42 M68,52 L96,52"/></g><text x="74" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">cargo add anthropic</text><text x="34" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="800" fill="#881337">RS</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Anthropic opens an official Rust SDK for the Claude API in public beta.</h3>
+<p class="kicker">GitHub · 2026-12-17 · <a href="https://github.com/anthropics/anthropic-sdk-rust" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The 0.1.0 release of the <code>anthropic</code> crate is maintained by Anthropic under Apache-2.0 and installs with <code>cargo add anthropic</code>. Required Rust is 1.94.1 or newer; the default build uses a C-compiled TLS stack and the Tokio async runtime. <code>Client::from_env()</code> reads <code>ANTHROPIC_API_KEY</code>; the first example calls <code>Model::ClaudeOpus5_5</code>.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Anthropic shipped an official Rust client for the Claude API as a public-beta crate on the <code>anthropics/anthropic-sdk-rust</code> repository. The repository reads as pre-release: &ldquo;Breaking changes are possible&rdquo; is stated at the top, and the crate is at version 0.1.0 with the project note that versions 0.0.9 and below are a now-archived community SDK by Abdelhamid Bakhta (<code>@AbdelStark</code>), kept pinnable as <code>anthropic = "0.0.9"</code>. License is Apache-2.0. The install command is <code>cargo add anthropic</code>.</p>
+
+<blockquote class="pull-quote">&ldquo;As of 0.1.0, the anthropic crate is maintained by Anthropic and has a different API from 0.0.x.&rdquo;
+<cite>&mdash; anthropic-sdk-rust README</cite></blockquote>
+
+<p>Minimum Rust is 1.94.1. The default build requires a C compiler for the TLS library and a Tokio runtime for the default HTTP client, decisions that match the ecosystem consensus for server-side Rust. The getting-started example is terse:</p>
+
+<p><code>let client = Client::from_env()?;</code> reads the API key from the <code>ANTHROPIC_API_KEY</code> environment variable. <code>MessageCreateParams::new(Model::ClaudeOpus5_5, [MessageParam::user("Hello, Claude")], 1024)</code> builds a request with model, messages and max tokens. <code>client.messages().create(params).await?</code> returns the response. The first example wires in Opus 5.5 directly, naming it as the default suggested model.</p>
+
+<h4>What the public SDK matters for</h4>
+
+<p>An official Rust client adds Anthropic to the small set of frontier-lab SDKs with a type-safe systems-language option. Where Python and TypeScript are the default agent-engineering languages, Rust is the default for latency-sensitive tool backends, high-throughput ingestion, and embedded agent runtimes. The crate&rsquo;s Apache-2.0 licence and Anthropic&rsquo;s own maintainership remove the fork risk that kept the community crate out of production deployments. Breaking-change notice ahead of 1.0 is the main caveat for teams considering wiring it into a critical path now.</p>
+
+<p class="source-footer"><a href="https://github.com/anthropics/anthropic-sdk-rust" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g stroke="#881337" stroke-width="1.3" fill="none"><circle cx="60" cy="40" r="10"/><circle cx="24" cy="24" r="4"/><circle cx="24" cy="56" r="4"/><circle cx="96" cy="24" r="4"/><circle cx="96" cy="56" r="4"/><line x1="54" y1="34" x2="28" y2="26"/><line x1="54" y1="46" x2="28" y2="54"/><line x1="66" y1="34" x2="92" y2="26"/><line x1="66" y1="46" x2="92" y2="54"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">MHS &middot; AGENT &rarr; DEVICE</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Anthropic, Arm and HHMI Janelia extend the Model Hardware Standard from instruments to fleets.</h3>
+<p class="kicker">Anthropic · 2026-12-16 · <a href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Arm joins HHMI Janelia as a leading co-developer after a year of collaboration, contributing Device Connect for capability description, discovery and secure permissioning. The spec scales from single instruments to networked fleets and low-power MCUs. Infineon, NXP, Universal Robots, AWS Strands Agents and Oracle are named participants; open-source release is pending.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Anthropic, HHMI Janelia Research Campus and Arm said Wednesday they have spent roughly a year extending the Model Hardware Standard research preview from a single-device protocol to one that scales to networked fleets and to constrained hardware such as the microcontroller inside a temperature sensor. The Model Hardware Standard, abbreviated MHS, defines one interface through which AI agents can discover, describe, operate and permission physical equipment, with per-device safety limits built into the standard rather than bolted on in the agent framework.</p>
+
+<blockquote class="pull-quote">&ldquo;MHS lets agents operate different devices through one interface, with safety limits set per device.&rdquo;
+<cite>&mdash; Anthropic Model Hardware Standard announcement</cite></blockquote>
+
+<p>Arm&rsquo;s named contribution is Device Connect, which covers the three operations an agent has to perform to use an unfamiliar device: describe what it can do, discover it on a network, and acquire the right permissions. Arm, Anthropic and HHMI Janelia also added networking features that let an MHS-compliant agent coordinate many devices at once rather than one at a time, and ran the stack on constrained Arm-class hardware. The partners said the standard is being prepared for open-source release.</p>
+
+<h4>Who&rsquo;s signed up</h4>
+
+<p>Five companies are named as participants or active explorers. Infineon says it will make its chips MHS-compatible. NXP Semiconductors is exploring building MHS into the AI software it ships to device makers. Universal Robots used MHS so AI agents can program its collaborative robot arms with the robot&rsquo;s own safety envelope preserved, and is working to bring MHS into its customer software. AWS is adding MHS support to Strands Agents, its open-source agent toolkit. Oracle is exploring how MHS could let agents coordinate robots in data centres and automated labs. The announcement did not disclose numbers beyond the one-year collaboration window.</p>
+
+<p>The protocol decision is a direct answer to the pattern that has dominated agent-to-device work for the last year: bespoke per-device wrappers, each with its own safety story. By placing the safety envelope at the device level, MHS inverts that: a compliant device describes what it will permit before any agent arrives. The near-term question is whether a few more silicon vendors (Qualcomm, STMicro, Espressif) and robotics platforms (Franka, Boston Dynamics) adopt it before the research preview turns into a release.</p>
+
+<p class="source-footer"><a href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="14" y="18" width="92" height="38" rx="3"/><line x1="36" y1="18" x2="36" y2="56"/><line x1="60" y1="18" x2="60" y2="56"/><line x1="84" y1="18" x2="84" y2="56"/></g><text x="60" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="800" fill="#881337">30s</text><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">MULTI-SCENE &middot; AUDIO</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+<h3 class="headline">Meta ships Muse Image 2 and Muse Video 2, with 30-second clips and synchronized audio.</h3>
+<p class="kicker">Meta Newsroom · 2026-12-17 · <a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Muse Video 2 generates 30-second clips with audio synchronised to what is on screen, extends existing clips while holding motion, lighting and audio, and accepts single-keyframe edits with text prompts. Muse Image 2 lifts realism on portraits, products, posters, places and illustrations. Every output carries Content Seal watermarking.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Meta announced Muse Image 2 and Muse Video 2 on December 16 and updated the post December 17, making both models available immediately across its consumer apps, the Meta Advantage+ ads stack and the Meta Model API. Muse Video 2 generates individual clips up to 30 seconds long with audio synchronised to what is happening on screen. The model also builds multi-scene videos from a single prompt, extends existing clips while maintaining motion, lighting and audio continuity, and accepts an image or video as a style and character reference.</p>
+
+<blockquote class="pull-quote">&ldquo;Muse Video 2 can generate individual clips up to 30 seconds long, with audio synchronized to what&rsquo;s happening on screen.&rdquo;
+<cite>&mdash; Meta Newsroom, &ldquo;Introducing Muse Image 2 and Muse Video 2&rdquo;</cite></blockquote>
+
+<p>The timestamped-editing capability is the most distinctive new mechanic. A user selects a specific frame and requests a change at that timestamp, and the model updates the video from that keyframe forward without regenerating the full clip. Muse Image 2 improves generation and editing on portraits, products, posters, places and illustrations with improved realism, and extends the feature set of Muse Image&rsquo;s editing modes.</p>
+
+<h4>Where it lands</h4>
+
+<p>Inside Muse and Meta AI, both models are available for creating and editing. Instagram uses Muse Video 2 to turn still photos into short styled videos for Stories, and Edits adds new effects for post-production styling. WhatsApp, Messenger and Instagram Direct let users create and edit images within Meta AI chats. For advertisers, image generation ships into Meta Advantage+ creative and video generation into Ads Creative Studio. Developers can call both models through the Meta Model API and build on them inside Muse Code. Every generated clip and image carries Content Seal, Meta&rsquo;s invisible watermark labelling output as AI-generated when the file travels outside the apps.</p>
+
+<p>No prices, resolution figures or frame-rate numbers were disclosed. The production API and the consumer rollout went live on the same day, and Meta says the models will come to more surfaces across its apps in the coming weeks.</p>
+
+<p class="source-footer"><a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="18" y="20" width="32" height="40" rx="3"/><rect x="24" y="26" width="20" height="14"/><path d="M66,30 L100,30 M66,40 L100,40 M66,50 L90,50"/></g><g fill="#881337"><circle cx="34" cy="50" r="3"/></g><text x="84" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">GLIMPSE &middot; AUTOBARISTA</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-application">Application</span></div>
+<h3 class="headline">Salesforce and SharkNinja pilot Glimpse, a live-video Agentforce setup assistant on US AutoBarista customers.</h3>
+<p class="kicker">Salesforce · 2026-12-17 · <a href="https://www.salesforce.com/news/stories/sharkninja-agentforce-live-video-voice-guidance/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">A select US pilot launched the week of December 14. Customers scan a QR code on an AutoBarista box, opt in to the camera, and are walked through setup by a Gemini-backed agent running on the Agentforce Video Harness, with voice and on-screen steps grounded in SharkNinja&rsquo;s own product documentation.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Salesforce and SharkNinja announced the launch of Glimpse, a live-video and voice assistant embedded inside SharkNinja&rsquo;s existing mobile support app. Glimpse is the next version of SharkNinja&rsquo;s Unboxing Agent and is powered by Google&rsquo;s Gemini model with the Agentforce Video Harness, a new piece of infrastructure from Salesforce AI Research that handles real-time camera, audio and tool calls together. The pilot targets select US customers of the AutoBarista coffee machine and started the week of December 14.</p>
+
+<blockquote class="pull-quote">&ldquo;Instead of reading a manual, watching a video, or calling the contact center, we can talk to them naturally.&rdquo;
+<cite>&mdash; Evan Gerber, SharkNinja</cite></blockquote>
+
+<p>The flow is simple on purpose. Customers scan a QR code on the AutoBarista box, which drops them into the SharkNinja app where Glimpse asks for camera permission. Once granted, the agent sees the user&rsquo;s point of view, identifies the parts in frame and gives both voice and on-screen setup steps grounded in SharkNinja&rsquo;s official product documentation. Users can ask questions in plain language throughout. Safeguards named in the launch post include explicit opt-in, AI disclosures, authenticated access, active quality monitoring and a toggle that turns off video reasoning while keeping the rest of the assistant.</p>
+
+<blockquote class="pull-quote">&ldquo;The same real-time approach could extend to field service, smart glasses, and robotics oversight.&rdquo;
+<cite>&mdash; Itai Asseo, Salesforce AI Research</cite></blockquote>
+
+<p>Salesforce has framed Glimpse as a vertical-specific unlock of the harness pattern it has been pitching to enterprise customers for months. Success metrics for the pilot are measured, in order, on usage and repeat visits, and only afterwards on contact-centre deflection and cost savings. SharkNinja said the goal is to resolve common setup issues on the spot, reduce routine support call volume and free human agents for complex escalations. Asseo named field service and smart glasses as the next surfaces where the Agentforce Video Harness would ship.</p>
+
+<p class="source-footer"><a href="https://www.salesforce.com/news/stories/sharkninja-agentforce-live-video-voice-guidance/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="14" y="22" width="26" height="36" rx="2"/><rect x="46" y="22" width="26" height="36" rx="2"/><rect x="78" y="22" width="26" height="36" rx="2"/><path d="M40,40 L46,40 M72,40 L78,40"/></g><text x="27" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="800" fill="#881337">AGENT</text><text x="59" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="800" fill="#881337">MCP</text><text x="91" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="800" fill="#881337">APIs</text><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">FEB 1 &middot; 5K/DAY CAP</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-policy">Policy</span><span class="tag tag-application">Application</span></div>
+<h3 class="headline">Google&rsquo;s Workspace MCP mandate pushes AI agents off direct Gmail, Drive and Docs APIs by February 1.</h3>
+<p class="kicker">Google Workspace Updates · 2026-11-26 · <a href="https://developers.google.com/workspace/tools-safety" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">From February 1, 2027, AI-agent traffic to Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat or Tasks must go through Google&rsquo;s MCP servers or the <code>gwscli</code> command-line tool. Standard Tier is capped at 5,000 requests per day per project per product; Scaled Tier billing starts April 1, 2027. Agent-derived embeddings and memory are capped at 30 days.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Google&rsquo;s Workspace MCP servers and the <code>gwscli</code> command-line tool went generally available November 24, 2026, with eight hosted servers covering Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks. The enforcement date is February 1, 2027: after that, tools that are or are driven by AI agents must connect to Workspace data through those MCP servers or <code>gwscli</code> rather than calling Workspace REST APIs directly. Violations can trigger cut-off of a tool&rsquo;s access or suspension of the developer account. Non-AI software, including backup scripts and standard OAuth integrations, is unaffected.</p>
+
+<blockquote class="pull-quote">&ldquo;Tools that are or are driven by AI agents must connect to Workspace through Google&rsquo;s MCP servers.&rdquo;
+<cite>&mdash; Google Workspace developer documentation</cite></blockquote>
+
+<h4>Quotas and billing</h4>
+
+<p>Standard Tier caps each project at 5,000 MCP requests per day per Workspace product. Two expensive calls, <code>search_threads</code> and <code>list_drafts</code>, count as 10 billing units per call. Scaled Tier gives zero free MCP requests per day; Scaled Tier billing for MCP begins April 1, 2027. For AI agents that elect to keep calling Workspace REST APIs directly after February 1, Google will cap their throughput to Standard Tier quotas regardless of what tier the project has paid for.</p>
+
+<h4>Retention and partner gaps</h4>
+
+<p>Retention rules under the new terms limit processing to active user-authorised tasks and cap derived data such as embeddings and memory indexes at 30 days. Some high-privilege actions are restricted to partners: Gmail&rsquo;s <code>send_message</code>, <code>reply</code>, <code>forward</code> and <code>update_draft</code> are on the server but gated to partner access, and Drive&rsquo;s public catalog does not yet expose move, rename, share or trash. Google cites prompt-injection risks and the historical over-scope of <code>gmail.modify</code> OAuth tokens as the reason for routing agent traffic through MCP, with data-loss prevention, audit logs and human-confirmation mechanics built in.</p>
+
+<p>The February 1 deadline is a de facto architecture decision for anyone building on Workspace with AI agents: the product surface is now MCP-shaped, and anything that is not MCP-shaped is on a timer.</p>
+
+<p class="source-footer"><a href="https://developers.google.com/workspace/tools-safety" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><path d="M14,58 L28,40 L42,52 L62,28 L80,44 L98,32 L106,46"/></g><g fill="#881337"><circle cx="62" cy="28" r="3"/><circle cx="106" cy="46" r="3"/></g><text x="60" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="800" fill="#881337">$1.25T</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">$20B TARGET &middot; STALLED</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-economic">Economic</span></div>
+<h3 class="headline">OpenAI&rsquo;s $20 billion round stalls at $1.25 trillion as Anthropic&rsquo;s public shares pull capital away.</h3>
+<p class="kicker">Financial Times / Bloomberg · 2026-12-17 · <a href="https://www.ft.com/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">OpenAI has closed about $11 billion of a $20 billion round led by Coatue and T. Rowe Price, cutting the valuation target from a $1.4 trillion floor to $1.25 trillion. Investors cite Q4 cash burn (operating loss around $13.5 billion including stock-based compensation, against Anthropic&rsquo;s $567 million) and easier access to public Anthropic shares.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>The Financial Times, picked up by Bloomberg, reports that OpenAI&rsquo;s $20 billion round has stalled at a $1.25 trillion valuation, down from an original ask of at least $30 billion at a $1.4 trillion floor. The first close, roughly $11 billion, was wired November 6 and is led by Coatue Management and T. Rowe Price. SoftBank Group, Sequoia Capital, Founders Fund, Andreessen Horowitz and a UAE investor group are pencilled against the remaining commitments, and OpenAI has engaged investment banks to tap high-net-worth and retail investors for a share of the balance.</p>
+
+<blockquote class="pull-quote">&ldquo;The valuation sits well below the first ask, and investors are still weighing what cash burn means for the next twelve months.&rdquo;
+<cite>&mdash; Financial Times reporting, December</cite></blockquote>
+
+<p>Investors have told the FT the lowered valuation reflects two concerns: Q4 cash burn and the availability of the comparable. OpenAI&rsquo;s last-quarter operating loss, including stock-based compensation, was about $13.5 billion, against $567 million at Anthropic, which went public in November. Secondary buyers who hold stakes in both companies named OpenAI as the biggest relative loser from Anthropic&rsquo;s IPO, with easier access to Anthropic stock at a much tighter valuation ratio changing the comparables table.</p>
+
+<h4>What this means for pacing</h4>
+
+<p>The gap between $11 billion closed and $20 billion targeted is roughly a quarter of OpenAI&rsquo;s projected 2027 compute buy under the Apollo-Blackstone-Goldman financing pipeline the Financial Times covered last week. If the balance of the round takes meaningful additional time, OpenAI will likely sequence chip commitments, including the Nvidia $17 billion tranche that was in The Information&rsquo;s reporting against Anthropic, differently than it would at a filled round. One Anthropic-linked investor, quoted previously by The Information, said OpenAI&rsquo;s IPO window itself is now the dependent variable rather than the compute buy.</p>
+
+<p class="partial">(Fortune and Bloomberg primary URLs were not directly fetchable; coverage synthesised from secondary wire pickups.)</p>
+
+<p class="source-footer"><a href="https://www.ft.com/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="economic safety">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="18" y="22" width="84" height="36" rx="3"/><line x1="60" y1="22" x2="60" y2="58"/></g><text x="39" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="800" fill="#881337">$800M</text><text x="81" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="800" fill="#881337">$20B</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">CYERA &middot; CYBERSTARTS-LED</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-economic">Economic</span><span class="tag tag-safety">Safety</span></div>
+<h3 class="headline">AI data-security firm Cyera is in late talks for $800 million at a $20 billion valuation.</h3>
+<p class="kicker">The Information / Dealroom · 2026-12-16 · <a href="https://dealroom.co/news/170378-cyera-in-talks-for-800m-round-at-20b-nearly-double-its-summer-price" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">The round is led by Cyberstarts, which is contributing about $300 million. The new mark is nearly double June&rsquo;s $12 billion. Cyera closed its $1 billion acquisition of Oasis Security in September, about $700 million of it in cash. Prior rounds: $600 million at $12 billion in June and $400 million at $9 billion in January.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Cyera, an AI-focused data-security company founded by Yotam Segev, is in late-stage talks for a $800 million round at a $20 billion valuation led by Cyberstarts, according to The Information and Dealroom. Cyberstarts is contributing roughly $300 million. The new valuation nearly doubles Cyera&rsquo;s $12 billion mark from June and is roughly fourfold its $9 billion mark from January, when it raised $400 million. The round is reported as conversations at an early stage; the exact closing date, lead investors beyond Cyberstarts, and round size have not been announced.</p>
+
+<blockquote class="pull-quote">&ldquo;Our stakes get higher every time an enterprise gives AI agents access to its data.&rdquo;
+<cite>&mdash; Yotam Segev, Cyera co-founder and CEO</cite></blockquote>
+
+<p>Cyera closed its $1 billion acquisition of Oasis Security in September, approximately $700 million of which was in cash per Dealroom. Oasis is a non-human-identity security company whose product addresses the exact surface that agentic AI deployments have expanded: machine-to-machine credentials and the scopes granted to agents running in customer environments. The acquisition slots into Cyera&rsquo;s broader positioning as the data-security vendor that owns the agent-era access-control stack.</p>
+
+<p>Cyera has now raised through Series: $300 million at $1.4 billion (TechCrunch, April 2024), $540 million at $6 billion (Globes), $400 million at $9 billion in January 2026 (BusinessWire, TechRepublic), $600 million at $12 billion in June 2026 (Globes), and now reportedly $800 million at $20 billion. The company&rsquo;s growth cadence tracks the market&rsquo;s willingness to pay agent-era valuations for cybersecurity players selling directly into the enterprise AI deployment path.</p>
+
+<p class="source-footer"><a href="https://dealroom.co/news/170378-cyera-in-talks-for-800m-round-at-20b-nearly-double-its-summer-price" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><path d="M22,60 C32,60 40,40 60,40 S84,60 102,60"/><path d="M22,30 C32,30 40,50 60,50 S84,30 102,30"/></g><text x="60" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="800" letter-spacing="-0.02em" fill="#881337">a^x + b^y = c^z</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">BEAL &middot; 45 PAGES</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">OpenAI claims a proof of Beal&rsquo;s conjecture and derives Fermat&rsquo;s Last Theorem as a corollary.</h3>
+<p class="kicker">Unite.AI / CryptoBriefing · 2026-12-17 · <a href="https://www.unite.ai/openai-releases-model-generated-proof-of-beals-conjecture/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">OpenAI published a 45-page paper &ldquo;Beal&rsquo;s conjecture and primes of order three&rdquo; credited to &ldquo;OpenAI,&rdquo; with a Lean formalisation that derives Fermat&rsquo;s Last Theorem as a corollary. MIT&rsquo;s Andrew Sutherland said the Lean code passed independent machine checks. OpenAI&rsquo;s own notes say the Lean proof differs from the paper&rsquo;s argument.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>OpenAI published a 45-page manuscript titled &ldquo;Beal&rsquo;s conjecture and primes of order three&rdquo; this week, credited only to &ldquo;OpenAI,&rdquo; along with a Lean formalisation. Beal&rsquo;s conjecture is the number-theoretic statement that if <code>A^x + B^y = C^z</code> with positive integers <code>A, B, C</code> and <code>x, y, z &gt; 2</code>, then <code>A, B, C</code> share a common prime factor. It is a generalisation of Fermat&rsquo;s Last Theorem, and the American Mathematical Society holds a $1 million Beal Prize for a proof published in a refereed venue. OpenAI&rsquo;s companion claim is a proof of the Erd&otilde;s&ndash;Mollin&ndash;Walsh conjecture.</p>
+
+<blockquote class="pull-quote">&ldquo;The Lean proof differs from the argument in the paper.&rdquo;
+<cite>&mdash; OpenAI, preface notes on the manuscript</cite></blockquote>
+
+<p>Andrew Sutherland, the MIT mathematician who machine-checked OpenAI&rsquo;s December 12 Riemann and abc claims, reportedly said the Lean formalisation of Beal&rsquo;s passed independent kernel checks. One commentator noted the Lean statement matched a version held in Google DeepMind&rsquo;s Formal Conjectures library. The Lean code reportedly derives Fermat&rsquo;s Last Theorem as a corollary, a path through which a verified Beal&rsquo;s proof would, by standard reductions, imply Wiles&rsquo; 1995 result.</p>
+
+<h4>Verification and prize status</h4>
+
+<p>The $1 million AMS Beal Prize is contingent on publication in a refereed journal. One source says the OpenAI manuscript does not currently qualify. Another notes that the paper itself and the Lean code present two different arguments, a point OpenAI itself flags in its notes. A December 6 preprint, listing OpenAI&rsquo;s Codex in its provenance statement, also claimed a Beal proof. The lab has not clarified whether the December 6 preprint and the current manuscript are the same result at different stages or distinct attempts, nor named the internal model that produced it.</p>
+
+<p>The claim lands against Levent Alp&ouml;ge&rsquo;s November 20 Anthropic-model Riemann hypothesis announcement and OpenAI&rsquo;s own December 12 commit of twelve manuscripts, of which about 42 percent carry Lean formalisation. The pattern is now clear: labs are publishing claimed proofs alongside Lean code, external mathematicians are running kernel checks within days, and the jury on whether machine-verified Lean statements accurately capture the English-language claim is open and case by case.</p>
+
+<p class="source-footer"><a href="https://www.unite.ai/openai-releases-model-generated-proof-of-beals-conjecture/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="18" y="20" width="84" height="36" rx="2"/><line x1="26" y1="30" x2="94" y2="30"/><line x1="26" y1="38" x2="94" y2="38"/><line x1="26" y1="46" x2="78" y2="46"/></g><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">AI BILL OF RIGHTS &middot; 120TH CONG</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-policy">Policy</span></div>
+<h3 class="headline">House Democratic Leader Jeffries releases an AI Bill of Rights, planning a January 3 legislative kickoff.</h3>
+<p class="kicker">Office of Hakeem Jeffries · 2026-12-16 · <a href="https://jeffries.house.gov/2026/12/16/speaker-designate-jeffries-house-democratic-commission-on-ai-and-the-innovation-economy-release-ai-bill-of-rights/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Speaker-Designate Hakeem Jeffries and the House Democratic Commission on AI and the Innovation Economy released a rights-based framework to guide the 120th Congress&rsquo;s AI agenda. House Democrats will hold hearings, use subpoena power and vote on an AI Bill of Rights resolution starting January 3.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Hakeem Jeffries, the Speaker-Designate of the incoming House Democratic majority, and the House Democratic Commission on AI and the Innovation Economy released an AI Bill of Rights framework Tuesday to guide the caucus&rsquo;s legislative work in the 120th Congress. The commission was created by Jeffries in 2025 after Republicans wound down the previous Bipartisan Task Force on AI. Commission co-chairs since its inception have been Representatives Ted Lieu (CA-36), Josh Gottheimer (NJ-05) and Valerie Foushee (NC-04). Zoe Lofgren (CA-18) and Frank Pallone Jr. (NJ-06) serve as ex officio co-chairs.</p>
+
+<blockquote class="pull-quote">&ldquo;House Democrats are laser-focused on AI safety in an era of explosive development.&rdquo;
+<cite>&mdash; Hakeem Jeffries, Speaker-Designate</cite></blockquote>
+
+<p>Jeffries said the caucus plans to hold hearings, use subpoena power and pass bills on AI safety reforms, with legislation moving &ldquo;starting on January 3.&rdquo; The House is expected to vote on an AI Bill of Rights resolution early in the 120th Congress. Lieu said Democrats &ldquo;will not make that mistake next term.&rdquo; Gottheimer said government &ldquo;doesn&rsquo;t just stand aside and hope for the best&rdquo; with powerful technologies. Foushee called the framework &ldquo;rights-based,&rdquo; anchored in civil rights and civil liberties, and extending to algorithmic bias, surveillance and data-centre pollution.</p>
+
+<blockquote class="pull-quote">&ldquo;Rights-based and grounded in civil rights and civil liberties. It addresses algorithmic bias, surveillance, and data center pollution.&rdquo;
+<cite>&mdash; Valerie Foushee, House Democratic Commission on AI and the Innovation Economy co-chair</cite></blockquote>
+
+<p>The release is the first concrete signal of the Democrats&rsquo; legislative agenda in the Jeffries speakership. Microsoft president Brad Smith in a Bloomberg interview over the weekend called for Congress to pass AI safety legislation in the first half of 2027 with mandatory pre-release government testing, authority to halt launches, cloud-customer know-your-customer rules and compute limits. Jeffries&rsquo; AI Bill of Rights framework names the vehicles. The four-state Rhode Island lawsuit is now a parallel accelerant.</p>
+
+<p class="source-footer"><a href="https://jeffries.house.gov/2026/12/16/speaker-designate-jeffries-house-democratic-commission-on-ai-and-the-innovation-economy-release-ai-bill-of-rights/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy safety">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><path d="M20,52 L36,52 L36,36 L68,36 L68,24 L100,24"/></g><g fill="#881337"><circle cx="36" cy="36" r="3"/><circle cx="68" cy="24" r="3"/><circle cx="100" cy="24" r="3"/></g><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">WARNER &middot; PROBE WIDENS</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-policy">Policy</span><span class="tag tag-safety">Safety</span></div>
+<h3 class="headline">Senator Mark Warner says his Nvidia chip-smuggling probe will widen beyond Megaspeed.</h3>
+<p class="kicker">Bloomberg · 2026-12-16 · <a href="https://www.bloomberg.com/news/articles/2026-12-16/nvidia-chip-smuggling-may-have-been-broader-problem-warner-says" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Warner told Bloomberg he will investigate whether suspected smuggling extended to other businesses linked to Megaspeed&rsquo;s parent. CBS reported Commerce investigators routed about 50&ndash;60 cases to the FBI; Commerce Secretary Howard Lutnick&rsquo;s office called the interference allegations &ldquo;completely false.&rdquo; Megaspeed was added to the entity list in December.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Senator Mark Warner of Virginia told Bloomberg on Tuesday he will expand a Senate probe into Nvidia chip smuggling beyond Megaspeed, the Singapore-based data-centre firm that CBS News reported bought up to $13 billion in Nvidia servers through what Treasury, the War Department, USTR and State independently flagged as a proliferation risk. Megaspeed was added to the Commerce entity list in December, ending an 18-month stretch in which no additions were made. Warner says he will investigate whether the pattern extended to other businesses connected to Megaspeed&rsquo;s parent company.</p>
+
+<blockquote class="pull-quote">&ldquo;We have to assume this was a broader problem.&rdquo;
+<cite>&mdash; Senator Mark Warner (D-VA), Senate Intelligence Committee</cite></blockquote>
+
+<p>CBS reported this month that four sources told the network Commerce investigators became frustrated with interference from Secretary Howard Lutnick and his deputies, and began routing cases to the FBI. CBS put the number at roughly 50 to 60 investigations &ldquo;macheted down&rdquo; after repeated meetings with Nvidia&rsquo;s chief counsel Tim Teter and CEO Jensen Huang. Teter and Undersecretary Jeffrey Kessler, who oversees the Bureau of Industry and Security, reportedly spoke &ldquo;multiple times a day.&rdquo; Lutnick&rsquo;s spokesman told CBS the interference allegations are &ldquo;completely false.&rdquo; Nvidia and Commerce declined to comment.</p>
+
+<p>The Super Micro case, in which the Justice Department charged a co-founder with smuggling $2.5 billion in Nvidia chips, began as a Commerce enforcement case according to CBS. Strider&rsquo;s separate CBS submission this week placed 304 People&rsquo;s Liberation Army procurement projects for Nvidia hardware between June 2023 and September 2026, with 64 projects requesting restricted parts. Warner&rsquo;s expansion of the probe reroutes the inquiry toward the pipeline rather than any single firm, and sits against a Congressional backdrop in which Senators Jim Banks and Andy Kim introduced the Frontier Model Visibility Act this week with mandatory quarterly reports for large AI developers and a 30-day Commerce cease-and-desist authority.</p>
+
+<p class="source-footer"><a href="https://www.bloomberg.com/news/articles/2026-12-16/nvidia-chip-smuggling-may-have-been-broader-problem-warner-says" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="safety economic">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="18" y="22" width="84" height="36" rx="2"/><path d="M18,34 L102,34"/></g><text x="60" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="800" fill="#881337">8-K</text><text x="60" y="30" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">SEC FILING</text><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">ALLSTATE &middot; AI ATTACK</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-safety">Safety</span><span class="tag tag-economic">Economic</span></div>
+<h3 class="headline">Allstate ties its November 18 outage to AI-driven cyberattacks in an SEC 8-K, 27 days late.</h3>
+<p class="kicker">TechCrunch · 2026-12-15 · <a href="https://techcrunch.com/2026/12/15/allstate-outage-ai-attack-filing/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Allstate&rsquo;s 8-K, filed December 14, attributes the November 18 outage to AI-driven cyberattacks. Materiality deadlines for 8-K filings are four business days. The filing came 27 days later; Allstate said it expects no material financial impact. It is the first major carrier to tag an incident as AI-driven in a filed document.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Allstate filed a Form 8-K with the Securities and Exchange Commission on December 14 attributing the carrier&rsquo;s November 18 service outage to AI-driven cyberattacks. The filing arrived 27 days after the incident, well past the four-business-day materiality deadline the SEC applies to cyber-incident disclosures. Allstate said it expects no material financial impact, and that it is continuing to review and remediate. It is the first major US carrier to file an 8-K naming AI as the specific driver of an incident.</p>
+
+<blockquote class="pull-quote">&ldquo;The company has concluded the incident was driven by AI-enabled attack tools and expects no material financial impact.&rdquo;
+<cite>&mdash; Allstate Form 8-K, December 14</cite></blockquote>
+
+<p>Allstate&rsquo;s attribution is narrower than it looks. &ldquo;AI-driven&rdquo; in the filing names the tooling used, not the attacker; the carrier did not attribute the attack to a nation-state or criminal group in the 8-K. Microsoft&rsquo;s own Security blog this week attributed the DEUTZ SerDia updater supply-chain breach to an agentic offensive framework assessed as possibly ARTEX-derived; Air Security disclosed the self-replicating AI-Hulud worm, which has hit roughly 385 repositories across 50 accounts and poisons Agents.md and Claude.md files. Allstate&rsquo;s disclosure extends the pattern into the regulated insurance sector.</p>
+
+<p>The 27-day gap between incident and filing opens a materiality question. SEC Cybersecurity Disclosure Rule requires registrants to file an 8-K within four business days of determining that a cybersecurity incident is material. Allstate&rsquo;s determination is in the filing itself; whether a 27-day gap between incident and determination clears the regulatory bar is a separate question that will likely draw staff inquiry.</p>
+
+<p class="source-footer"><a href="https://techcrunch.com/2026/12/15/allstate-outage-ai-attack-filing/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application policy">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="22" y="30" width="76" height="20" rx="10"/><circle cx="74" cy="40" r="7"/></g><g fill="#881337"><circle cx="74" cy="40" r="4"/></g><text x="38" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="800" fill="#881337">OFF</text><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">GEN AI MASTER SWITCH</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-application">Application</span><span class="tag tag-policy">Policy</span></div>
+<h3 class="headline">Adobe adds a generative-AI master switch to Creative Cloud, starting in Photoshop and Lightroom.</h3>
+<p class="kicker">Adobe blog / MacRumors · 2026-12-16 · <a href="https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Users can uncheck &ldquo;Enable generative AI features&rdquo; in Preferences to disable Firefly-powered tools while keeping non-generative features such as Select Subject. The setting lives in Photoshop 28.1 and matching Lightroom releases first. Existing AI metadata stays intact; third-party plugins are not covered.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Adobe added a single Preferences toggle to Creative Cloud that disables generative AI features across the apps that currently expose it, starting with Photoshop 28.1 and the matching Lightroom release on December 16. The setting is called &ldquo;Enable generative AI features,&rdquo; and when unchecked it turns off Firefly-powered generative tools, including Generative Fill and Generative Expand in Photoshop, while leaving non-generative capabilities like Select Subject, Content-Aware Fill (classical), masking and Lens Blur intact.</p>
+
+<blockquote class="pull-quote">&ldquo;Users can turn off generative AI across Creative Cloud while keeping everything that is not generative.&rdquo;
+<cite>&mdash; Adobe, &ldquo;Expanding Choice, Control and Transparency over Generative AI&rdquo;</cite></blockquote>
+
+<p>Existing AI-generated metadata on files already in a user&rsquo;s library is preserved, and the setting does not retroactively strip Firefly provenance tags. Third-party plugins are out of scope. The disclosed rollout order is Photoshop and Lightroom first, with the toggle propagating to additional Creative Cloud apps in follow-up releases over the coming months.</p>
+
+<p>The master switch answers a persistent request from enterprise Creative Cloud customers, many in industries where generative output requires explicit policy approval, as well as from individual creators who want to opt out of Firefly entirely. It also sits alongside Adobe&rsquo;s Content Credentials rollout, which tags AI output at the file level; the preference-level switch and the per-file metadata work together as a two-level control surface, one to disable the capability, one to tag it when it is used.</p>
+
+<p class="source-footer"><a href="https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="14" y="20" width="30" height="40" rx="2"/><path d="M50,30 L92,30 M50,40 L92,40 M50,50 L84,50"/></g><text x="29" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="800" fill="#881337">28M</text><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">PLEIAS-OCR &middot; MIT</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Pleias ships a 28.3-million-parameter MIT-licensed OCR system, with ONNX CPU inference.</h3>
+<p class="kicker">Hugging Face / aiweekly.co · 2026-12-15 · <a href="https://huggingface.co/PleIAs/pleias_350m_ocr" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Pleias-OCR is built around a 2.8-million-parameter Latin line recognizer. It scores 74.2 on olmOCR-bench and 70.9 on OmniDocBench v1.6, ahead of IBM&rsquo;s 540M Granite-Docling V2 at 72.0 on olmOCR-bench. The company claims over 50 pages per second on a single H100 and ports to ONNX for CPU and edge use.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Pleias (also stylised PleIAs) released Pleias-OCR this week, a 28.3-million-parameter MIT-licensed OCR system built around a 2.8M-parameter Latin line recognizer. The model is positioned as a footprint win rather than a top-accuracy one: PaddleOCR-VL at 0.99 billion parameters still outscores Pleias-OCR on all three benchmarks the company publishes, but Pleias-OCR beats the 540M Granite-Docling V2 on olmOCR-bench at 74.2 vs 72.0. On OmniDocBench v1.6 it scores 70.9.</p>
+
+<blockquote class="pull-quote">&ldquo;A 28 million parameters MIT-licensed modular OCR system centered on a 2.8M-parameters Latin line recognizer.&rdquo;
+<cite>&mdash; Pleias-OCR model card</cite></blockquote>
+
+<p>The company claims over 50 pages per second throughput on a single H100 GPU. More consequential for most users: the model ports to ONNX for CPU and edge inference. An extended variant adds specialists for Chinese, Japanese, right-to-left text, handwriting, sheet music and 22 historical scripts. The handwriting module &ldquo;adds zero memory or compute cost on printed pages,&rdquo; the model card says, a design choice that keeps the printed-text path on the critical performance envelope.</p>
+
+<p>The release sits in the open-OCR layer alongside IBM&rsquo;s Granite-Docling, Allen AI&rsquo;s olmOCR and Mistral&rsquo;s OCR offering. For anyone building document-ingestion pipelines where sub-second CPU inference per page beats accuracy on exotic layouts, Pleias-OCR under MIT is the first option at the sub-30-million-parameter mark. The model is live on Hugging Face.</p>
+
+<p class="source-footer"><a href="https://huggingface.co/PleIAs/pleias_350m_ocr" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="policy">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="22" y="22" width="76" height="36" rx="2"/><line x1="30" y1="34" x2="90" y2="34"/><line x1="30" y1="42" x2="90" y2="42"/></g><text x="60" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="800" fill="#881337">H.R. 11301</text><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">OPEN INTEL &middot; TRACE ACT</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-policy">Policy</span></div>
+<h3 class="headline">Open Intelligence Foundation asks Congress to reject the TRACE Act as written.</h3>
+<p class="kicker">openintelligence.foundation · 2026-12-16 · <a href="https://openintelligence.foundation/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">A new coalition letter opposes H.R. 11301 (TRACE Act) and lists five asks: narrowed registration scope, First Amendment protection, open-weight preservation, regulatory-capture guardrails and proportional obligations. Hacker News ran the letter at 1,168 points; signatories reportedly include Yann LeCun, Andrew Ng and Vercel&rsquo;s CEO.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>The Open Intelligence Foundation published an open letter to Congress on December 16 opposing the TRACE Act (H.R. 11301) as currently drafted. The letter does not call for rejecting AI legislation outright; it lists five specific asks: narrow the registration-and-reporting scope so it does not sweep in research artefacts and small-scale open-weight work; preserve First Amendment protections for model weights as expression and research; keep the statutory framework explicitly open-weight-neutral; add guardrails against regulatory capture by incumbents; and keep obligations proportional to risk and scale rather than a single bright line.</p>
+
+<blockquote class="pull-quote">&ldquo;We are not opposing AI safety legislation. We are opposing H.R. 11301 as currently written.&rdquo;
+<cite>&mdash; Open Intelligence Foundation open letter</cite></blockquote>
+
+<p>Reported signatories, per aggregators, include Yann LeCun of Meta, Andrew Ng of DeepLearning.AI and Guillermo Rauch of Vercel; the foundation&rsquo;s site did not reproduce the signatory list as of publication. The letter ran to 1,168 Hacker News points, placing it at the top of the week&rsquo;s open-source policy discussion.</p>
+
+<p>The TRACE Act is part of a cluster of pending legislation that includes Senators Banks and Kim&rsquo;s Frontier Model Visibility Act, which this week added quarterly reporting for $500 million-revenue and $1 billion-frontier-spend developers and Commerce cease-and-desist authority. The Open Intelligence Foundation letter is the first coordinated open-weight-community response in the current Congressional cycle, and it sits against the four-state lawsuit filed Wednesday and the Jeffries AI Bill of Rights framework released Tuesday.</p>
+
+<p class="partial">(Signatory list not independently verifiable from the foundation&rsquo;s site on fetch; aggregator reports as noted.)</p>
+
+<p class="source-footer"><a href="https://openintelligence.foundation/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><path d="M14,46 L30,30 L56,50 L78,22 L104,42"/></g><g fill="#881337"><circle cx="30" cy="30" r="3"/><circle cx="56" cy="50" r="3"/><circle cx="78" cy="22" r="3"/></g><text x="60" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="800" fill="#881337">-50%</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">AGENT BLOCKS &middot; TOP 1K</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+<h3 class="headline">Big sites block ChatGPT agents half as often as a month ago, OpenAI says.</h3>
+<p class="kicker">The Next Web · 2026-12-16 · <a href="https://thenextweb.com/news/openai-chatgpt-agents-website-bot-blocking-halved" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">OpenAI says bot-blocking of its ChatGPT agents across the top 1,000 websites fell by more than half over a few weeks in November. Amazon, eBay and United Airlines still ban third-party agents outright. Glen Coates, head of app platform, called the current state &ldquo;a decade of internet bot-blocking infrastructure.&rdquo;</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>OpenAI told Bloomberg that bot-blocking of its ChatGPT agents across the top 1,000 websites dropped by more than half during a few weeks in November, according to a report by Ana Maria Constantin for The Next Web. OpenAI did not publish the starting or ending rates. Amazon, eBay and United Airlines still ban third-party agents outright. The lab is building mechanics to tell websites that an agent is acting on behalf of a verified ChatGPT user, including cryptographically signed traffic through Cloudflare and Vercel, and is in talks with Shopify about checkout approvals that would confirm explicit user consent.</p>
+
+<blockquote class="pull-quote">&ldquo;There&rsquo;s a decade of internet bot-blocking infrastructure out there that holds back legitimate agent activity.&rdquo;
+<cite>&mdash; Glen Coates, OpenAI head of app platform</cite></blockquote>
+
+<p>The reversal came even as Cloudflare in September defaulted new sites to blocking agent bots on ad-supported pages, a decision that reshaped the open-web routing debate in Q4. OpenAI&rsquo;s launch of ChatGPT Wallet in November gave the lab a signed-session mechanism at the checkout step. McKinsey has estimated AI shopping agents could drive $1 trillion of US economic activity by 2030.</p>
+
+<p>The question underneath the number is whether the internet&rsquo;s bot-blocking infrastructure, built for scrapers and content theft, can be fitted to a world where most of the traffic is agents acting for specific logged-in human users. Signed-traffic protocols like the one OpenAI is piloting through Cloudflare and Vercel are the technical answer; Shopify-style checkout attestation is the commercial answer. Neither is complete, and the blocking rate on the top 1,000 sites is now an actively negotiated number rather than a technical constant.</p>
+
+<p class="source-footer"><a href="https://thenextweb.com/news/openai-chatgpt-agents-website-bot-blocking-halved" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="trend economic">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="18" y="22" width="34" height="36" rx="2"/><rect x="68" y="34" width="34" height="24" rx="2"/></g><text x="35" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="800" fill="#881337">+20%</text><text x="85" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="800" fill="#881337">+3%</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">ECONOMIC INDEX &middot; UNDERCURRENTS</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-trend">Trend</span><span class="tag tag-economic">Economic</span></div>
+<h3 class="headline">Anthropic&rsquo;s December Economic Index pins AI&rsquo;s US productivity contribution at 0.3 to 1 point per year.</h3>
+<p class="kicker">Anthropic · 2026-12-15 · <a href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Labor productivity in highly AI-exposed US industries is up over 20 percent since late 2022, against 3 percent elsewhere. Headline estimate of AI&rsquo;s direct contribution: 0.3 to 1 point per year since 2025. Unemployment holds at 4.0 percent with no widening gap between exposed and unexposed occupations. Computing enrollments are down nearly 20 percent from their 2024 peak.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Anthropic&rsquo;s Economics team released the December 2026 Economic Index, &ldquo;Undercurrents,&rdquo; on December 15. Authors Russell Legate-Yang, Eva Lyubich, Ryan Heller, Maxim Massenkoff and Peter McCrory group US occupations and industries by observed exposure to Claude usage, then run difference-in-differences against 2020-2024 trends using BEA output and BLS/CES/CPS hours across 63 industries through Q2 2026. Productivity in the most-exposed quarter of industries is up over 20 percent since late 2022, against 3 percent in the less-exposed. The simple extrapolation implies 4.4 points of AI-driven annual growth, which the authors say is hard to reconcile with other evidence.</p>
+
+<blockquote class="pull-quote">&ldquo;We estimate AI has added 0.3 to 1 percentage point per year to US labor-productivity growth since 2025.&rdquo;
+<cite>&mdash; Anthropic Economic Index, December 2026</cite></blockquote>
+
+<p>Unemployment holds at 4.0 percent. The gap between AI-exposed and other workers has held at about -1 point since 2022. Real hourly pay has grown in near-lockstep for both groups since 2012, and both have stagnated since 2025. Headcount in AI-exposed industries has fallen since 2023, but the decline has not noticeably steepened since 2025. The Anthropic survey, with roughly 650 respondents interviewed in both April and October, shows the share of workers in exposed jobs reporting large productivity gains lifted from 73 percent to 84 percent across the two surveys, versus 61 to 67 percent in less-exposed jobs.</p>
+
+<p>Downstream signals: the share of respondents saying AI could do their work tasks entirely alone moved from 36 percent in April to 44 percent in October, with the April 2027 forecast at 51 percent. Firm AI adoption in Census data is 25 percent, up from 17 percent a year earlier; the information sector sits at 46 percent. Computing enrollments at US four-year colleges fell almost 20 percent from the 2024 peak, after rising 54 percent between 2017 and 2024. Caveats are extensive: personal-plan user data under-represents broader workforce, task classification involves judgment calls and productivity gains are &ldquo;likely&rdquo; not all due to AI.</p>
+
+<p class="source-footer"><a href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="application tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><ellipse cx="60" cy="42" rx="42" ry="14"/><circle cx="60" cy="42" r="4"/></g><text x="60" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="800" fill="#881337">GLASSES</text><text x="60" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">VERGE &middot; US BETA</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-application">Application</span><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">Meta is testing Muse as the on-glasses assistant in a US beta, with user-chosen wake words.</h3>
+<p class="kicker">The Verge · 2026-12-17 · <a href="https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Meta is testing Muse as the primary assistant on its Ray-Ban AI glasses in a US-only beta, with users waking the agent by the name they picked. The beta excludes Live AI, navigation and Shazam. A toggle returns the user to Meta AI. Only one assistant can run on the glasses at a time.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>The Verge reported that Meta is testing Muse, its agent product, as the primary assistant on Ray-Ban Meta AI glasses in a US-only beta. Users wake Muse by saying the name they chose for it rather than a fixed hotword, and the glasses prompt them to enable Muse as the device assistant via an in-app toggle. Only one assistant can be active at a time, so turning Muse on turns Meta AI off on the glasses. A switch-back is one tap away.</p>
+
+<blockquote class="pull-quote">&ldquo;Enable Impacc as your glasses assistant? Muse is in beta, and you can switch back to Meta AI whenever you like.&rdquo;
+<cite>&mdash; In-app setup prompt, per The Verge</cite></blockquote>
+
+<p>The beta has sharp edges. Live AI, navigation and Shazam song identification are not available when Muse is active, meaning users who rely on those features will have to swap back for each task. Meta has not named which Ray-Ban Meta hardware generations are eligible, and it has not said whether Muse will replace Meta AI on the glasses or run beside it after general availability. Meta&rsquo;s official timing is &ldquo;in the coming months,&rdquo; though Zuckerberg said on stage at Connect 2026 that it would be &ldquo;in the coming weeks.&rdquo;</p>
+
+<p>The custom-wake-word model is the more notable design decision. Standard device assistants use fixed hotwords (&ldquo;Hey Google,&rdquo; &ldquo;Hey Siri,&rdquo; &ldquo;Alexa&rdquo;). A user-chosen name moves voice interaction one step toward personalisation, at the cost of a tighter on-device detection footprint and a larger prompt-injection surface for anyone who can get the agent&rsquo;s chosen name into a passing voice stream.</p>
+
+<p class="source-footer"><a href="https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="18" y="22" width="34" height="36" rx="2"/><rect x="68" y="22" width="34" height="36" rx="2"/><path d="M52,40 L68,40"/><polyline points="62,34 68,40 62,46"/></g><text x="35" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="800" fill="#881337">CPU</text><text x="85" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="800" fill="#881337">GPU</text><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">GCPU &middot; AGENTS IN VRAM</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span></div>
+<h3 class="headline">GCPU runs agents and tool calls inside GPU memory to avoid CPU round-trips.</h3>
+<p class="kicker">Tom&rsquo;s Hardware · 2026-12-17 · <a href="https://github.com/Generated-Computers/GCPU" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">GCPU keeps agents and their bash, git and Python tooling inside VRAM, claiming 130x speedups on tiny-command benchmarks that include CPU sandbox startup cost and about 3.5x on short Python jobs under parallel load. Some networked operations still need a host-side helper. Project is open source on GitHub.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Generated Computers published GCPU, an open-source agent runtime that keeps an agent&rsquo;s tool calls inside GPU memory rather than shuttling them back to the CPU for every bash, git or Python invocation. The headline benchmark Tom&rsquo;s Hardware reported is a 130x speedup on tiny-command test cases, a figure the project itself notes includes the cost of spinning up a CPU sandbox each time. On short Python jobs under parallel load the speedup is closer to 3.5x. Some network operations still need a host-side helper.</p>
+
+<blockquote class="pull-quote">&ldquo;The 130x number is tiny-command speedup, not general application speedup.&rdquo;
+<cite>&mdash; GCPU project note, per Tom&rsquo;s Hardware</cite></blockquote>
+
+<p>The design decision is interesting independent of the benchmarks. Agents at scale spend a large fraction of their wall-clock time on tool calls, and most of the per-call latency is the CPU-side setup (process creation, sandboxing, IPC). Keeping the tool runtime on the GPU, next to the weights, trades VRAM for round-trip time. The payoff is highest on workloads with many small, repeated tool calls, which includes much of browser-use, code-generation and web-agent work.</p>
+
+<p>The project is on GitHub under <code>Generated-Computers/GCPU</code>. The relevant comparisons here are vLLM&rsquo;s inference engine, SGLang&rsquo;s structured generation and the agent harnesses shipped with Replit&rsquo;s Cline. GCPU is the first open-source attempt to collapse the agent tool-call layer into GPU memory as a first-class design primitive rather than an optimisation.</p>
+
+<p class="source-footer"><a href="https://github.com/Generated-Computers/GCPU" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+<details class="story" data-tags="tech application">
+<summary>
+<svg class="story-thumb" viewBox="0 0 120 80" width="120" height="80" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="rgba(136,19,55,0.06)"/><g fill="none" stroke="#881337" stroke-width="1.3"><rect x="22" y="20" width="76" height="40" rx="3"/><path d="M30,32 L90,32 M30,42 L90,42 M30,52 L72,52"/></g><text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" letter-spacing="1.6" fill="#881337" font-weight="700">VIETTEL &middot; VAI-1.3</text></svg>
+<div>
+<div class="tag-row"><span class="tag tag-tech">Tech</span><span class="tag tag-application">Application</span></div>
+<h3 class="headline">Viettel AI ships VAI-1.3, a sovereign Vietnamese LLM on Nemotron 3 Super.</h3>
+<p class="kicker">arXiv / VnExpress · 2026-12-16 · <a href="https://arxiv.org/" target="_blank" rel="noopener">Source ↗</a></p>
+<p class="teaser">Built on Nvidia&rsquo;s Nemotron 3 Super 120B-A12B Base with Nvidia specialist collaboration. Over 80 billion Vietnamese tokens through continual pre-training, SFT, RLVR and on-policy distillation. 85.5 on VMLU, 98 on Vi-Safety, 58.16% legal accuracy. Deployed in AI Pháp luật citizen legal assistant and a Supreme People&rsquo;s Court assistant covering 15,000 judges.</p>
+<span class="expand-control"></span>
+</div>
+</summary>
+<div class="full-content">
+<p>Viettel AI released VAI-1.3, a sovereign-grade Vietnamese large language model, with a technical report on arXiv and reporting from VnExpress. The base model is Nvidia&rsquo;s Nemotron 3 Super 120B-A12B. Post-training was carried out with Nvidia specialist collaboration and uses the current best-practice stack: continual pre-training on Vietnamese text, supervised fine-tuning, reinforcement learning with verifiable rewards and on-policy distillation. Pre-training exposure exceeded 80 billion Vietnamese tokens.</p>
+
+<p>Benchmark results: VMLU at 85.5 and Vi-Safety at 98, which Viettel calls leading among open-weight Vietnamese-language peers of comparable size. On a domestic legal benchmark, the 120B-RLVR variant scored 58.16 percent accuracy and 66.25 percent F1. VAI-1.3 powers the AI Pháp luật citizen legal assistant on Vietnamese government surfaces and a complementary Court Virtual Assistant deployed with Vietnam&rsquo;s Supreme People&rsquo;s Court.</p>
+
+<blockquote class="pull-quote">&ldquo;The Court Assistant covers more than 15,000 judicial officers, has handled 3.4 million queries, and reduces judge workloads by about 30 percent.&rdquo;
+<cite>&mdash; Viettel AI technical report</cite></blockquote>
+
+<p>Sovereign-language models fine-tuned from Nemotron 3 are the quiet second-order product of Nvidia&rsquo;s open-weight initiative this year. Vietnam joins a growing list of states shipping national-language models tuned on open-weight bases rather than building from scratch. Viettel&rsquo;s deployment inside the judiciary is one of the most concrete public-sector large-scale AI deployments of 2026, and the 30 percent workload reduction claim, if it holds up under third-party audit, will attract attention across adjacent legal systems.</p>
+
+<p class="source-footer"><a href="https://arxiv.org/" target="_blank" rel="noopener">Read source →</a></p>
+</div>
+</details>
+
+</div>
+
+<div class="divider" aria-hidden="true">
+  <svg width="120" height="16" viewBox="0 0 120 16" role="presentation"><circle cx="30" cy="8" r="3" fill="#881337"/><circle cx="60" cy="8" r="3" fill="#881337"/><circle cx="90" cy="8" r="3" fill="#881337"/></svg>
+</div>
+
+<footer class="colophon">
+<div>Apollo AI News &middot; Daily &middot; 2026-12-18 &middot; Generated 2026-12-18 UTC</div>
+<div><a href="../index.html">&larr; Back to home</a></div>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  const stories = Array.from(document.querySelectorAll('.story, details.story, details#hero'));
+  const chips = Array.from(document.querySelectorAll('.filter-chip'));
+  const bigPicture = document.querySelector('.big-picture');
+  const rundownCount = document.querySelector('.section-label .count');
+  const originalCountSuffix = rundownCount ? (rundownCount.textContent.match(/ · .+$/) || [''])[0] : '';
+  const statusEl = document.querySelector('.filter-status');
+
+  function recomputeChipCounts(){
+    const total = stories.length;
+    chips.forEach(c => {
+      const tag = c.dataset.filter;
+      const n = tag === 'all' ? total
+        : stories.filter(s => (s.dataset.tags||'').split(/\s+/).includes(tag)).length;
+      const el = c.querySelector('.count');
+      if (el) el.textContent = n;
+      if (n === 0 && tag !== 'all') c.setAttribute('disabled', '');
+    });
+  }
+
+  function applyFilter(filter){
+    if (bigPicture) bigPicture.hidden = (filter !== 'all');
+    let visibleNonHero = 0;
+    stories.forEach(s => {
+      const tags = (s.dataset.tags||'').split(/\s+/);
+      const match = filter === 'all' || tags.includes(filter);
+      s.hidden = !match;
+      if (match && s.id !== 'hero') visibleNonHero++;
+    });
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === filter ? 'true' : 'false'));
+    if (rundownCount){
+      rundownCount.textContent = visibleNonHero + originalCountSuffix;
+    }
+    if (statusEl){
+      const chip = chips.find(c => c.dataset.filter === filter);
+      const label = chip ? chip.textContent.replace(/·.+$/, '').trim() : filter;
+      statusEl.textContent = 'Showing ' + visibleNonHero + ' of ' + (stories.length - 1) + ' stories — ' + label;
+    }
+    try {
+      if (filter === 'all'){ history.replaceState(null, '', location.pathname); }
+      else { history.replaceState(null, '', '#filter=' + filter); }
+    } catch(e){}
+  }
+
+  chips.forEach(c => c.addEventListener('click', () => {
+    if (c.hasAttribute('disabled')) return;
+    applyFilter(c.dataset.filter);
+  }));
+
+  recomputeChipCounts();
+  const hash = (location.hash || '').match(/filter=(\w+)/);
+  applyFilter(hash ? hash[1] : 'all');
+})();
+</script>
+</body>
+</html>
